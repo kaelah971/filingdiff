@@ -5,7 +5,7 @@ I built FilingDiff for the Prove It: the HydraDB hackathon.
 
 61 SEC filings (32,092 passages) turned into a temporally versioned graph. Ask a question → get the figure, the page, and the exact path the graph walked to find it.
 
-Live: https://percentage-qualification-ata-amanda.trycloudflare.com
+Live: https://percentage-qualification-ata-amanda.trycloudflare.com (landing) · /app (the tool)
 Code: https://github.com/kaelah971/filingdiff
 
 **2/**
