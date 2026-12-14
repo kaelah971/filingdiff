@@ -300,3 +300,8 @@ a.btn { text-decoration: none; display: inline-block; }
   /* iOS zooms the page when a focused field is under 16px */
   .input, .select, .textarea, .askline .input { font-size: 16px; }
 }
+
+.notice { border: 1px solid #d9c48e; border-left: 3px solid var(--amber); background: var(--amber-bg); color: #5c4210; padding: 10px 12px; font-size: 13px; line-height: 1.45; }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--stamp); text-decoration: underline; cursor: pointer; font: inherit; }
+.linkbtn:hover { color: var(--ink); }
+.linkbtn:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }

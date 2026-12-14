@@ -10,6 +10,7 @@ type QueryResp = {
   answer: string; verified: boolean; pathTrace: string; scope?: string; yearNote?: string;
   citations: Citation[]; resolvedFacts: { slot: string; value: unknown; unit?: string; source_doc?: string; source_page?: number }[];
   latencyMs: number; costUsd: number; tokens: { prompt: number; completion: number };
+  mismatch?: { questionCompanies: string[]; questionYears: number[]; questionForms?: string[]; filterCompany?: string; filterYear?: number; filterForm?: string } | null;
 };
 type DiffResp = {
   company: string; since: string; until: string;
@@ -129,6 +130,14 @@ function AskTab({ companies, initialQuestion, initialCompany, autoRun }: { compa
   const [flash, setFlash] = useState<number | null>(null);
 
   const years = useMemo(() => companies.find((c) => c.company === company)?.years ?? [], [companies, company]);
+  const mentionedCompany = useMemo(() => {
+    const ql = question.toLowerCase();
+    const hit = companies
+      .filter((c) => c.company && ql.includes(c.company.toLowerCase()))
+      .sort((a, b) => b.company.length - a.company.length)[0];
+    return hit ? hit.company : null;
+  }, [question, companies]);
+  const filterClash = !!(company && mentionedCompany && company !== mentionedCompany);
 
   useEffect(() => {
     if (autoRun && initialQuestion) run(initialQuestion, initialCompany ?? "", "", "");
@@ -190,10 +199,33 @@ function AskTab({ companies, initialQuestion, initialCompany, autoRun }: { compa
       </div>
       <div className="field"><label className="label" htmlFor="ask-q">Your question</label>
         <textarea id="ask-q" className="textarea" style={{ minHeight: 78, fontSize: 16 }} value={question} onChange={(e) => setQuestion(e.target.value)} /></div>
+      {filterClash && (
+        <div className="notice">
+          Your question is about <b>{mentionedCompany}</b>, but the Company filter is set to <b>{company}</b> — the filter is what gets searched.{" "}
+          <button className="linkbtn" onClick={() => { setCompany(mentionedCompany!); setYear(""); setForm(""); }}>Switch to {mentionedCompany}</button>
+        </div>
+      )}
       {err && <div className="error">We couldn’t reach the service just now. It may be waking up — try again in a few seconds.<br /><button className="btn ghost small" style={{ marginTop: 8 }} onClick={() => run()}>Try again</button></div>}
       {busy && <div className="card"><div className="skeleton" style={{ width: "40%" }} /><div className="skeleton" style={{ width: "85%", height: 26, marginTop: 14 }} /><div className="skeleton" style={{ width: "60%", marginTop: 14 }} /></div>}
       {res && (
         <div className="result">
+          {res.mismatch && (
+            <div className="notice">
+              <b>Heads-up:</b> your question mentions {res.mismatch.questionCompanies.join(", ")}
+              {res.mismatch.questionYears?.length ? ` · FY${res.mismatch.questionYears.join(", FY")}` : ""}, but the filters were set to{" "}
+              {res.mismatch.filterCompany || "any company"}{res.mismatch.filterYear ? ` · FY${res.mismatch.filterYear}` : ""}. I searched the filters
+              {res.verified ? "." : " — that’s why nothing answered it."}{" "}
+              {res.mismatch.questionCompanies[0] && (
+                <button className="linkbtn" onClick={() => {
+                  const mm = res.mismatch!;
+                  const c = mm.questionCompanies[0];
+                  const y = mm.questionYears?.[0] ? String(mm.questionYears[0]) : "";
+                  setCompany(c); setYear(y); setForm("");
+                  run(question, c, y, "");
+                }}>Search {res.mismatch.questionCompanies[0]}{res.mismatch.questionYears?.[0] ? ` · FY${res.mismatch.questionYears[0]}` : ""} instead</button>
+              )}
+            </div>
+          )}
           <section className={`card ${res.verified ? "green" : "amber"}`}>
             <div className="answerhead">
               <span className={`badge ${res.verified ? "verified" : "unverified"}`}>{res.verified ? "● Checked in the filings" : "▲ Not in these filings"}</span>

@@ -87,6 +87,13 @@ async def query(body: QueryIn):
                  [body.formType] if body.formType else scope[2])
     elif body.fiscalYear:
         scope = (scope[0], [body.fiscalYear], scope[2])
+    # Detect a conflict between what the question says and the filters the user set.
+    qcomp, qyears, qforms = parse_scope(q, companies)
+    mismatch = None
+    if (body.company and qcomp and body.company not in qcomp) or \
+       (body.fiscalYear and qyears and body.fiscalYear not in qyears):
+        mismatch = {"questionCompanies": qcomp, "questionYears": qyears, "questionForms": qforms,
+                    "filterCompany": body.company, "filterYear": body.fiscalYear, "filterForm": body.formType}
     rows, meta = await h.arm3(g, q, scope)
     ans, llm_ms, cost, ptok, ctok = await h.generate(q, rows, meta.get("facts"))
     verified = "UNVERIFIED_IN_FILINGS" not in ans
@@ -95,6 +102,7 @@ async def query(body: QueryIn):
     return {"answer": ans, "verified": verified, "pathTrace": meta.get("path", meta.get("scope")),
             "scope": meta.get("scope"), "yearNote": meta.get("year_note"),
             "citations": citations, "resolvedFacts": meta.get("facts") or [],
+            "mismatch": mismatch,
             "latencyMs": round((time.perf_counter() - t0) * 1000), "costUsd": round(cost, 6),
             "tokens": {"prompt": ptok, "completion": ctok}}
 
