@@ -58,7 +58,12 @@ FilingDiff is an SEC-filing verification workbench built for **Prove It: the Hyd
 
 Run: `make eval` → `results/eval_report.json`
 
-{{FINANCEBENCH_TABLE}}
+| Arm | Answer accuracy | Evidence recall@8 | Refusal rate | Median latency | Cost / question | n |
+|---|---|---|---|---|---|---|
+| Arm 3 — FilingDiff (HydraDB + SelfGraph) | **45.6%** (52/114) | 57.9% | 49.1% | 2.46 s | $0.000418 | 114 |
+| Arm 2 — Vector RAG + same metadata filter *(headline baseline)* | **42.1%** (48/114) | 54.4% | 52.6% | 1.27 s | $0.000398 | 114 |
+| Arm 1 — Flat vector RAG (all 32k chunks) | **26.3%** (30/114) | 40.4% | 70.2% | 1.20 s | $0.000394 | 114 |
+| Arm 4 — Ablated graph (same hybrid ranker, no graph scope) | **27.2%** (31/114) | 40.4% | 68.4% | 1.87 s | $0.000394 | 114 |
 
 **Protocol.** Same parsed chunks, same prompt, same model (`deepseek-flash`, temperature 0), same LLM judge (numeric tolerance 1 %, unit equivalence), top-k = 8.
 
@@ -69,7 +74,13 @@ Run: `make eval` → `results/eval_report.json`
 
 **Corpus note (honest):** 23 of FinanceBench's 84 filings could not be downloaded (HTTP 403 / connection resets from company IR sites). 36 of the 150 questions depend on those filings and are excluded on both sides; the benchmark scores the remaining **114 questions over 61 filings**. Excluded IDs are listed in the report metadata.
 
-{{FINANCEBENCH_NOTES}}
+**Reading the numbers.**
+- **Arm 3 vs Arm 2 (the fair test):** +3.5 pts accuracy, +3.5 pts recall@8, −3.5 pts refusals. Paired: FilingDiff fixed **6** questions the filtered baseline got wrong and lost **2** the other way.
+- **Arm 2 vs Arm 1:** +15.8 pts. Metadata filtering is most of the gain over flat RAG — which is exactly why the headline is Arm 3 vs Arm 2, not vs Arm 1.
+- **Ablation (Arm 4):** removing the graph scope edges from Arm 3's own pipeline drops accuracy from 45.6% to 27.2% — the graph topology is doing the scoping.
+- **Where the +3.5 pts come from — resolved graph facts.** On the **20 questions where the graph held a matching resolved fact** (`MetricSlot → HAS_VALUE`, injected together with its source page), Arm 3 scored **80.0% (16/20)** vs Arm 2 **55.0% (11/20)** — **+25 pts**. On the **82 questions where the graph offered neither a resolved fact nor an alias**, the two arms are **identical: 31/82 (37.8%) each**. Scoping by traversal and filtering by metadata are equivalent there; the graph's edge is concentrated exactly where it does graph-specific work.
+- **Alias resolution** (14 questions that never name the company literally — *AMEX, JPM, Coca Cola, MGM, AES's*): Arm 3 and Arm 2 tie at **42.9% (6/14)**. The ontology fixes the scope and the path trace (see *American Express* path), but on these mostly calculation-heavy questions that does not translate into accuracy.
+- **Cost & latency:** cost is computed from returned token usage at published `deepseek-flash` off-peak prices ($0.15/M in, $0.60/M out). Arm 3 is slower (extra Bolt traversal per question) — the median 2.4 s is the price of showing the path.
 
 ---
 
@@ -77,7 +88,12 @@ Run: `make eval` → `results/eval_report.json`
 
 Run: `make eval-temporal` → `results/eval_temporal.json`
 
-{{TEMPORAL_TABLE}}
+| Arm | Overall | Restatement family (R1–R6) | Control family (C1–C6) | Refusal rate | Median latency | Cost / question |
+|---|---|---|---|---|---|---|
+| Arm 3 — FilingDiff (HydraDB + SelfGraph, resolved facts + as_of) | **100.0%** | **100.0%** | 100.0% | 0.0% | 3.01 s | $0.000455 |
+| Arm 2 — Vector RAG + same metadata filter | **75.0%** | **50.0%** | 100.0% | 0.0% | 1.90 s | $0.000433 |
+
+**Per-question.** Arm 2 missed R1, R2, R3 — on the current-value questions it returns the superseded $18,434M from the FY2017 10-K (or refuses). Arm 3 missed none. The graph arm's context includes the passage its resolved fact points at (FY2019 10-K p.36, 18,365) plus the explicit resolved-fact line; for *as originally reported* questions it reads the graph with `as_of` and resolves to the FY2017 value (18,434).
 
 **What this suite is — and isn't.** We extracted 16 standard statement metrics (revenue, operating income, net income, diluted EPS, assets, CFO, capex, R&D, …) from every 10-K of the 12 multi-filing companies (41 filings, 859 line items) and compared every pair of filings that report the same fiscal year. Genuine restatements are **rare**: after verification exactly **one** genuine restated line item exists in this corpus — **Amazon FY2017 cash from operations: $18,434M in the FY2017 10-K → $18,365M in the FY2019 10-K**. (Apparent conflicts in Corning, 3M and Best Buy were definitional — pre-NCI vs attributable net income; "total capex" vs cash-flow additions — and were removed from the graph rather than counted as wins.) The restatement family (R1–R6) probes that fact from both time directions: *current* value, *as originally reported*, and the *delta*. The control family (C1–C6) asks unchanged metrics to check that the graph does not invent supersessions. The suite is constructed, not an official split; it is reported separately from FinanceBench.
 
@@ -86,7 +102,7 @@ Run: `make eval-temporal` → `results/eval_temporal.json`
 ## What the graph does that a vector index cannot
 
 1. **Path and provenance, not a similarity score.** Every answer carries the actual traversal (`Company(3M) -[:FILED]-> Filing(3M_2018_10K) -[:HAS_PASSAGE]-> 604 passages`) and verbatim page proofs.
-2. **Entity resolution through the ontology.** 16 of 114 FinanceBench questions name companies as `AMEX`, `JPM`, `Coca Cola`, `AES`, `MGM` — the literal metadata-filter string match misses them; HydraDB `Company.aliases` resolves them (`resolve_company_graph`, 15 ms for four lookups). Arm 2, the filtered baseline, gets no such help.
+2. **Entity resolution through the ontology.** 16 of 114 FinanceBench questions name companies as `AMEX`, `JPM`, `Coca Cola`, `AES`, `MGM` — the literal metadata-filter string match misses them; HydraDB `Company.aliases` resolves 14 of them (`resolve_company_graph`, 15 ms for four lookups) to the right Company → Filing scope. Accuracy on that subset tied the baseline (6/14 each) — the win is a correct path and scope, not a higher score.
 3. **Temporal truth resolution.** `MetricSlot → HAS_VALUE {max_count: 1}` with filing-date `event_time` retires restated values. The graph answers "what is the current value" and "what did the filing say at the time" (`as_of`) from the same structure — and `Filing Diff` is computed from resolved graph state, not from a paragraph diff.
 4. **Scope by traversal, not string parsing.** Filing selection walks the graph; comparative-year questions fall back to the earliest later filing that contains the year (`comparative_year` note in the path meta).
 
