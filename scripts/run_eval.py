@@ -77,10 +77,33 @@ def rrf(rankings, k=60):
 
 class Harness:
     def __init__(self):
-        self.conn = psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=30, autocommit=True)
+        self._conn = None
         self.llm = AsyncOpenAI(api_key=os.environ["DEEPSEEK_API_KEY"], base_url=os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com"), timeout=120)
         self._emb = None
         self.qvec_cache = {}
+
+    # Neon (serverless) closes idle connections; reopen once and retry instead of 500-ing.
+    @property
+    def conn(self):
+        if getattr(self, "_conn", None) is None or self._conn.closed:
+            self._conn = psycopg.connect(
+                os.environ["DATABASE_URL"], connect_timeout=30, autocommit=True,
+                keepalives=1, keepalives_idle=30, keepalives_interval=10, keepalives_count=5)
+        return self._conn
+
+    def db(self, fn):
+        for attempt in range(2):
+            try:
+                return fn(self.conn)
+            except psycopg.OperationalError:
+                try: self._conn.close()
+                except Exception: pass
+                self._conn = None
+                if attempt == 1: raise
+        return None
+
+    def execute(self, sql, params=()):
+        return self.db(lambda c: c.execute(sql, params))
 
     def embed_query(self, q):
         if q in self.qvec_cache: return self.qvec_cache[q]
@@ -96,10 +119,12 @@ class Harness:
 
     # ---- SQL helpers ---------------------------------------------------------
     def _rows(self, sql, params):
-        with self.conn.cursor() as cur:
-            cur.execute(sql, params)
-            cols = [d.name for d in cur.description]
-            return [dict(zip(cols, r)) for r in cur.fetchall()]
+        def run(c):
+            with c.cursor() as cur:
+                cur.execute(sql, params)
+                cols = [d.name for d in cur.description]
+                return [dict(zip(cols, r)) for r in cur.fetchall()]
+        return self.db(run)
 
     def dense(self, q, where="", params=(), limit=TOP_K, cand_ids=None):
         qv = self.qvec_lit(q)
@@ -371,13 +396,13 @@ async def run(args):
     _txt = (DATA / "financebench_open_source.jsonl").read_text().strip()
     rows_q = json.loads(_txt) if _txt.startswith("[") else [json.loads(l) for l in _txt.splitlines()]
     H = Harness()
-    have = {r[0] for r in H.conn.execute("select distinct doc_name from passages").fetchall()}
+    have = {r[0] for r in H.execute("select distinct doc_name from passages").fetchall()}
     qs = [r for r in rows_q if r["doc_name"] in have]
     if args.limit: qs = qs[:args.limit]
     companies = sorted({r["company"] for r in rows_q})
     H.company_names = companies
     run_id = args.run_id or f"run-{uuid.uuid4().hex[:8]}"
-    H.conn.execute("INSERT INTO eval_runs(run_id, benchmark, meta) VALUES (%s,%s,%s) ON CONFLICT (run_id) DO NOTHING",
+    H.execute("INSERT INTO eval_runs(run_id, benchmark, meta) VALUES (%s,%s,%s) ON CONFLICT (run_id) DO NOTHING",
                    (run_id, "financebench_open_source", json.dumps({"n": len(qs), "excluded_missing_docs": 150 - len([r for r in rows_q if r['doc_name'] in have]), "model": EVAL_MODEL})))
     print(f"run_id={run_id} questions={len(qs)} excluded={150-len([r for r in rows_q if r['doc_name'] in have])}", flush=True)
 

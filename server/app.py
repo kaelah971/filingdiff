@@ -44,9 +44,12 @@ class QueryIn(BaseModel):
 
 @app.get("/api/health")
 async def health():
-    h = harness()
-    n = h.conn.execute("select count(*) from passages").fetchone()[0]
-    return {"ok": True, "passages": n, "model": EVAL_MODEL}
+    try:
+        h = harness()
+        n = h.execute("select count(*) from passages").fetchone()[0]
+        return {"ok": True, "passages": n, "model": EVAL_MODEL}
+    except Exception as e:
+        return {"ok": False, "error": str(e)[:200], "model": EVAL_MODEL}
 
 
 @app.get("/api/companies")

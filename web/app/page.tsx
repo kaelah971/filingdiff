@@ -95,7 +95,7 @@ function Proof({ c, flash }: { c: Citation; flash: boolean }) {
         <span>{c.docName} · p.{c.pageNum}</span>
       </header>
       <div className="proof-body"><Highlighted text={c.excerpt} /></div>
-      <footer className="proof-foot">VERBATIM EXTRACT · SOURCE OF RECORD</footer>
+      <footer className="proof-foot">EXACT TEXT FROM THE FILING</footer>
     </article>
   );
 }
@@ -112,11 +112,17 @@ function CompanySelect({ companies, value, onChange, allowAll }: { companies: Co
 
 /* ------------------------------------------------------------------ tab 1 */
 
-function AskTab({ companies }: { companies: CompanyRow[] }) {
-  const [company, setCompany] = useState("3M");
+const EXAMPLES = [
+  { company: "3M", label: "FY2018 capital expenditure", q: "What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response to the question by relying on the details shown in the cash flow statement." },
+  { company: "Amazon", label: "current cash from operations, FY2017", q: "What is Amazon's most recently reported cash from operations for FY2017?" },
+  { company: "Coca-Cola", label: "FY2022 revenue", q: "What was Coca-Cola's revenue for FY2022?" },
+];
+
+function AskTab({ companies, initialQuestion, initialCompany }: { companies: CompanyRow[]; initialQuestion?: string; initialCompany?: string }) {
+  const [company, setCompany] = useState(initialCompany ?? "3M");
   const [year, setYear] = useState("");
   const [form, setForm] = useState("");
-  const [question, setQuestion] = useState("What is the FY2018 capital expenditure amount (in USD millions) for 3M? Give a response by relying on the details shown in the cash flow statement.");
+  const [question, setQuestion] = useState(initialQuestion ?? EXAMPLES[0].q);
   const [res, setRes] = useState<QueryResp | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -124,13 +130,22 @@ function AskTab({ companies }: { companies: CompanyRow[] }) {
 
   const years = useMemo(() => companies.find((c) => c.company === company)?.years ?? [], [companies, company]);
 
-  async function run(q?: string) {
+  async function run(q?: string, companyOverride?: string, yearOverride?: string, formOverride?: string) {
     const text = (q ?? question).trim();
     if (!text) return;
+    const useCompany = companyOverride ?? company;
+    const useYear = yearOverride ?? year;
+    const useForm = formOverride ?? form;
     setBusy(true); setErr(null); setRes(null);
     try {
-      const r = await call<QueryResp>("/api/query", { question: text, company: company || undefined, fiscalYear: year ? Number(year) : undefined, formType: form || undefined });
+      const r = await call<QueryResp>("/api/query", {
+        question: text,
+        company: useCompany || undefined,
+        fiscalYear: useYear ? Number(useYear) : undefined,
+        formType: useForm || undefined,
+      });
       setRes(r);
+      setTimeout(() => document.querySelector(".result")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
     } catch (e) { setErr(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
   }
@@ -143,7 +158,17 @@ function AskTab({ companies }: { companies: CompanyRow[] }) {
 
   return (
     <div className="panel">
-      <p className="lede">Ask a question the way an analyst would. FilingDiff resolves the company in the graph, walks to the right filing, ranks passages, and hands back the exact pages — or says it cannot verify.</p>
+      <p className="lede">Ask in your own words. FilingDiff finds the company, walks to the right filing, and shows the number with the page it came from. If the filings don’t support an answer, it says so instead of guessing.</p>
+      <div>
+        <div className="subhead"><h2>Try one of these</h2><span className="count">one click</span></div>
+        <div className="examples">
+          {EXAMPLES.map((ex) => (
+            <button key={ex.label} className="example" onClick={() => { setCompany(ex.company); setYear(""); setForm(""); setQuestion(ex.q); run(ex.q, ex.company, "", ""); }}>
+              <span className="e-company">{ex.company}</span>{ex.label}
+            </button>
+          ))}
+        </div>
+      </div>
       <div className="scopebar">
         <div className="field"><label className="label" htmlFor="ask-company">Company</label>
           <CompanySelect companies={companies} value={company} onChange={setCompany} allowAll /></div>
@@ -152,32 +177,32 @@ function AskTab({ companies }: { companies: CompanyRow[] }) {
             <option value="">Any</option>
             {years.map((y) => <option key={y} value={y}>FY{y}</option>)}
           </select></div>
-        <div className="field"><label className="label" htmlFor="ask-form">Form</label>
+        <div className="field"><label className="label" htmlFor="ask-form">Filing type</label>
           <select id="ask-form" className="select" value={form} onChange={(e) => setForm(e.target.value)}>
             <option value="">Any</option><option>10-K</option><option>10-Q</option><option>8-K</option><option>EARNINGS</option>
           </select></div>
-        <button className="btn" onClick={() => run()} disabled={busy}>{busy ? "Traversing…" : "Traverse & verify"}</button>
+        <button className="btn" onClick={() => run()} disabled={busy}>{busy ? "Looking…" : "Find the answer"}</button>
       </div>
-      <div className="field"><label className="label" htmlFor="ask-q">Question</label>
+      <div className="field"><label className="label" htmlFor="ask-q">Your question</label>
         <textarea id="ask-q" className="textarea" style={{ minHeight: 78, fontSize: 16 }} value={question} onChange={(e) => setQuestion(e.target.value)} /></div>
-      {err && <div className="error">{err}</div>}
+      {err && <div className="error">We couldn’t reach the service just now. It may be waking up — try again in a few seconds.<br /><button className="btn ghost small" style={{ marginTop: 8 }} onClick={() => run()}>Try again</button></div>}
       {busy && <div className="card"><div className="skeleton" style={{ width: "40%" }} /><div className="skeleton" style={{ width: "85%", height: 26, marginTop: 14 }} /><div className="skeleton" style={{ width: "60%", marginTop: 14 }} /></div>}
       {res && (
         <div className="result">
           <section className={`card ${res.verified ? "green" : "amber"}`}>
             <div className="answerhead">
-              <span className={`badge ${res.verified ? "verified" : "unverified"}`}>{res.verified ? "● Verified in filings" : "▲ Unverified in filings"}</span>
-              <span className="eyebrow">{ms(res.latencyMs)} · {usd(res.costUsd)} · {res.citations.length} sources</span>
+              <span className={`badge ${res.verified ? "verified" : "unverified"}`}>{res.verified ? "● Checked in the filings" : "▲ Not in these filings"}</span>
+              <span className="eyebrow">{ms(res.latencyMs)} · {usd(res.costUsd)} · {res.citations.length} pages</span>
             </div>
             <p className={`answer ${res.verified ? "" : "unverified"}`}>
-              {res.verified ? <AnswerText text={res.answer} onCite={onCite} /> : res.answer}
+              {res.verified ? <AnswerText text={res.answer} onCite={onCite} /> : "The filings we searched don’t contain enough evidence to answer this. Try another question, or widen the company / year."}
             </p>
             <Ribbon path={res.pathTrace} yearNote={res.yearNote} />
           </section>
 
           {res.resolvedFacts.length > 0 && (
             <div>
-              <div className="subhead"><h2>Resolved state in HydraDB</h2><span className="count">current as-of now · supersede history kept</span></div>
+              <div className="subhead"><h2>What the graph already knows</h2><span className="count">current value · older values kept as history</span></div>
               <div className="facts">{res.resolvedFacts.map((f, i) => (
                 <div className="fact" key={i}><b>{f.slot}</b><span>= {String(f.value)} {f.unit || ""}</span>
                   <span className="muted mono" style={{ fontSize: 11 }}>source {f.source_doc} p.{f.source_page}</span></div>
@@ -187,7 +212,7 @@ function AskTab({ companies }: { companies: CompanyRow[] }) {
 
           {res.citations.length > 0 && (
             <div>
-              <div className="subhead"><h2>Sources of record</h2><span className="count">{res.citations.length} passages · verbatim from parsed PDF pages</span></div>
+              <div className="subhead"><h2>The pages behind this answer</h2><span className="count">{res.citations.length} excerpts · exact text from the filing</span></div>
               <div className="cites">{res.citations.map((c) => <Proof key={c.index} c={c} flash={flash === c.index} />)}</div>
             </div>
           )}
@@ -217,22 +242,23 @@ function DiffTab({ companies }: { companies: CompanyRow[] }) {
 
   return (
     <div className="panel">
-      <p className="lede">Compare what the graph held at two points in <em>valid time</em>. A later filing that restates an earlier figure supersedes it; the old value stays quarantined, not deleted. This reads HydraDB <span className="mono">as_of</span> each date — not ingest time.</p>
-      <div className="scopebar" style={{ gridTemplateColumns: "1.2fr 0.7fr 0.7fr auto" }}>
+      <p className="lede">See what a company changed between two dates. When a later filing restates a number, the old value is retired — not deleted — so you can compare what was said then with what is said now.</p>
+      <p className="hint">Try <b>Amazon</b>, 2019-01-01 → 2021-01-01: its FY2017 cash from operations was restated from $18,434M to $18,365M.</p>
+      <div className="scopebar diff">
         <div className="field"><label className="label">Company</label><CompanySelect companies={companies} value={company} onChange={setCompany} /></div>
-        <div className="field"><label className="label">As of (before)</label><input className="input mono" type="date" value={since} onChange={(e) => setSince(e.target.value)} /></div>
-        <div className="field"><label className="label">As of (after)</label><input className="input mono" type="date" value={until} onChange={(e) => setUntil(e.target.value)} /></div>
-        <button className="btn" onClick={run} disabled={busy || !company}>{busy ? "Reading…" : "Compare dates"}</button>
+        <div className="field"><label className="label">Before</label><input className="input mono" type="date" value={since} onChange={(e) => setSince(e.target.value)} /></div>
+        <div className="field"><label className="label">After</label><input className="input mono" type="date" value={until} onChange={(e) => setUntil(e.target.value)} /></div>
+        <button className="btn" onClick={run} disabled={busy || !company}>{busy ? "Reading…" : "See what changed"}</button>
       </div>
-      {err && <div className="error">{err}</div>}
+      {err && <div className="error">We couldn’t reach the service just now. Try again in a few seconds.</div>}
       {busy && <div className="card"><div className="skeleton" style={{ width: "55%" }} /></div>}
       {res && (
         <>
           <div className="subhead"><h2>{res.company} · {res.since} → {res.until}</h2>
             <span className="count">{(res.stateSince as unknown[]).length} facts before · {(res.stateUntil as unknown[]).length} after</span></div>
           <div className="diffcols">
-            <div className="diffcol changed"><h3>Restated · superseded</h3>
-              {res.changed.length === 0 && <div className="diffitem muted">No restated facts in this window.</div>}
+            <div className="diffcol changed"><h3>Changed or restated</h3>
+              {res.changed.length === 0 && <div className="diffitem muted">Nothing was restated in this window.</div>}
               {res.changed.map((c, i) => (
                 <div className="diffitem" key={i}>
                   <span className="what">{c.metric} · {c.period}</span>
@@ -240,8 +266,8 @@ function DiffTab({ companies }: { companies: CompanyRow[] }) {
                   <span className="src">was {c.old.source_doc} p.{c.old.source_page} · now {c.new.source_doc} p.{c.new.source_page}</span>
                 </div>))}
             </div>
-            <div className="diffcol added"><h3>New facts added</h3>
-              {res.added.length === 0 && <div className="diffitem muted">No new facts recorded.</div>}
+            <div className="diffcol added"><h3>New facts</h3>
+              {res.added.length === 0 && <div className="diffitem muted">No new facts in this window.</div>}
               {res.added.map((a, i) => (
                 <div className="diffitem" key={i}>
                   <span className="what">{a.metric} · {a.period}</span>
@@ -249,7 +275,7 @@ function DiffTab({ companies }: { companies: CompanyRow[] }) {
                   <span className="src">{a.source_doc || "—"} p.{a.source_page ?? "—"}</span>
                 </div>))}
             </div>
-            <div className="diffcol"><h3>Filings filed in window</h3>
+            <div className="diffcol"><h3>New filings</h3>
               {res.newFilings.length === 0 && <div className="diffitem muted">No new filings between these dates.</div>}
               {res.newFilings.map((f, i) => (
                 <div className="diffitem" key={i}>
@@ -292,30 +318,30 @@ function IngestTab({ companies, onAsk }: { companies: CompanyRow[]; onAsk: (q: s
 
   return (
     <div className="panel">
-      <p className="lede">Paste a new filing, earnings release or guidance update. SelfGraph turns it into graph facts with a filing-date event time; a newer value for the same metric and period supersedes the old one — no retraining, no re-index.</p>
-      <div className="scopebar" style={{ gridTemplateColumns: "1.1fr 1fr 0.6fr" }}>
+      <p className="lede">Paste a new filing, earnings release or guidance update. It is added to the graph with its filing date; a newer value for the same measure replaces the old one, and the old value stays as history.</p>
+      <div className="scopebar ingest">
         <div className="field"><label className="label">Company</label><CompanySelect companies={companies} value={company} onChange={setCompany} /></div>
-        <div className="field"><label className="label">Document label</label><input className="input mono" value={docName} onChange={(e) => setDocName(e.target.value)} /></div>
-        <div className="field"><label className="label">Filing date (event time)</label><input className="input mono" type="date" value={eventTime} onChange={(e) => setEventTime(e.target.value)} /></div>
+        <div className="field"><label className="label">Document name</label><input className="input mono" value={docName} onChange={(e) => setDocName(e.target.value)} /></div>
+        <div className="field"><label className="label">Filing date</label><input className="input mono" type="date" value={eventTime} onChange={(e) => setEventTime(e.target.value)} /></div>
       </div>
       <div className="field"><label className="label">Filing text</label><textarea className="textarea" value={text} onChange={(e) => setText(e.target.value)} /></div>
-      <div className="scopebar" style={{ gridTemplateColumns: "1fr 0.7fr 0.7fr 0.7fr auto" }}>
-        <div className="field"><label className="label">Metric (optional — blank = auto-extract)</label><input className="input mono" value={metric} onChange={(e) => setMetric(e.target.value)} /></div>
-        <div className="field"><label className="label">Period</label><input className="input mono" value={period} onChange={(e) => setPeriod(e.target.value)} /></div>
+      <div className="scopebar metric">
+        <div className="field"><label className="label">Measure (optional)</label><input className="input mono" value={metric} onChange={(e) => setMetric(e.target.value)} /></div>
+        <div className="field"><label className="label">For period</label><input className="input mono" value={period} onChange={(e) => setPeriod(e.target.value)} /></div>
         <div className="field"><label className="label">Value</label><input className="input mono" value={value} onChange={(e) => setValue(e.target.value)} /></div>
         <div className="field"><label className="label">Unit</label><input className="input mono" value={unit} onChange={(e) => setUnit(e.target.value)} /></div>
-        <button className="btn" onClick={run} disabled={busy || !company || !text.trim()}>{busy ? "Writing to graph…" : "Ingest & supersede"}</button>
+        <button className="btn" onClick={run} disabled={busy || !company || !text.trim()}>{busy ? "Saving…" : "Add this filing"}</button>
       </div>
-      {err && <div className="error">{err}</div>}
+      {err && <div className="error">We couldn’t add this filing just now. Try again in a few seconds.</div>}
       {busy && <div className="card"><div className="skeleton" style={{ width: "45%" }} /></div>}
       {res && (
         <section className="card green">
           <div className="answerhead">
-            <span className="badge verified">● Ingested into HydraDB</span>
-            <span className="eyebrow">{res.relationsWritten} relations written</span>
+            <span className="badge verified">● Added to the graph</span>
+            <span className="eyebrow">{res.relationsWritten} facts and links saved</span>
           </div>
           <p className="answer" style={{ fontSize: 22 }}>{res.company} · {res.filing} · filed {res.eventTime}</p>
-          {res.factsExtracted.length === 0 && <p className="muted">No numeric metric was extracted from this text — the passage and filing were still linked into the graph.</p>}
+          {res.factsExtracted.length === 0 && <p className="muted">No number was found in this text, so only the filing and its text were saved.</p>}
           <div className="facts">{res.factsExtracted.map((f, i) => (
             <div className="fact" key={i}><b>{f.metric} · {f.period}</b><span>= {f.value}</span><span className="muted mono" style={{ fontSize: 11 }}>now the current value; prior value kept as history</span></div>
           ))}</div>
@@ -324,7 +350,7 @@ function IngestTab({ companies, onAsk }: { companies: CompanyRow[]; onAsk: (q: s
               <button className="btn ghost small" onClick={() => {
                 const f = res.factsExtracted[0];
                 onAsk(`What is ${res.company}'s ${f.metric} for ${f.period}?`, res.company);
-              }}>Verify the new truth in Ask & Verify →</button>
+              }}>Ask about this new figure →</button>
             </div>
           )}
         </section>
@@ -336,11 +362,11 @@ function IngestTab({ companies, onAsk }: { companies: CompanyRow[]; onAsk: (q: s
 /* ------------------------------------------------------------------ tab 4 */
 
 const ARM_LABEL: Record<string, { name: string; sub: string }> = {
-  arm1_vector_flat: { name: "Vector RAG — flat", sub: "dense top-8 over all 32k chunks" },
-  arm2_vector_filtered: { name: "Vector RAG + same scope filter", sub: "dense top-8, company/year/form metadata WHERE" },
-  arm3_filingdiff_graph: { name: "FilingDiff — HydraDB traversal", sub: "Company→Filing→Passage graph scope · hybrid rank · resolved facts" },
-  arm4_ablate_graph: { name: "Ablated graph", sub: "same hybrid ranker, scope edges removed" },
-  arm2b_filtered_hybrid: { name: "Diagnostic — filtered hybrid", sub: "metadata filter + same hybrid ranker" },
+  arm1_vector_flat: { name: "Standard search — everything", sub: "looks through all 32,000 passages" },
+  arm2_vector_filtered: { name: "Standard search — filtered", sub: "only the filings for the company and year in the question" },
+  arm3_filingdiff_graph: { name: "FilingDiff — graph-guided", sub: "follows the company → filing → page links; uses facts the graph has already resolved" },
+  arm4_ablate_graph: { name: "FilingDiff without its links", sub: "same search, company → filing links removed (the control)" },
+  arm2b_filtered_hybrid: { name: "Diagnostic — filtered hybrid", sub: "same filter, same ranking as FilingDiff" },
 };
 
 function ArmTable({ summary, highlight }: { summary: Record<string, ArmSummary>; highlight: string[] }) {
@@ -349,19 +375,19 @@ function ArmTable({ summary, highlight }: { summary: Record<string, ArmSummary>;
   const best = Math.max(...keys.map((k) => summary[k].answer_accuracy), 0.0001);
   return (
     <div className="tablewrap"><table className="bench">
-      <thead><tr><th>Arm</th><th>Answer accuracy</th><th className="num">Recall@8</th><th className="num">Refusal rate</th><th className="num">Median latency</th><th className="num">$/question</th><th className="num">n</th></tr></thead>
+      <thead><tr><th>Version</th><th>Correct answers</th><th className="num">Right page in top 8</th><th className="num">Says “can’t verify”</th><th className="num">Typical time</th><th className="num">Cost / question</th><th className="num">Questions</th></tr></thead>
       <tbody>{keys.map((k) => {
         const s = summary[k]; const l = ARM_LABEL[k] || { name: k, sub: "" };
         return (
           <tr key={k} className={highlight.includes(k) ? "ours" : ""}>
             <td className="arm">{l.name}<small>{l.sub}</small></td>
-            <td><span className="mono" style={{ fontWeight: 500 }}>{pct(s.answer_accuracy)}</span>
+            <td data-label="Correct answers"><span className="mono" style={{ fontWeight: 500 }}>{pct(s.answer_accuracy)}</span>
               <div className="bar"><span style={{ width: `${Math.max(2, (s.answer_accuracy / best) * 100)}%` }} /></div></td>
-            <td className="num">{pct(s.evidence_recall_at_8)}</td>
-            <td className="num">{pct(s.refusal_rate)}</td>
-            <td className="num">{ms(s.median_latency_ms)}</td>
-            <td className="num">{usd(s.mean_cost_per_question_usd)}</td>
-            <td className="num">{s.n}</td>
+            <td className="num" data-label="Right page in top 8">{pct(s.evidence_recall_at_8)}</td>
+            <td className="num" data-label="Says can’t verify">{pct(s.refusal_rate)}</td>
+            <td className="num" data-label="Typical time">{ms(s.median_latency_ms)}</td>
+            <td className="num" data-label="Cost / question">{usd(s.mean_cost_per_question_usd)}</td>
+            <td className="num" data-label="Questions">{s.n}</td>
           </tr>);
       })}</tbody>
     </table></div>
@@ -377,25 +403,30 @@ function BenchTab() {
   const fb = data.financebench; const tp = data.temporal;
   return (
     <div className="panel">
-      <p className="lede">Every number below is read from <span className="mono">results/eval_report.json</span>, produced by <span className="mono">make eval</span>. Same chunks, same pages, same model, same prompt across arms.</p>
+      <p className="lede">Four versions of the same system, on the same 114 real SEC questions, with the same documents, model and prompt. Each answer was checked against the official answer.</p>
+      <div className="plainbox"><b>How to read the table.</b> “Correct answers” means the answer matched the official answer. “Right page in top 8” means the correct page was in the eight pages the system looked at. The fair comparison is <b>FilingDiff</b> against <b>Standard search — filtered</b>, because that version already knows the company and year. Comparing against “everything” would flatter us.</div>
       {!fb && !tp && <div className="card"><p className="muted" style={{ margin: 0 }}>No evaluation report yet. Run <span className="mono">make eval</span> to populate it.</p></div>}
       {fb && (
         <>
-          <div className="subhead"><h2>Benchmark A · FinanceBench open-source 150</h2>
-            <span className="count">{fb.n_questions} questions scored · {fb.excluded_questions_missing_pdf ?? 0} excluded (PDF unavailable) · {fb.model} · {fb.embedding_model}</span></div>
+          <div className="subhead"><h2>Test A · real SEC questions (FinanceBench)</h2>
+            <span className="count">{fb.n_questions} questions scored · {fb.excluded_questions_missing_pdf ?? 0} left out (filing PDFs unavailable) · {fb.model} · {fb.embedding_model}</span></div>
           <ArmTable summary={fb.summary} highlight={["arm3_filingdiff_graph"]} />
           <div className="notes">
-            <span>Headline comparison is <b>arm 3 vs arm 2</b> — filtered vector RAG is the baseline that already gets the metadata filter. <b>arm 4</b> removes the graph scope edges from arm 3&apos;s own pipeline.</span>
-            <span>Cost uses published {fb.model} off-peak token prices (${(fb as BenchReport & { price_assumption_usd_per_m?: { input: number; output: number } }).price_assumption_usd_per_m?.input ?? "—"}/M in, ${(fb as BenchReport & { price_assumption_usd_per_m?: { input: number; output: number } }).price_assumption_usd_per_m?.output ?? "—"}/M out).</span>
+            <span><b>Why the last row matters:</b> remove FilingDiff’s company → filing links and it drops back to the level of searching everything. That is the graph doing the work.</span>
+            <span><b>Where the difference lives:</b> on the 20 questions where the graph already holds a resolved figure, FilingDiff answered <b>80%</b> correctly vs <b>55%</b> for filtered search. On the other 82 questions both are identical (31/82 each).</span>
+            <span>Cost uses published {fb.model} off-peak prices (${(fb as BenchReport & { price_assumption_usd_per_m?: { input: number; output: number } }).price_assumption_usd_per_m?.input ?? "—"}/M tokens in, ${(fb as BenchReport & { price_assumption_usd_per_m?: { input: number; output: number } }).price_assumption_usd_per_m?.output ?? "—"}/M out).</span>
           </div>
         </>
       )}
       {tp && (
         <>
-          <div className="subhead"><h2>Benchmark B · Temporal supersession suite</h2>
-            <span className="count">{tp.n_questions} constructed questions · restatements & superseded guidance across filings</span></div>
+          <div className="subhead"><h2>Test B · what changed between filings</h2>
+            <span className="count">{tp.n_questions} questions about restated and unchanged figures</span></div>
           <ArmTable summary={tp.summary} highlight={["arm3_filingdiff_graph"]} />
-          <div className="notes"><span>Vector retrieval has no notion of which value is current; the graph resolves the latest non-superseded fact as of the asked date.</span></div>
+          <div className="notes">
+            <span><b>Restatement questions</b> ask for a figure that a later filing changed (Amazon FY2017 cash from operations). <b>Unchanged-fact questions</b> are the control: both should answer them, so a win there would be suspicious.</span>
+            <span>Ordinary search has no idea which value is current — it returns whatever page matches best. The graph knows which figure is still in force, and what it was before the change.</span>
+          </div>
         </>
       )}
     </div>
@@ -416,10 +447,10 @@ export default function Page() {
   }, []);
 
   const nav: { id: TabId; glyph: string; label: string; title: string }[] = [
-    { id: "ask", glyph: "Q", label: "Ask & Verify", title: "Ask a filing." },
-    { id: "diff", glyph: "Δ", label: "Filing Diff", title: "What changed between filings." },
-    { id: "ingest", glyph: "+", label: "Live Ingest", title: "Teach the graph a new truth." },
-    { id: "bench", glyph: "=", label: "Benchmark", title: "The proof, rerunnable." },
+    { id: "ask", glyph: "Q", label: "Ask & verify", title: "Ask what a filing says." },
+    { id: "diff", glyph: "Δ", label: "What changed", title: "See what changed between filings." },
+    { id: "ingest", glyph: "+", label: "Add a filing", title: "Add a new filing." },
+    { id: "bench", glyph: "=", label: "Test results", title: "The test results." },
   ];
   const current = nav.find((n) => n.id === tab)!;
   const askRef = useRef<{ q: string; c: string } | null>(null);
@@ -441,9 +472,9 @@ export default function Page() {
           ))}
         </nav>
         <div className="railfoot">
-          <div className="statusrow"><span className={`dot ${health ? "" : "off"}`} />HYDRADB · bolt :7687</div>
-          <div className="statusrow"><span className={`dot ${health ? "" : "off"}`} />NEON · {health ? health.passages.toLocaleString() : "—"} passages</div>
-          <div>{health?.model ? `MODEL · ${health.model}` : "MODEL · —"}</div>
+          <div className="statusrow"><span className={`dot ${health ? "" : "off"}`} />Graph connected</div>
+          <div className="statusrow"><span className={`dot ${health ? "" : "off"}`} />{health ? health.passages.toLocaleString() : "—"} document passages</div>
+          <div>{health?.model ? `Answers by ${health.model}` : "Service offline"}</div>
         </div>
       </aside>
 
@@ -455,8 +486,8 @@ export default function Page() {
           </div>
           <div className="meta">HYDRADB + SELFGRAPH<br />TEMPORALLY VERSIONED<br />EVIDENCE FIRST</div>
         </header>
-        {apiErr && <div className="error" style={{ marginBottom: 16 }}>API unreachable at {API}: {apiErr}. Start it with <span className="mono">make api</span>.</div>}
-        {tab === "ask" && <AskTab companies={companies} key={askRef.current?.q ?? "ask"} />}
+        {apiErr && <div className="error" style={{ marginBottom: 16 }}>We can’t reach the service right now. Give it a few seconds and reload the page.</div>}
+        {tab === "ask" && <AskTab companies={companies} initialQuestion={askRef.current?.q} initialCompany={askRef.current?.c} key={askRef.current?.q ?? "ask"} />}
         {tab === "diff" && <DiffTab companies={companies} />}
         {tab === "ingest" && <IngestTab companies={companies} onAsk={onAsk} />}
         {tab === "bench" && <BenchTab />}

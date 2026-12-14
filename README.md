@@ -13,10 +13,10 @@ FilingDiff is an SEC-filing verification workbench built for **Prove It: the Hyd
 
 | Tab | What it does |
 |---|---|
-| **Ask & Verify** | Company / fiscal-year / form scope → HydraDB traversal `Company → Filing → Passage` → grounded answer with `[n]` citations, the traversal **path ribbon**, verbatim page proofs, and resolved graph facts. Refuses with `UNVERIFIED_IN_FILINGS` when the evidence is absent. |
-| **Filing Diff** | Reads the graph at two points in **valid time** (`as_of`), deterministic diff of restated facts (old → new, with both source pages), newly added facts, and filings filed in the window. |
-| **Live Ingest** | Paste a new filing / earnings release with a filing date → SelfGraph writes it into HydraDB → a newer value for the same metric+period **supersedes** the old one. Query the new truth immediately. |
-| **Benchmark Proof** | Live view of `results/eval_report.json` and `results/eval_temporal.json` — all four arms, accuracies, recall, refusals, latency, cost. |
+| **Ask & verify** | Company / fiscal-year / form scope → HydraDB traversal `Company → Filing → Passage` → grounded answer with `[n]` citations, the traversal **path ribbon**, verbatim page proofs, and resolved graph facts. Refuses with `UNVERIFIED_IN_FILINGS` when the evidence is absent. |
+| **What changed** | Reads the graph at two points in **valid time** (`as_of`), deterministic diff of restated facts (old → new, with both source pages), newly added facts, and filings filed in the window. |
+| **Add a filing** | Paste a new filing / earnings release with a filing date → SelfGraph writes it into HydraDB → a newer value for the same metric+period **supersedes** the old one. Query the new truth immediately. |
+| **Test results** | Live view of `results/eval_report.json` and `results/eval_temporal.json` — all four arms, accuracies, recall, refusals, latency, cost. |
 
 ---
 
@@ -37,6 +37,8 @@ FilingDiff is an SEC-filing verification workbench built for **Prove It: the Hyd
                                   ▲
                        Cloudflare quick tunnel  →  public URL
 ```
+
+The API reconnects to Postgres automatically (Neon closes idle connections) and runs under a small supervisor loop, so a dropped connection cannot take the demo down. The UI is phone-first: no horizontal overflow at 430 px, controls stack, and the results table becomes cards.
 
 **Neon Postgres (pgvector)** holds the 32,092 parsed chunks + 384-d embeddings (`BAAI/bge-small-en-v1.5`) so the vector arms are a fair, same-text baseline and the local machine stays light. **HydraDB is the graph**: traversal, scope resolution, aliases, and temporal state all live there.
 
