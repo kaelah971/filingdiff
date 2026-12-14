@@ -1,0 +1,7198 @@
+{
+ "3M_2018_10K": {
+  "doc": "3M_2018_10K",
+  "company": "3M",
+  "doc_period": 2018,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 32765,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Net sales $ 32,765 $ 31,657 $ 30,109"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2017",
+    "value": 31657,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Net sales $ 32,765 $ 31,657 $ 30,109"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2016",
+    "value": 30109,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Net sales $ 32,765 $ 31,657 $ 30,109"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2018",
+    "value": 16682,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Cost of sales 16,682 16,055 15,118"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2017",
+    "value": 16055,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Cost of sales 16,682 16,055 15,118"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2016",
+    "value": 15118,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Cost of sales 16,682 16,055 15,118"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2018",
+    "value": 7207,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Operating income 7,207 7,692 7,027"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2017",
+    "value": 7692,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Operating income 7,207 7,692 7,027"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2016",
+    "value": 7027,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Operating income 7,207 7,692 7,027"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 5349,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Net income attributable to 3M $ 5,349 $ 4,858 $ 5,050"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2017",
+    "value": 4858,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Net income attributable to 3M $ 5,349 $ 4,858 $ 5,050"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2016",
+    "value": 5050,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Net income attributable to 3M $ 5,349 $ 4,858 $ 5,050"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2018",
+    "value": 8.89,
+    "unit": "USD",
+    "page": 55,
+    "evidence": "Earnings per share attributable to 3M common shareholders \u2014 diluted $ 8.89 $ 7.93 $ 8.16"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2017",
+    "value": 7.93,
+    "unit": "USD",
+    "page": 55,
+    "evidence": "Earnings per share attributable to 3M common shareholders \u2014 diluted $ 8.89 $ 7.93 $ 8.16"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2016",
+    "value": 8.16,
+    "unit": "USD",
+    "page": 55,
+    "evidence": "Earnings per share attributable to 3M common shareholders \u2014 diluted $ 8.89 $ 7.93 $ 8.16"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2018",
+    "value": 1821,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Research, development and related expenses 1,821 1,870 1,764"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2017",
+    "value": 1870,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Research, development and related expenses 1,821 1,870 1,764"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2016",
+    "value": 1764,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Research, development and related expenses 1,821 1,870 1,764"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2018",
+    "value": 602.0,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Weighted average 3M common shares outstanding \u2014 diluted 602.0 612.7 618.7"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2017",
+    "value": 612.7,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Weighted average 3M common shares outstanding \u2014 diluted 602.0 612.7 618.7"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2016",
+    "value": 618.7,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Weighted average 3M common shares outstanding \u2014 diluted 602.0 612.7 618.7"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2018",
+    "value": 6439,
+    "unit": "USD_m",
+    "page": 45,
+    "evidence": "Net cash provided by operating activities $ 6,439 $ 6,240 $ 6,662"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2017",
+    "value": 6240,
+    "unit": "USD_m",
+    "page": 45,
+    "evidence": "Net cash provided by operating activities $ 6,439 $ 6,240 $ 6,662"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2016",
+    "value": 6662,
+    "unit": "USD_m",
+    "page": 45,
+    "evidence": "Net cash provided by operating activities $ 6,439 $ 6,240 $ 6,662"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2018",
+    "value": 2853,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Cash and cash equivalents $ 2,853 $ 3,053"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2017",
+    "value": 3053,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Cash and cash equivalents $ 2,853 $ 3,053"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2018",
+    "value": 5020,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Accounts receivable \u2014 net of allowances of $95 and $103 5,020 4,911"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2017",
+    "value": 4911,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Accounts receivable \u2014 net of allowances of $95 and $103 5,020 4,911"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2018",
+    "value": 4366,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Total inventories 4,366 4,034"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2017",
+    "value": 4034,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Total inventories 4,366 4,034"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2018",
+    "value": 36500,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Total assets $ 36,500 $ 37,987"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2017",
+    "value": 37987,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Total assets $ 36,500 $ 37,987"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2018",
+    "value": 13411,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Long-term debt 13,411 12,096"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2017",
+    "value": 12096,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Long-term debt 13,411 12,096"
+   }
+  ],
+  "error": ""
+ },
+ "3M_2022_10K": {
+  "doc": "3M_2022_10K",
+  "company": "3M",
+  "doc_period": 2022,
+  "facts": [
+   {
+    "metric": "net_income",
+    "period": "FY2022",
+    "value": 5791.0,
+    "unit": "USD_m",
+    "page": 38,
+    "evidence": "Net income including noncontrolling interest $ 5,791 $ 5,929"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2021",
+    "value": 5929.0,
+    "unit": "USD_m",
+    "page": 38,
+    "evidence": "Net income including noncontrolling interest $ 5,791 $ 5,929"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2022",
+    "value": 34229.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net sales $ 34,229 $ 35,355 $ 32,184"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2021",
+    "value": 35355.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net sales $ 34,229 $ 35,355 $ 32,184"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2020",
+    "value": 32184.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net sales $ 34,229 $ 35,355 $ 32,184"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2022",
+    "value": 19232.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Cost of sales 19,232 18,795 16,605"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2021",
+    "value": 18795.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Cost of sales 19,232 18,795 16,605"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2020",
+    "value": 16605.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Cost of sales 19,232 18,795 16,605"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2022",
+    "value": 6539.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Operating income 6,539 7,369 7,161"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2021",
+    "value": 7369.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Operating income 6,539 7,369 7,161"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2020",
+    "value": 7161.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Operating income 6,539 7,369 7,161"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2022",
+    "value": 5777.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net income attributable to 3M $ 5,777 $ 5,921 $ 5,449"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2021",
+    "value": 5921.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net income attributable to 3M $ 5,777 $ 5,921 $ 5,449"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2020",
+    "value": 5449.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net income attributable to 3M $ 5,777 $ 5,921 $ 5,449"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2022",
+    "value": 567.6,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Weighted average 3M common shares outstanding \u2014 diluted 567.6 585.3 582."
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2021",
+    "value": 585.3,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Weighted average 3M common shares outstanding \u2014 diluted 567.6 585.3 582."
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2022",
+    "value": 1862.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Research, development and related expenses 1,862 1,994 1,878"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2021",
+    "value": 1994.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Research, development and related expenses 1,862 1,994 1,878"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2020",
+    "value": 1878.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Research, development and related expenses 1,862 1,994 1,878"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2022",
+    "value": 3655.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Cash and cash equivalents $ 3,655 $ 4,564"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2021",
+    "value": 4564.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Cash and cash equivalents $ 3,655 $ 4,564"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2022",
+    "value": 4532.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Accounts receivable \u2014 net of allowances of $174 and $189 4,532 4,660"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2021",
+    "value": 4660.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Accounts receivable \u2014 net of allowances of $174 and $189 4,532 4,660"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2022",
+    "value": 5372.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Total inventories 5,372 4,985"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2021",
+    "value": 4985.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Total inventories 5,372 4,985"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2022",
+    "value": 46455.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Total assets $ 46,455 $ 47,072"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2021",
+    "value": 47072.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Total assets $ 46,455 $ 47,072"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2022",
+    "value": 14001.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Long-term debt 14,001 16,056"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2021",
+    "value": 16056.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Long-term debt 14,001 16,056"
+   }
+  ],
+  "error": ""
+ },
+ "AMAZON_2017_10K": {
+  "doc": "AMAZON_2017_10K",
+  "company": "Amazon",
+  "doc_period": 2017,
+  "facts": [
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2015",
+    "value": 12039,
+    "unit": "USD_m",
+    "page": 21,
+    "evidence": "Operating activities $ 12,039 $ 17,272 $ 18,434"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2016",
+    "value": 17272,
+    "unit": "USD_m",
+    "page": 21,
+    "evidence": "Operating activities $ 12,039 $ 17,272 $ 18,434"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2017",
+    "value": 18434,
+    "unit": "USD_m",
+    "page": 21,
+    "evidence": "Operating activities $ 12,039 $ 17,272 $ 18,434"
+   }
+  ],
+  "error": ""
+ },
+ "AMAZON_2019_10K": {
+  "doc": "AMAZON_2019_10K",
+  "company": "Amazon",
+  "doc_period": 2019,
+  "facts": [
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2017",
+    "value": 18365,
+    "unit": "USD_m",
+    "page": 36,
+    "evidence": "Net cash provided by (used in) operating activities 18,365 30,723 38,514"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2018",
+    "value": 30723,
+    "unit": "USD_m",
+    "page": 36,
+    "evidence": "Net cash provided by (used in) operating activities 18,365 30,723 38,514"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2019",
+    "value": 38514,
+    "unit": "USD_m",
+    "page": 36,
+    "evidence": "Net cash provided by (used in) operating activities 18,365 30,723 38,514"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2017",
+    "value": 3033,
+    "unit": "USD_m",
+    "page": 36,
+    "evidence": "Net income 3,033 10,073 11,588"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 10073,
+    "unit": "USD_m",
+    "page": 36,
+    "evidence": "Net income 3,033 10,073 11,588"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2019",
+    "value": 11588,
+    "unit": "USD_m",
+    "page": 36,
+    "evidence": "Net income 3,033 10,073 11,588"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2017",
+    "value": 11955,
+    "unit": "USD_m",
+    "page": 36,
+    "evidence": "Purchases of property and equipment (11,955) (13,427) (16,861)"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2018",
+    "value": 13427,
+    "unit": "USD_m",
+    "page": 36,
+    "evidence": "Purchases of property and equipment (11,955) (13,427) (16,861)"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2019",
+    "value": 16861,
+    "unit": "USD_m",
+    "page": 36,
+    "evidence": "Purchases of property and equipment (11,955) (13,427) (16,861)"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2017",
+    "value": 177866,
+    "unit": "USD_m",
+    "page": 37,
+    "evidence": "Total net sales 177,866 232,887 280,522"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 232887,
+    "unit": "USD_m",
+    "page": 37,
+    "evidence": "Total net sales 177,866 232,887 280,522"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2019",
+    "value": 280522,
+    "unit": "USD_m",
+    "page": 37,
+    "evidence": "Total net sales 177,866 232,887 280,522"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2017",
+    "value": 111934,
+    "unit": "USD_m",
+    "page": 37,
+    "evidence": "Cost of sales 111,934 139,156 165,536"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2018",
+    "value": 139156,
+    "unit": "USD_m",
+    "page": 37,
+    "evidence": "Cost of sales 111,934 139,156 165,536"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2019",
+    "value": 165536,
+    "unit": "USD_m",
+    "page": 37,
+    "evidence": "Cost of sales 111,934 139,156 165,536"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2017",
+    "value": 4106,
+    "unit": "USD_m",
+    "page": 37,
+    "evidence": "Operating income 4,106 12,421 14,541"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2018",
+    "value": 12421,
+    "unit": "USD_m",
+    "page": 37,
+    "evidence": "Operating income 4,106 12,421 14,541"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2019",
+    "value": 14541,
+    "unit": "USD_m",
+    "page": 37,
+    "evidence": "Operating income 4,106 12,421 14,541"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2017",
+    "value": 3033,
+    "unit": "USD_m",
+    "page": 37,
+    "evidence": "Net income $ 3,033 $ 10,073 $ 11,588"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 10073,
+    "unit": "USD_m",
+    "page": 37,
+    "evidence": "Net income $ 3,033 $ 10,073 $ 11,588"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2019",
+    "value": 11588,
+    "unit": "USD_m",
+    "page": 37,
+    "evidence": "Net income $ 3,033 $ 10,073 $ 11,588"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2017",
+    "value": 6.15,
+    "unit": "USD",
+    "page": 37,
+    "evidence": "Diluted earnings per share $ 6.15 $ 20.14 $ 23.01"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2018",
+    "value": 20.14,
+    "unit": "USD",
+    "page": 37,
+    "evidence": "Diluted earnings per share $ 6.15 $ 20.14 $ 23.01"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2019",
+    "value": 23.01,
+    "unit": "USD",
+    "page": 37,
+    "evidence": "Diluted earnings per share $ 6.15 $ 20.14 $ 23.01"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2017",
+    "value": 493,
+    "unit": "USD_m",
+    "page": 37,
+    "evidence": "Diluted 493 500 504"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2018",
+    "value": 500,
+    "unit": "USD_m",
+    "page": 37,
+    "evidence": "Diluted 493 500 504"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2019",
+    "value": 504,
+    "unit": "USD_m",
+    "page": 37,
+    "evidence": "Diluted 493 500 504"
+   }
+  ],
+  "error": ""
+ },
+ "AMCOR_2020_10K": {
+  "doc": "AMCOR_2020_10K",
+  "company": "Amcor",
+  "doc_period": 2020,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2020",
+    "value": 12467.5,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net sales $ 12,467.5 $ 9,458.2 $ 9,319.1"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2019",
+    "value": 9458.2,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net sales $ 12,467.5 $ 9,458.2 $ 9,319.1"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 9319.1,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net sales $ 12,467.5 $ 9,458.2 $ 9,319.1"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2020",
+    "value": 9932.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Cost of sales (9,932.0) (7,659.1) (7,462.3)"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2019",
+    "value": 7659.1,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Cost of sales (9,932.0) (7,659.1) (7,462.3)"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2018",
+    "value": 7462.3,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Cost of sales (9,932.0) (7,659.1) (7,462.3)"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2020",
+    "value": 2535.5,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Gross profit 2,535.5 1,799.1 1,856.8"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2019",
+    "value": 1799.1,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Gross profit 2,535.5 1,799.1 1,856.8"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2018",
+    "value": 1856.8,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Gross profit 2,535.5 1,799.1 1,856.8"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2020",
+    "value": 97.3,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Research and development expenses (97.3) (64.0) (72.7)"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2019",
+    "value": 64.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Research and development expenses (97.3) (64.0) (72.7)"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2018",
+    "value": 72.7,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Research and development expenses (97.3) (64.0) (72.7)"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2020",
+    "value": 994.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Operating income 994.0 791.7 993.9"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2019",
+    "value": 791.7,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Operating income 994.0 791.7 993.9"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2018",
+    "value": 993.9,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Operating income 994.0 791.7 993.9"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2020",
+    "value": 616.6,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net income $ 616.6 $ 437.4 $ 586.6"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2019",
+    "value": 437.4,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net income $ 616.6 $ 437.4 $ 586.6"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 586.6,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net income $ 616.6 $ 437.4 $ 586.6"
+   }
+  ],
+  "error": ""
+ },
+ "AMCOR_2023_10K": {
+  "doc": "AMCOR_2023_10K",
+  "company": "Amcor",
+  "doc_period": 2023,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2023",
+    "value": 14694,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Net sales $ 14,694"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2022",
+    "value": 14544,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Net sales $ 14,544"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2021",
+    "value": 12861,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Net sales $ 12,861"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2023",
+    "value": 11969,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Cost of sales (11,969)"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2022",
+    "value": 11724,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Cost of sales (11,724)"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2021",
+    "value": 10129,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Cost of sales (10,129)"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2023",
+    "value": 2725,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Gross profit 2,725"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2022",
+    "value": 2820,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Gross profit 2,820"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2021",
+    "value": 2732,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Gross profit 2,732"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2023",
+    "value": 101,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Research and development expenses (101)"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2022",
+    "value": 96,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Research and development expenses (96)"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2021",
+    "value": 100,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Research and development expenses (100)"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2023",
+    "value": 1508,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Operating income 1,508"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2022",
+    "value": 1239,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Operating income 1,239"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2021",
+    "value": 1321,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Operating income 1,321"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2023",
+    "value": 1058,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Net income $ 1,058"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2022",
+    "value": 815,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Net income $ 815"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2021",
+    "value": 951,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Net income $ 951"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2023",
+    "value": 0.705,
+    "unit": "USD",
+    "page": 49,
+    "evidence": "Diluted earnings per share $ 0.705"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2022",
+    "value": 0.529,
+    "unit": "USD",
+    "page": 49,
+    "evidence": "Diluted earnings per share $ 0.529"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2021",
+    "value": 0.602,
+    "unit": "USD",
+    "page": 49,
+    "evidence": "Diluted earnings per share $ 0.602"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2023",
+    "value": 689,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Cash and cash equivalents $ 689"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2022",
+    "value": 775,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Cash and cash equivalents $ 775"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2023",
+    "value": 1875,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Trade receivables, net of allowance for credit losses of $21 and $25, respectively 1,875"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2022",
+    "value": 1935,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Trade receivables, net of allowance for credit losses of $21 and $25, respectively 1,935"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2023",
+    "value": 2213,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Raw materials and supplies 992"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2022",
+    "value": 2439,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Raw materials and supplies 1,114"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2023",
+    "value": 17003,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Total assets $ 17,003"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2022",
+    "value": 17426,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Total assets $ 17,426"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2023",
+    "value": 6653,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Long-term debt, less current portion 6,653"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2022",
+    "value": 6340,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Long-term debt, less current portion 6,340"
+   }
+  ],
+  "error": ""
+ },
+ "AMERICANWATERWORKS_2020_10K": {
+  "doc": "AMERICANWATERWORKS_2020_10K",
+  "company": "American Water Works",
+  "doc_period": 2020,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2020",
+    "value": 3777,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Operating revenues $ 3,777 $ 3,610 $ 3,440"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2019",
+    "value": 3610,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Operating revenues $ 3,777 $ 3,610 $ 3,440"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 3440,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Operating revenues $ 3,777 $ 3,610 $ 3,440"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2020",
+    "value": 1248,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Operating income 1,248 1,170 1,102"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2019",
+    "value": 1170,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Operating income 1,248 1,170 1,102"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2018",
+    "value": 1102,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Operating income 1,248 1,170 1,102"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2020",
+    "value": 709,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Consolidated net income 709 621 565"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2019",
+    "value": 621,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Consolidated net income 709 621 565"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 565,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Consolidated net income 709 621 565"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2020",
+    "value": 3.91,
+    "unit": "USD",
+    "page": 83,
+    "evidence": "Net income attributable to common shareholders $ 3.91 $ 3.43 $ 3.15"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2019",
+    "value": 3.43,
+    "unit": "USD",
+    "page": 83,
+    "evidence": "Net income attributable to common shareholders $ 3.91 $ 3.43 $ 3.15"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2018",
+    "value": 3.15,
+    "unit": "USD",
+    "page": 83,
+    "evidence": "Net income attributable to common shareholders $ 3.91 $ 3.43 $ 3.15"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2020",
+    "value": 24766,
+    "unit": "USD_m",
+    "page": 81,
+    "evidence": "Total assets $ 24,766 $ 22,682"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2019",
+    "value": 22682,
+    "unit": "USD_m",
+    "page": 81,
+    "evidence": "Total assets $ 24,766 $ 22,682"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2020",
+    "value": 547,
+    "unit": "USD_m",
+    "page": 81,
+    "evidence": "Cash and cash equivalents 547 60"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2019",
+    "value": 60,
+    "unit": "USD_m",
+    "page": 81,
+    "evidence": "Cash and cash equivalents 547 60"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2020",
+    "value": 321,
+    "unit": "USD_m",
+    "page": 81,
+    "evidence": "Accounts receivable, net of allowance for uncollectible accounts of $60 and $41, respectively 321 294"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2019",
+    "value": 294,
+    "unit": "USD_m",
+    "page": 81,
+    "evidence": "Accounts receivable, net of allowance for uncollectible accounts of $60 and $41, respectively 321 294"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2020",
+    "value": 9329,
+    "unit": "USD_m",
+    "page": 82,
+    "evidence": "Long-term debt 9,329 8,639"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2019",
+    "value": 8639,
+    "unit": "USD_m",
+    "page": 82,
+    "evidence": "Long-term debt 9,329 8,639"
+   }
+  ],
+  "error": ""
+ },
+ "AMERICANWATERWORKS_2021_10K": {
+  "doc": "AMERICANWATERWORKS_2021_10K",
+  "company": "American Water Works",
+  "doc_period": 2021,
+  "facts": [
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2021",
+    "value": 116,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Cash and cash equivalents 116 547"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2020",
+    "value": 547,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Cash and cash equivalents 116 547"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2021",
+    "value": 271,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Accounts receivable, net of allowance for uncollectible accounts of $75 and $60, respectively 271 321"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2020",
+    "value": 321,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Accounts receivable, net of allowance for uncollectible accounts of $75 and $60, respectively 271 321"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2021",
+    "value": 57,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Materials and supplies 57 47"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2020",
+    "value": 47,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Materials and supplies 57 47"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2021",
+    "value": 26075,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Total assets $ 26,075 $ 24,766"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2020",
+    "value": 24766,
+    "unit": "USD_m",
+    "page": 83,
+    "evidence": "Total assets $ 26,075 $ 24,766"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2021",
+    "value": 10341,
+    "unit": "USD_m",
+    "page": 84,
+    "evidence": "Long-term debt 10,341 9,329"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2020",
+    "value": 9329,
+    "unit": "USD_m",
+    "page": 84,
+    "evidence": "Long-term debt 10,341 9,329"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2021",
+    "value": 1441,
+    "unit": "USD_m",
+    "page": 68,
+    "evidence": "Net cash provided by operating activities $ 1,441 $ 1,426 $ 1,383"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2020",
+    "value": 1426,
+    "unit": "USD_m",
+    "page": 68,
+    "evidence": "Net cash provided by operating activities $ 1,441 $ 1,426 $ 1,383"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2019",
+    "value": 1383,
+    "unit": "USD_m",
+    "page": 68,
+    "evidence": "Net cash provided by operating activities $ 1,441 $ 1,426 $ 1,383"
+   }
+  ],
+  "error": ""
+ },
+ "AMERICANWATERWORKS_2022_10K": {
+  "doc": "AMERICANWATERWORKS_2022_10K",
+  "company": "American Water Works",
+  "doc_period": 2022,
+  "facts": [
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2022",
+    "value": 85,
+    "unit": "USD_m",
+    "page": 80,
+    "evidence": "Cash and cash equivalents 85 116"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2021",
+    "value": 116,
+    "unit": "USD_m",
+    "page": 80,
+    "evidence": "Cash and cash equivalents 85 116"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2022",
+    "value": 334,
+    "unit": "USD_m",
+    "page": 80,
+    "evidence": "Accounts receivable, net of allowance for uncollectible accounts of $60 and $75, respectively 334 271"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2021",
+    "value": 271,
+    "unit": "USD_m",
+    "page": 80,
+    "evidence": "Accounts receivable, net of allowance for uncollectible accounts of $60 and $75, respectively 334 271"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2022",
+    "value": 27787,
+    "unit": "USD_m",
+    "page": 80,
+    "evidence": "Total assets $ 27,787 $ 26,075"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2021",
+    "value": 26075,
+    "unit": "USD_m",
+    "page": 80,
+    "evidence": "Total assets $ 27,787 $ 26,075"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2022",
+    "value": 10926,
+    "unit": "USD_m",
+    "page": 81,
+    "evidence": "Long-term debt 10,926 10,341"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2021",
+    "value": 10341,
+    "unit": "USD_m",
+    "page": 81,
+    "evidence": "Long-term debt 10,926 10,341"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2022",
+    "value": 1108,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Net cash provided by operating activities $ 1,108 $ 1,441 $ 1,426"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2021",
+    "value": 1441,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Net cash provided by operating activities $ 1,108 $ 1,441 $ 1,426"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2020",
+    "value": 1426,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Net cash provided by operating activities $ 1,108 $ 1,441 $ 1,426"
+   }
+  ],
+  "error": ""
+ },
+ "BESTBUY_2017_10K": {
+  "doc": "BESTBUY_2017_10K",
+  "company": "Best Buy",
+  "doc_period": 2017,
+  "facts": [
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2017",
+    "value": 2240,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Cash and cash equivalents $ 2,240 $ 1,976"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2016",
+    "value": 1976,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Cash and cash equivalents $ 2,240 $ 1,976"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2017",
+    "value": 1347,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Receivables, net 1,347 1,162"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2016",
+    "value": 1162,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Receivables, net 1,347 1,162"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2017",
+    "value": 4864,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Merchandise inventories 4,864 5,051"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2016",
+    "value": 5051,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Merchandise inventories 4,864 5,051"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2017",
+    "value": 13856,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Total Assets $ 13,856 $ 13,519"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2016",
+    "value": 13519,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Total Assets $ 13,856 $ 13,519"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2017",
+    "value": 1321,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Long-Term Debt 1,321 1,339"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2016",
+    "value": 1339,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Long-Term Debt 1,321 1,339"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2017",
+    "value": 39403,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Revenue $ 39,403 $ 39,528 $ 40,339"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2016",
+    "value": 39528,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Revenue $ 39,403 $ 39,528 $ 40,339"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2015",
+    "value": 40339,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Revenue $ 39,403 $ 39,528 $ 40,339"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2017",
+    "value": 29963,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Cost of goods sold 29,963 30,334 31,292"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2016",
+    "value": 30334,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Cost of goods sold 29,963 30,334 31,292"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2015",
+    "value": 31292,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Cost of goods sold 29,963 30,334 31,292"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2017",
+    "value": 9440,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Gross profit 9,440 9,191 9,047"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2016",
+    "value": 9191,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Gross profit 9,440 9,191 9,047"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2015",
+    "value": 9047,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Gross profit 9,440 9,191 9,047"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2017",
+    "value": 1854,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Operating income 1,854 1,375 1,450"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2016",
+    "value": 1375,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Operating income 1,854 1,375 1,450"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2015",
+    "value": 1450,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Operating income 1,854 1,375 1,450"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2017",
+    "value": 1228,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Net earnings attributable to Best Buy Co., Inc. shareholders $ 1,228 $ 897 $ 1,233"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2016",
+    "value": 897,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Net earnings attributable to Best Buy Co., Inc. shareholders $ 1,228 $ 897 $ 1,233"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2015",
+    "value": 1233,
+    "unit": "USD_m",
+    "page": 55,
+    "evidence": "Net earnings attributable to Best Buy Co., Inc. shareholders $ 1,228 $ 897 $ 1,233"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2017",
+    "value": 2545,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Total cash provided by operating activities 2,545 1,322 1,935"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2016",
+    "value": 1322,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Total cash provided by operating activities 2,545 1,322 1,935"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2015",
+    "value": 1935,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Total cash provided by operating activities 2,545 1,322 1,935"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2017",
+    "value": 582,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Additions to property and equipment, net of $48, $92 and $14"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2016",
+    "value": 649,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Additions to property and equipment, net of $48, $92 and $14"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2015",
+    "value": 561,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Additions to property and equipment, net of $48, $92 and $14"
+   }
+  ],
+  "error": ""
+ },
+ "BESTBUY_2019_10K": {
+  "doc": "BESTBUY_2019_10K",
+  "company": "Best Buy",
+  "doc_period": 2019,
+  "facts": [
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2019",
+    "value": 1980.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Cash and cash equivalents $ 1,980 $ 1,101"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2018",
+    "value": 1101.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Cash and cash equivalents $ 1,980 $ 1,101"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2019",
+    "value": 1015.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Receivables, net 1,015 1,049"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2018",
+    "value": 1049.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Receivables, net 1,015 1,049"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2019",
+    "value": 5409.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Merchandise inventories 5,409 5,209"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2018",
+    "value": 5209.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Merchandise inventories 5,409 5,209"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2019",
+    "value": 12901.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Total assets $ 12,901 $ 13,049"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2018",
+    "value": 13049.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Total assets $ 12,901 $ 13,049"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2019",
+    "value": 1332.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Long-term debt 1,332 811"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2018",
+    "value": 811.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Long-term debt 1,332 811"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2019",
+    "value": 42879.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Revenue $ 42,879 $ 42,151 $ 39,403"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 42151.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Revenue $ 42,879 $ 42,151 $ 39,403"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2017",
+    "value": 39403.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Revenue $ 42,879 $ 42,151 $ 39,403"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2019",
+    "value": 32918.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Cost of goods sold 32,918 32,275 29,963"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2018",
+    "value": 32275.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Cost of goods sold 32,918 32,275 29,963"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2017",
+    "value": 29963.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Cost of goods sold 32,918 32,275 29,963"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2019",
+    "value": 9961.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Gross profit 9,961 9,876 9,440"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2018",
+    "value": 9876.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Gross profit 9,961 9,876 9,440"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2017",
+    "value": 9440.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Gross profit 9,961 9,876 9,440"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2019",
+    "value": 1900.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Operating income 1,900 1,843 1,854"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2018",
+    "value": 1843.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Operating income 1,900 1,843 1,854"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2017",
+    "value": 1854.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Operating income 1,900 1,843 1,854"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2019",
+    "value": 1464.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Net earnings $ 1,464 $ 1,000 $ 1,228"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 1000.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Net earnings $ 1,464 $ 1,000 $ 1,228"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2017",
+    "value": 1228.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Net earnings $ 1,464 $ 1,000 $ 1,228"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2019",
+    "value": 5.2,
+    "unit": "USD",
+    "page": 52,
+    "evidence": "Diluted earnings per share $ 5.20 $ 3.26 $ 3.81"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2018",
+    "value": 3.26,
+    "unit": "USD",
+    "page": 52,
+    "evidence": "Diluted earnings per share $ 5.20 $ 3.26 $ 3.81"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2017",
+    "value": 3.81,
+    "unit": "USD",
+    "page": 52,
+    "evidence": "Diluted earnings per share $ 5.20 $ 3.26 $ 3.81"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2019",
+    "value": 819.0,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Total capital expenditures (2) $ 819 $ 688 $ 580"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2018",
+    "value": 688.0,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Total capital expenditures (2) $ 819 $ 688 $ 580"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2017",
+    "value": 580.0,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Total capital expenditures (2) $ 819 $ 688 $ 580"
+   }
+  ],
+  "error": ""
+ },
+ "BESTBUY_2023_10K": {
+  "doc": "BESTBUY_2023_10K",
+  "company": "Best Buy",
+  "doc_period": 2023,
+  "facts": [
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2023",
+    "value": 1874,
+    "unit": "USD_m",
+    "page": 38,
+    "evidence": "Cash and cash equivalents $ 1,874 $ 2,936"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2022",
+    "value": 2936,
+    "unit": "USD_m",
+    "page": 38,
+    "evidence": "Cash and cash equivalents $ 1,874 $ 2,936"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2023",
+    "value": 1141,
+    "unit": "USD_m",
+    "page": 38,
+    "evidence": "Receivables, net 1,141 1,042"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2022",
+    "value": 1042,
+    "unit": "USD_m",
+    "page": 38,
+    "evidence": "Receivables, net 1,141 1,042"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2023",
+    "value": 5140,
+    "unit": "USD_m",
+    "page": 38,
+    "evidence": "Merchandise inventories 5,140 5,965"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2022",
+    "value": 5965,
+    "unit": "USD_m",
+    "page": 38,
+    "evidence": "Merchandise inventories 5,140 5,965"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2023",
+    "value": 15803,
+    "unit": "USD_m",
+    "page": 38,
+    "evidence": "Total assets $ 15,803 $ 17,504"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2022",
+    "value": 17504,
+    "unit": "USD_m",
+    "page": 38,
+    "evidence": "Total assets $ 15,803 $ 17,504"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2023",
+    "value": 1160,
+    "unit": "USD_m",
+    "page": 38,
+    "evidence": "Long-term debt 1,160 1,216"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2022",
+    "value": 1216,
+    "unit": "USD_m",
+    "page": 38,
+    "evidence": "Long-term debt 1,160 1,216"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2023",
+    "value": 46298,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Revenue $ 46,298 $ 51,761 $ 47,262"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2022",
+    "value": 51761,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Revenue $ 46,298 $ 51,761 $ 47,262"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2021",
+    "value": 47262,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Revenue $ 46,298 $ 51,761 $ 47,262"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2023",
+    "value": 36386,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Cost of sales 36,386 40,121 36,689"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2022",
+    "value": 40121,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Cost of sales 36,386 40,121 36,689"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2021",
+    "value": 36689,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Cost of sales 36,386 40,121 36,689"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2023",
+    "value": 9912,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Gross profit 9,912 11,640 10,573"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2022",
+    "value": 11640,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Gross profit 9,912 11,640 10,573"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2021",
+    "value": 10573,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Gross profit 9,912 11,640 10,573"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2023",
+    "value": 1795,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Operating income 1,795 3,039 2,391"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2022",
+    "value": 3039,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Operating income 1,795 3,039 2,391"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2021",
+    "value": 2391,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Operating income 1,795 3,039 2,391"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2023",
+    "value": 1419,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Net earnings $ 1,419 $ 2,454 $ 1,798"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2022",
+    "value": 2454,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Net earnings $ 1,419 $ 2,454 $ 1,798"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2021",
+    "value": 1798,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Net earnings $ 1,419 $ 2,454 $ 1,798"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2023",
+    "value": 6.29,
+    "unit": "USD",
+    "page": 39,
+    "evidence": "Diluted earnings per share $ 6.29 $ 9.84 $ 6.84"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2022",
+    "value": 9.84,
+    "unit": "USD",
+    "page": 39,
+    "evidence": "Diluted earnings per share $ 6.29 $ 9.84 $ 6.84"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2021",
+    "value": 6.84,
+    "unit": "USD",
+    "page": 39,
+    "evidence": "Diluted earnings per share $ 6.29 $ 9.84 $ 6.84"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2023",
+    "value": 225.7,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Diluted 225.7 249.3 263.0"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2022",
+    "value": 249.3,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Diluted 225.7 249.3 263.0"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2021",
+    "value": 263.0,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Diluted 225.7 249.3 263.0"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2023",
+    "value": 1824,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Total cash provided by operating activities 1,824 3,252 4,927"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2022",
+    "value": 3252,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Total cash provided by operating activities 1,824 3,252 4,927"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2021",
+    "value": 4927,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Total cash provided by operating activities 1,824 3,252 4,927"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2023",
+    "value": 930,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Additions to property and equipment, net of $35, $46 and $32, respectively, of non-cash capital expenditures (930) (737) (713)"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2022",
+    "value": 737,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Additions to property and equipment, net of $35, $46 and $32, respectively, of non-cash capital expenditures (930) (737) (713)"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2021",
+    "value": 713,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Additions to property and equipment, net of $35, $46 and $32, respectively, of non-cash capital expenditures (930) (737) (713)"
+   }
+  ],
+  "error": ""
+ },
+ "BLOCK_2016_10K": {
+  "doc": "BLOCK_2016_10K",
+  "company": "Block",
+  "doc_period": 2016,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2016",
+    "value": 1708.721,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Total net revenue 1,708,721 1,267,118 850,192 552,433 203,449"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2015",
+    "value": 1267.118,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Total net revenue 1,708,721 1,267,118 850,192 552,433 203,449"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2014",
+    "value": 850.192,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Total net revenue 1,708,721 1,267,118 850,192 552,433 203,449"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2013",
+    "value": 552.433,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Total net revenue 1,708,721 1,267,118 850,192 552,433 203,449"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2012",
+    "value": 203.449,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Total net revenue 1,708,721 1,267,118 850,192 552,433 203,449"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2016",
+    "value": 1132.683,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Total cost of revenue 1,132,683 897,088 624,118 423,648 138,898"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2015",
+    "value": 897.088,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Total cost of revenue 1,132,683 897,088 624,118 423,648 138,898"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2014",
+    "value": 624.118,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Total cost of revenue 1,132,683 897,088 624,118 423,648 138,898"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2013",
+    "value": 423.648,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Total cost of revenue 1,132,683 897,088 624,118 423,648 138,898"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2012",
+    "value": 138.898,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Total cost of revenue 1,132,683 897,088 624,118 423,648 138,898"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2016",
+    "value": 576.038,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Gross profit 576,038 370,030 226,074 128,785 64,551"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2015",
+    "value": 370.03,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Gross profit 576,038 370,030 226,074 128,785 64,551"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2014",
+    "value": 226.074,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Gross profit 576,038 370,030 226,074 128,785 64,551"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2013",
+    "value": 128.785,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Gross profit 576,038 370,030 226,074 128,785 64,551"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2012",
+    "value": 64.551,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Gross profit 576,038 370,030 226,074 128,785 64,551"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2016",
+    "value": 268.537,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Product development 268,537 199,638 144,637 82,864 46,568"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2015",
+    "value": 199.638,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Product development 268,537 199,638 144,637 82,864 46,568"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2014",
+    "value": 144.637,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Product development 268,537 199,638 144,637 82,864 46,568"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2013",
+    "value": 82.864,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Product development 268,537 199,638 144,637 82,864 46,568"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2012",
+    "value": 46.568,
+    "unit": "USD_m",
+    "page": 39,
+    "evidence": "Product development 268,537 199,638 144,637 82,864 46,568"
+   }
+  ],
+  "error": ""
+ },
+ "BLOCK_2020_10K": {
+  "doc": "BLOCK_2020_10K",
+  "company": "Block",
+  "doc_period": 2020,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2020",
+    "value": 9497.578,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Total net revenue 9,497,578 4,713,500 3,298,177 2,214,253 1,708,721"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2019",
+    "value": 4713.5,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Total net revenue 9,497,578 4,713,500 3,298,177 2,214,253 1,708,721"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 3298.177,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Total net revenue 9,497,578 4,713,500 3,298,177 2,214,253 1,708,721"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2017",
+    "value": 2214.253,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Total net revenue 9,497,578 4,713,500 3,298,177 2,214,253 1,708,721"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2016",
+    "value": 1708.721,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Total net revenue 9,497,578 4,713,500 3,298,177 2,214,253 1,708,721"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2020",
+    "value": 6764.169,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Total cost of revenue 6,764,169 2,823,815 1,994,477 1,374,947 1,132,683"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2019",
+    "value": 2823.815,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Total cost of revenue 6,764,169 2,823,815 1,994,477 1,374,947 1,132,683"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2018",
+    "value": 1994.477,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Total cost of revenue 6,764,169 2,823,815 1,994,477 1,374,947 1,132,683"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2017",
+    "value": 1374.947,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Total cost of revenue 6,764,169 2,823,815 1,994,477 1,374,947 1,132,683"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2016",
+    "value": 1132.683,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Total cost of revenue 6,764,169 2,823,815 1,994,477 1,374,947 1,132,683"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2020",
+    "value": 2733.409,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Gross profit 2,733,409 1,889,685 1,303,700 839,306 576,0"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2019",
+    "value": 1889.685,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Gross profit 2,733,409 1,889,685 1,303,700 839,306 576,0"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2018",
+    "value": 1303.7,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Gross profit 2,733,409 1,889,685 1,303,700 839,306 576,0"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2017",
+    "value": 839.306,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Gross profit 2,733,409 1,889,685 1,303,700 839,306 576,0"
+   }
+  ],
+  "error": ""
+ },
+ "BOEING_2018_10K": {
+  "doc": "BOEING_2018_10K",
+  "company": "Boeing",
+  "doc_period": 2018,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 101127,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Total revenues 101,127 94,005 93,496"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2017",
+    "value": 94005,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Total revenues 101,127 94,005 93,496"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2016",
+    "value": 93496,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Total revenues 101,127 94,005 93,496"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2018",
+    "value": 81490,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Total costs and expenses (81,490) (76,612) (79,026)"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2017",
+    "value": 76612,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Total costs and expenses (81,490) (76,612) (79,026)"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2016",
+    "value": 79026,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Total costs and expenses (81,490) (76,612) (79,026)"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2018",
+    "value": 11987,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Earnings from operations 11,987 10,344 6,527"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2017",
+    "value": 10344,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Earnings from operations 11,987 10,344 6,527"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2016",
+    "value": 6527,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Earnings from operations 11,987 10,344 6,527"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 10460,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Net earnings $10,460 $8,458 $5,034"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2017",
+    "value": 8458,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Net earnings $10,460 $8,458 $5,034"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2016",
+    "value": 5034,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Net earnings $10,460 $8,458 $5,034"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2018",
+    "value": 17.85,
+    "unit": "USD",
+    "page": 49,
+    "evidence": "Diluted earnings per share $17.85 $13.85 $7.83"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2017",
+    "value": 13.85,
+    "unit": "USD",
+    "page": 49,
+    "evidence": "Diluted earnings per share $17.85 $13.85 $7.83"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2016",
+    "value": 7.83,
+    "unit": "USD",
+    "page": 49,
+    "evidence": "Diluted earnings per share $17.85 $13.85 $7.83"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2018",
+    "value": 3269,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Research and development expense, net (3,269) (3,179) (4,626)"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2017",
+    "value": 3179,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Research and development expense, net (3,269) (3,179) (4,626)"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2016",
+    "value": 4626,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Research and development expense, net (3,269) (3,179) (4,626)"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2018",
+    "value": 7637,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Cash and cash equivalents $7,637 $8,813"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2017",
+    "value": 8813,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Cash and cash equivalents $7,637 $8,813"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2018",
+    "value": 3879,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Accounts receivable, net 3,879 2,894"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2017",
+    "value": 2894,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Accounts receivable, net 3,879 2,894"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2018",
+    "value": 62567,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Inventories 62,567 61,388"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2017",
+    "value": 61388,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Inventories 62,567 61,388"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2018",
+    "value": 117359,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Total assets $117,359 $112,362"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2017",
+    "value": 112362,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Total assets $117,359 $112,362"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2018",
+    "value": 15322,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Net cash provided by operating activities 15,322 13,346 10,496"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2017",
+    "value": 13346,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Net cash provided by operating activities 15,322 13,346 10,496"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2016",
+    "value": 10496,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Net cash provided by operating activities 15,322 13,346 10,496"
+   }
+  ],
+  "error": ""
+ },
+ "BOEING_2022_10K": {
+  "doc": "BOEING_2022_10K",
+  "company": "Boeing",
+  "doc_period": 2022,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2022",
+    "value": 66608,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Total revenues 66,608 62,286 58,158"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2021",
+    "value": 62286,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Total revenues 66,608 62,286 58,158"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2020",
+    "value": 58158,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Total revenues 66,608 62,286 58,158"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2022",
+    "value": 63106,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Total costs and expenses (63,106) (59,269) (63,843)"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2021",
+    "value": 59269,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Total costs and expenses (63,106) (59,269) (63,843)"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2020",
+    "value": 63843,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Total costs and expenses (63,106) (59,269) (63,843)"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2022",
+    "value": -3547,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Loss from operations (3,547) (2,902) (12,767)"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2021",
+    "value": -2902,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Loss from operations (3,547) (2,902) (12,767)"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2020",
+    "value": -12767,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Loss from operations (3,547) (2,902) (12,767)"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2022",
+    "value": -5053,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Net loss (5,053) (4,290) (11,941)"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2021",
+    "value": -4290,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Net loss (5,053) (4,290) (11,941)"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2020",
+    "value": -11941,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Net loss (5,053) (4,290) (11,941)"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2022",
+    "value": -8.3,
+    "unit": "USD",
+    "page": 54,
+    "evidence": "Diluted loss per share ($8.30) ($7.15) ($2"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2021",
+    "value": -7.15,
+    "unit": "USD",
+    "page": 54,
+    "evidence": "Diluted loss per share ($8.30) ($7.15) ($2"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2022",
+    "value": 2852,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Research and development expense, net (2,852) (2,249) (2,476)"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2021",
+    "value": 2249,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Research and development expense, net (2,852) (2,249) (2,476)"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2020",
+    "value": 2476,
+    "unit": "USD_m",
+    "page": 54,
+    "evidence": "Research and development expense, net (2,852) (2,249) (2,476)"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2022",
+    "value": 137100,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Total assets $137,100 $138,552"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2021",
+    "value": 138552,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Total assets $137,100 $138,552"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2022",
+    "value": 14614,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Cash and cash equivalents $14,614 $8,052"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2021",
+    "value": 8052,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Cash and cash equivalents $14,614 $8,052"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2022",
+    "value": 2517,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Accounts receivable, net 2,517 2,641"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2021",
+    "value": 2641,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Accounts receivable, net 2,517 2,641"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2022",
+    "value": 78151,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Inventories 78,151 78,823"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2021",
+    "value": 78823,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Inventories 78,151 78,823"
+   }
+  ],
+  "error": ""
+ },
+ "COCACOLA_2017_10K": {
+  "doc": "COCACOLA_2017_10K",
+  "company": "Coca-Cola",
+  "doc_period": 2017,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2017",
+    "value": 35410.0,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "NET OPERATING REVENUES $ 35,410 $ 41,863 $ 44,294"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2016",
+    "value": 41863.0,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "NET OPERATING REVENUES $ 35,410 $ 41,863 $ 44,294"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2015",
+    "value": 44294.0,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "NET OPERATING REVENUES $ 35,410 $ 41,863 $ 44,294"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2017",
+    "value": 13256.0,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "Cost of goods sold 13,256 16,465 17,482"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2016",
+    "value": 16465.0,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "Cost of goods sold 13,256 16,465 17,482"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2015",
+    "value": 17482.0,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "Cost of goods sold 13,256 16,465 17,482"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2017",
+    "value": 22154.0,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "GROSS PROFIT 22,154 25,398 26,812"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2016",
+    "value": 25398.0,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "GROSS PROFIT 22,154 25,398 26,812"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2015",
+    "value": 26812.0,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "GROSS PROFIT 22,154 25,398 26,812"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2017",
+    "value": 7501.0,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "OPERATING INCOME 7,501 8,626 8,728"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2016",
+    "value": 8626.0,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "OPERATING INCOME 7,501 8,626 8,728"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2015",
+    "value": 8728.0,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "OPERATING INCOME 7,501 8,626 8,728"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2017",
+    "value": 1283.0,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "CONSOLIDATED NET INCOME 1,283 6,550 7,366"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2016",
+    "value": 6550.0,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "CONSOLIDATED NET INCOME 1,283 6,550 7,366"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2015",
+    "value": 7366.0,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "CONSOLIDATED NET INCOME 1,283 6,550 7,366"
+   }
+  ],
+  "error": ""
+ },
+ "COCACOLA_2021_10K": {
+  "doc": "COCACOLA_2021_10K",
+  "company": "Coca-Cola",
+  "doc_period": 2021,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2021",
+    "value": 38655,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Net Operating Revenues $ 38,655 $ 33,014 $ 37,266"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2020",
+    "value": 33014,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Net Operating Revenues $ 38,655 $ 33,014 $ 37,266"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2019",
+    "value": 37266,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Net Operating Revenues $ 38,655 $ 33,014 $ 37,266"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2021",
+    "value": 15357,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Cost of goods sold 15,357 13,433 14,619"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2020",
+    "value": 13433,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Cost of goods sold 15,357 13,433 14,619"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2019",
+    "value": 14619,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Cost of goods sold 15,357 13,433 14,619"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2021",
+    "value": 23298,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Gross Profit 23,298 19,581 22,647"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2020",
+    "value": 19581,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Gross Profit 23,298 19,581 22,647"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2019",
+    "value": 22647,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Gross Profit 23,298 19,581 22,647"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2021",
+    "value": 10308,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Operating Income 10,308 8,997 10,086"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2020",
+    "value": 8997,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Operating Income 10,308 8,997 10,086"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2019",
+    "value": 10086,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Operating Income 10,308 8,997 10,086"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2021",
+    "value": 9771,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Net Income Attributable to Shareowners of The Coca-Cola Company $ 9,771 $ 7,747 $ 8,920"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2020",
+    "value": 7747,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Net Income Attributable to Shareowners of The Coca-Cola Company $ 9,771 $ 7,747 $ 8,920"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2019",
+    "value": 8920,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Net Income Attributable to Shareowners of The Coca-Cola Company $ 9,771 $ 7,747 $ 8,920"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2021",
+    "value": 2.25,
+    "unit": "USD",
+    "page": 61,
+    "evidence": "Diluted Net Income Per Share $ 2.25 $ 1.79 $ 2.07"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2020",
+    "value": 1.79,
+    "unit": "USD",
+    "page": 61,
+    "evidence": "Diluted Net Income Per Share $ 2.25 $ 1.79 $ 2.07"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2019",
+    "value": 2.07,
+    "unit": "USD",
+    "page": 61,
+    "evidence": "Diluted Net Income Per Share $ 2.25 $ 1.79 $ 2.07"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2021",
+    "value": 4340,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Average Shares Outstanding \u2014 Diluted 4,340 4,323 4,314"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2020",
+    "value": 4323,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Average Shares Outstanding \u2014 Diluted 4,340 4,323 4,314"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2019",
+    "value": 4314,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Average Shares Outstanding \u2014 Diluted 4,340 4,323 4,314"
+   }
+  ],
+  "error": ""
+ },
+ "COCACOLA_2022_10K": {
+  "doc": "COCACOLA_2022_10K",
+  "company": "Coca-Cola",
+  "doc_period": 2022,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2022",
+    "value": 43004,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Net Operating Revenues $ 43,004"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2021",
+    "value": 38655,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Net Operating Revenues $ 43,004 $ 38,655"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2020",
+    "value": 33014,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Net Operating Revenues $ 43,004 $ 38,655 $ 33,014"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2022",
+    "value": 18000,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Cost of goods sold 18,000"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2021",
+    "value": 15357,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Cost of goods sold 18,000 15,357"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2020",
+    "value": 13433,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Cost of goods sold 18,000 15,357 13,433"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2022",
+    "value": 25004,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Gross Profit 25,004"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2021",
+    "value": 23298,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Gross Profit 25,004 23,298"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2020",
+    "value": 19581,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Gross Profit 25,004 23,298 19,581"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2022",
+    "value": 10909,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Operating Income 10,909"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2021",
+    "value": 10308,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Operating Income 10,909 10,308"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2020",
+    "value": 8997,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Operating Income 10,909 10,308 8,997"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2022",
+    "value": 9542,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Net Income Attributable to Shareowners of The Coca-Cola Company $ 9,542"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2021",
+    "value": 9771,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Net Income Attributable to Shareowners of The Coca-Cola Company $ 9,542 $ 9,771"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2020",
+    "value": 7747,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Net Income Attributable to Shareowners of The Coca-Cola Company $ 9,542 $ 9,771 $ 7,747"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2022",
+    "value": 2.19,
+    "unit": "USD",
+    "page": 62,
+    "evidence": "Diluted Net Income Per Share $ 2.19"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2021",
+    "value": 2.25,
+    "unit": "USD",
+    "page": 62,
+    "evidence": "Diluted Net Income Per Share $ 2.19 $ 2.25"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2020",
+    "value": 1.79,
+    "unit": "USD",
+    "page": 62,
+    "evidence": "Diluted Net Income Per Share $ 2.19 $ 2.25 $ 1.79"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2022",
+    "value": 4350,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Average Shares Outstanding \u2014 Diluted 4,350"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2021",
+    "value": 4340,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Average Shares Outstanding \u2014 Diluted 4,350 4,340"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2020",
+    "value": 4323,
+    "unit": "USD_m",
+    "page": 62,
+    "evidence": "Average Shares Outstanding \u2014 Diluted 4,350 4,340 4,323"
+   }
+  ],
+  "error": ""
+ },
+ "CORNING_2020_10K": {
+  "doc": "CORNING_2020_10K",
+  "company": "Corning",
+  "doc_period": 2020,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2020",
+    "value": 11303,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Net sales $ 11,303 $ 11,503 $ 11,290"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2019",
+    "value": 11503,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Net sales $ 11,303 $ 11,503 $ 11,290"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 11290,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Net sales $ 11,303 $ 11,503 $ 11,290"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2020",
+    "value": 7772,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Cost of sales 7,772 7,468 6,829"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2019",
+    "value": 7468,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Cost of sales 7,772 7,468 6,829"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2018",
+    "value": 6829,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Cost of sales 7,772 7,468 6,829"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2020",
+    "value": 3531,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Gross margin 3,531 4,035 4,461"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2019",
+    "value": 4035,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Gross margin 3,531 4,035 4,461"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2018",
+    "value": 4461,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Gross margin 3,531 4,035 4,461"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2020",
+    "value": 1154,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Research, development and engineering expenses 1,154 1,031 993"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2019",
+    "value": 1031,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Research, development and engineering expenses 1,154 1,031 993"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2018",
+    "value": 993,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Research, development and engineering expenses 1,154 1,031 993"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2020",
+    "value": 509,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Operating income 509 1,306 1,575"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2019",
+    "value": 1306,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Operating income 509 1,306 1,575"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2018",
+    "value": 1575,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Operating income 509 1,306 1,575"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2020",
+    "value": 512,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Net income attributable to Corning Incorporated $ 512 $ 960 $ 1,066"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2019",
+    "value": 960,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Net income attributable to Corning Incorporated $ 512 $ 960 $ 1,066"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 1066,
+    "unit": "USD_m",
+    "page": 69,
+    "evidence": "Net income attributable to Corning Incorporated $ 512 $ 960 $ 1,066"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2020",
+    "value": 0.54,
+    "unit": "USD",
+    "page": 69,
+    "evidence": "Diluted (Note 18) $ 0.54 $ 1.07 $ 1.13"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2019",
+    "value": 1.07,
+    "unit": "USD",
+    "page": 69,
+    "evidence": "Diluted (Note 18) $ 0.54 $ 1.07 $ 1.13"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2018",
+    "value": 1.13,
+    "unit": "USD",
+    "page": 69,
+    "evidence": "Diluted (Note 18) $ 0.54 $ 1.07 $ 1.13"
+   }
+  ],
+  "error": ""
+ },
+ "CORNING_2021_10K": {
+  "doc": "CORNING_2021_10K",
+  "company": "Corning",
+  "doc_period": 2021,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2021",
+    "value": 14082,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Net sales $ 14,082 $ 11,303 $ 11,503"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2020",
+    "value": 11303,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Net sales $ 14,082 $ 11,303 $ 11,503"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2019",
+    "value": 11503,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Net sales $ 14,082 $ 11,303 $ 11,503"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2021",
+    "value": 9019,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Cost of sales 9,019 7,772 7,468"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2020",
+    "value": 7772,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Cost of sales 9,019 7,772 7,468"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2019",
+    "value": 7468,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Cost of sales 9,019 7,772 7,468"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2021",
+    "value": 5063,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Gross margin 5,063 3,531 4,035"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2020",
+    "value": 3531,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Gross margin 5,063 3,531 4,035"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2019",
+    "value": 4035,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Gross margin 5,063 3,531 4,035"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2021",
+    "value": 2112,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Operating income 2,112 509 1,306"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2020",
+    "value": 509,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Operating income 2,112 509 1,306"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2019",
+    "value": 1306,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Operating income 2,112 509 1,306"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2021",
+    "value": 1906,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Net income attributable to Corning Incorporated $ 1,906 $ 512 $ 960"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2020",
+    "value": 512,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Net income attributable to Corning Incorporated $ 1,906 $ 512 $ 960"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2019",
+    "value": 960,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Net income attributable to Corning Incorporated $ 1,906 $ 512 $ 960"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2021",
+    "value": 1.28,
+    "unit": "USD",
+    "page": 64,
+    "evidence": "Diluted (Note 18) $ 1.28 $ 0.54 $ 1.07"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2020",
+    "value": 0.54,
+    "unit": "USD",
+    "page": 64,
+    "evidence": "Diluted (Note 18) $ 1.28 $ 0.54 $ 1.07"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2019",
+    "value": 1.07,
+    "unit": "USD",
+    "page": 64,
+    "evidence": "Diluted (Note 18) $ 1.28 $ 0.54 $ 1.07"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2021",
+    "value": 995,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Research, development and engineering expenses 995 1,154 1,031"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2020",
+    "value": 1154,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Research, development and engineering expenses 995 1,154 1,031"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2019",
+    "value": 1031,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Research, development and engineering expenses 995 1,154 1,031"
+   }
+  ],
+  "error": ""
+ },
+ "CORNING_2022_10K": {
+  "doc": "CORNING_2022_10K",
+  "company": "Corning",
+  "doc_period": 2022,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2022",
+    "value": 14189,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Net sales $ 14,189 $ 14,082 $ 11,303"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2021",
+    "value": 14082,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Net sales $ 14,189 $ 14,082 $ 11,303"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2020",
+    "value": 11303,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Net sales $ 14,189 $ 14,082 $ 11,303"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2022",
+    "value": 9683,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Cost of sales 9,683 9,019 7,772"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2021",
+    "value": 9019,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Cost of sales 9,683 9,019 7,772"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2020",
+    "value": 7772,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Cost of sales 9,683 9,019 7,772"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2022",
+    "value": 4506,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Gross margin 4,506 5,063 3,531"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2021",
+    "value": 5063,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Gross margin 4,506 5,063 3,531"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2020",
+    "value": 3531,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Gross margin 4,506 5,063 3,531"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2022",
+    "value": 1438,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Operating income 1,438 2,112 509"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2021",
+    "value": 2112,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Operating income 1,438 2,112 509"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2020",
+    "value": 509,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Operating income 1,438 2,112 509"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2022",
+    "value": 1047,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Research, development and engineering expenses 1,047 995 1,154"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2021",
+    "value": 995,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Research, development and engineering expenses 1,047 995 1,154"
+   },
+   {
+    "metric": "rnd_expense",
+    "period": "FY2020",
+    "value": 1154,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Research, development and engineering expenses 1,047 995 1,154"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2022",
+    "value": 1386,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Net income 1,386 1,935 523"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2021",
+    "value": 1935,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Net income 1,386 1,935 523"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2020",
+    "value": 523,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Net income 1,386 1,935 523"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2022",
+    "value": 1.54,
+    "unit": "USD",
+    "page": 57,
+    "evidence": "Diluted (Note 17) $ 1.54 $ 1.28 $ 0.54"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2021",
+    "value": 1.28,
+    "unit": "USD",
+    "page": 57,
+    "evidence": "Diluted (Note 17) $ 1.54 $ 1.28 $ 0.54"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2020",
+    "value": 0.54,
+    "unit": "USD",
+    "page": 57,
+    "evidence": "Diluted (Note 17) $ 1.54 $ 1.28 $ 0.54"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2022",
+    "value": 1671,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "Cash and cash equivalents $ 1,671 $ 2,148"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2021",
+    "value": 2148,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "Cash and cash equivalents $ 1,671 $ 2,148"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2022",
+    "value": 1721,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "Trade accounts receivable, net of doubtful accounts - $40 and $42 1,721 2,004"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2021",
+    "value": 2004,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "Trade accounts receivable, net of doubtful accounts - $40 and $42 1,721 2,004"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2022",
+    "value": 2904,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "Inventories (Note 5) 2,904 2,481"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2021",
+    "value": 2481,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "Inventories (Note 5) 2,904 2,481"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2022",
+    "value": 29499,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "Total Assets $ 29,499 $ 30,154"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2021",
+    "value": 30154,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "Total Assets $ 29,499 $ 30,154"
+   },
+   {
+    "metric": "total_liabilities",
+    "period": "FY2022",
+    "value": 17224,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "Total liabilities 17,224 17,609"
+   },
+   {
+    "metric": "total_liabilities",
+    "period": "FY2021",
+    "value": 17609,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "Total liabilities 17,224 17,609"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2022",
+    "value": 6687,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "Long-term debt (Note 11) 6,687 6,989"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2021",
+    "value": 6989,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "Long-term debt (Note 11) 6,687 6,989"
+   }
+  ],
+  "error": ""
+ },
+ "CVSHEALTH_2018_10K": {
+  "doc": "CVSHEALTH_2018_10K",
+  "company": "CVS Health",
+  "doc_period": 2018,
+  "facts": [],
+  "error": ""
+ },
+ "CVSHEALTH_2022_10K": {
+  "doc": "CVSHEALTH_2022_10K",
+  "company": "CVS Health",
+  "doc_period": 2022,
+  "facts": [],
+  "error": ""
+ },
+ "GENERALMILLS_2019_10K": {
+  "doc": "GENERALMILLS_2019_10K",
+  "company": "General Mills",
+  "doc_period": 2019,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2019",
+    "value": 16865.2,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Net sales $ 16,865.2 $ 15,740.4 $ 15,619.8"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 15740.4,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Net sales $ 16,865.2 $ 15,740.4 $ 15,619.8"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2017",
+    "value": 15619.8,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Net sales $ 16,865.2 $ 15,740.4 $ 15,619.8"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2019",
+    "value": 11108.4,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Cost of sales 11,108.4 10,304.8 10,052.0"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2018",
+    "value": 10304.8,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Cost of sales 11,108.4 10,304.8 10,052.0"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2017",
+    "value": 10052.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Cost of sales 11,108.4 10,304.8 10,052.0"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2019",
+    "value": 2515.9,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Operating profit 2,515.9 2,419.9 2,492.1"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2018",
+    "value": 2419.9,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Operating profit 2,515.9 2,419.9 2,492.1"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2017",
+    "value": 2492.1,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Operating profit 2,515.9 2,419.9 2,492.1"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2019",
+    "value": 1752.7,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Net earnings attributable to General Mills $ 1,752.7 $ 2,131.0 $ 1,657.5"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 2131.0,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Net earnings attributable to General Mills $ 1,752.7 $ 2,131.0 $ 1,657.5"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2017",
+    "value": 1657.5,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Net earnings attributable to General Mills $ 1,752.7 $ 2,131.0 $ 1,657.5"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2019",
+    "value": 2.9,
+    "unit": "USD",
+    "page": 52,
+    "evidence": "Earnings per share - diluted $ 2.90 $ 3.64 $ 2.77"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2018",
+    "value": 3.64,
+    "unit": "USD",
+    "page": 52,
+    "evidence": "Earnings per share - diluted $ 2.90 $ 3.64 $ 2.77"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2017",
+    "value": 2.77,
+    "unit": "USD",
+    "page": 52,
+    "evidence": "Earnings per share - diluted $ 2.90 $ 3.64 $ 2.77"
+   }
+  ],
+  "error": ""
+ },
+ "GENERALMILLS_2020_10K": {
+  "doc": "GENERALMILLS_2020_10K",
+  "company": "General Mills",
+  "doc_period": 2020,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2020",
+    "value": 17626.6,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net sales $ 17,626.6 $ 16,865.2 $ 15,740.4"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2019",
+    "value": 16865.2,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net sales $ 17,626.6 $ 16,865.2 $ 15,740.4"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 15740.4,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net sales $ 17,626.6 $ 16,865.2 $ 15,740.4"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2020",
+    "value": 11496.7,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Cost of sales 11,496.7 11,108.4 10,304.8"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2019",
+    "value": 11108.4,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Cost of sales 11,496.7 11,108.4 10,304.8"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2018",
+    "value": 10304.8,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Cost of sales 11,496.7 11,108.4 10,304.8"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2020",
+    "value": 2953.9,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Operating profit 2,953.9 2,515.9 2,419.9"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2019",
+    "value": 2515.9,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Operating profit 2,953.9 2,515.9 2,419.9"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2018",
+    "value": 2419.9,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Operating profit 2,953.9 2,515.9 2,419.9"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2020",
+    "value": 2181.2,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net earnings attributable to General Mills $ 2,181.2 $ 1,752.7 $ 2,131.0"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2019",
+    "value": 1752.7,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net earnings attributable to General Mills $ 2,181.2 $ 1,752.7 $ 2,131.0"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 2131.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Net earnings attributable to General Mills $ 2,181.2 $ 1,752.7 $ 2,131.0"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2020",
+    "value": 3.56,
+    "unit": "USD",
+    "page": 47,
+    "evidence": "Earnings per share - diluted $ 3.56 $ 2.90 $ 3.64"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2019",
+    "value": 2.9,
+    "unit": "USD",
+    "page": 47,
+    "evidence": "Earnings per share - diluted $ 3.56 $ 2.90 $ 3.64"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2018",
+    "value": 3.64,
+    "unit": "USD",
+    "page": 47,
+    "evidence": "Earnings per share - diluted $ 3.56 $ 2.90 $ 3.64"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2020",
+    "value": 30806.7,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Total assets $ 30,806.7 $ 30,111.2"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2019",
+    "value": 30111.2,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Total assets $ 30,806.7 $ 30,111.2"
+   },
+   {
+    "metric": "total_liabilities",
+    "period": "FY2020",
+    "value": 21912.6,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Total liabilities 21,912.6 22,191.8"
+   },
+   {
+    "metric": "total_liabilities",
+    "period": "FY2019",
+    "value": 22191.8,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Total liabilities 21,912.6 22,191.8"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2020",
+    "value": 1677.8,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Cash and cash equivalents $ 1,677.8 $ 450.0"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2019",
+    "value": 450.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Cash and cash equivalents $ 1,677.8 $ 450.0"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2020",
+    "value": 1615.1,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Receivables 1,615.1 1,679.7"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2019",
+    "value": 1679.7,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Receivables 1,615.1 1,679.7"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2020",
+    "value": 1426.3,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Inventories 1,426.3 1,559.3"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2019",
+    "value": 1559.3,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Inventories 1,426.3 1,559.3"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2020",
+    "value": 10929.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Long-term debt 10,929.0 11,624.8"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2019",
+    "value": 11624.8,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Long-term debt 10,929.0 11,624.8"
+   }
+  ],
+  "error": ""
+ },
+ "GENERALMILLS_2022_10K": {
+  "doc": "GENERALMILLS_2022_10K",
+  "company": "General Mills",
+  "doc_period": 2022,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2022",
+    "value": 18992.8,
+    "unit": "USD_m",
+    "page": 44,
+    "evidence": "Net sales $ 18,992.8 $ 18,127.0 $ 17,626.6"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2021",
+    "value": 18127.0,
+    "unit": "USD_m",
+    "page": 44,
+    "evidence": "Net sales $ 18,992.8 $ 18,127.0 $ 17,626.6"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2020",
+    "value": 17626.6,
+    "unit": "USD_m",
+    "page": 44,
+    "evidence": "Net sales $ 18,992.8 $ 18,127.0 $ 17,626.6"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2022",
+    "value": 12590.6,
+    "unit": "USD_m",
+    "page": 44,
+    "evidence": "Cost of sales 12,590.6 11,678.7 11,496.7"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2021",
+    "value": 11678.7,
+    "unit": "USD_m",
+    "page": 44,
+    "evidence": "Cost of sales 12,590.6 11,678.7 11,496.7"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2020",
+    "value": 11496.7,
+    "unit": "USD_m",
+    "page": 44,
+    "evidence": "Cost of sales 12,590.6 11,678.7 11,496.7"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2022",
+    "value": 3475.8,
+    "unit": "USD_m",
+    "page": 44,
+    "evidence": "Operating profit 3,475.8 3,144.8 2,953.9"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2021",
+    "value": 3144.8,
+    "unit": "USD_m",
+    "page": 44,
+    "evidence": "Operating profit 3,475.8 3,144.8 2,953.9"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2020",
+    "value": 2953.9,
+    "unit": "USD_m",
+    "page": 44,
+    "evidence": "Operating profit 3,475.8 3,144.8 2,953.9"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2022",
+    "value": 2707.3,
+    "unit": "USD_m",
+    "page": 44,
+    "evidence": "Net earnings attributable to General Mills $ 2,707.3 $ 2,339.8 $ 2,181.2"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2021",
+    "value": 2339.8,
+    "unit": "USD_m",
+    "page": 44,
+    "evidence": "Net earnings attributable to General Mills $ 2,707.3 $ 2,339.8 $ 2,181.2"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2020",
+    "value": 2181.2,
+    "unit": "USD_m",
+    "page": 44,
+    "evidence": "Net earnings attributable to General Mills $ 2,707.3 $ 2,339.8 $ 2,181.2"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2022",
+    "value": 4.42,
+    "unit": "USD",
+    "page": 44,
+    "evidence": "Earnings per share \u2014 diluted $ 4.42 $ 3.78 $ 3.56"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2021",
+    "value": 3.78,
+    "unit": "USD",
+    "page": 44,
+    "evidence": "Earnings per share \u2014 diluted $ 4.42 $ 3.78 $ 3.56"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2020",
+    "value": 3.56,
+    "unit": "USD",
+    "page": 44,
+    "evidence": "Earnings per share \u2014 diluted $ 4.42 $ 3.78 $ 3.56"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2022",
+    "value": 569.4,
+    "unit": "USD_m",
+    "page": 46,
+    "evidence": "Cash and cash equivalents $ 569.4 $ 1,505.2"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2021",
+    "value": 1505.2,
+    "unit": "USD_m",
+    "page": 46,
+    "evidence": "Cash and cash equivalents $ 569.4 $ 1,505.2"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2022",
+    "value": 1692.1,
+    "unit": "USD_m",
+    "page": 46,
+    "evidence": "Receivables 1,692.1 1,638.5"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2021",
+    "value": 1638.5,
+    "unit": "USD_m",
+    "page": 46,
+    "evidence": "Receivables 1,692.1 1,638.5"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2022",
+    "value": 1867.3,
+    "unit": "USD_m",
+    "page": 46,
+    "evidence": "Inventories 1,867.3 1,820.5"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2021",
+    "value": 1820.5,
+    "unit": "USD_m",
+    "page": 46,
+    "evidence": "Inventories 1,867.3 1,820.5"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2022",
+    "value": 31090.1,
+    "unit": "USD_m",
+    "page": 46,
+    "evidence": "Total assets $ 31,090.1 $ 31,841.9"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2021",
+    "value": 31841.9,
+    "unit": "USD_m",
+    "page": 46,
+    "evidence": "Total assets $ 31,090.1 $ 31,841.9"
+   },
+   {
+    "metric": "total_liabilities",
+    "period": "FY2022",
+    "value": 20302.1,
+    "unit": "USD_m",
+    "page": 46,
+    "evidence": "Total liabilities 20,302.1 21,463.8"
+   },
+   {
+    "metric": "total_liabilities",
+    "period": "FY2021",
+    "value": 21463.8,
+    "unit": "USD_m",
+    "page": 46,
+    "evidence": "Total liabilities 20,302.1 21,463.8"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2022",
+    "value": 9134.8,
+    "unit": "USD_m",
+    "page": 46,
+    "evidence": "Long-term debt 9,134.8 9,786.9"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2021",
+    "value": 9786.9,
+    "unit": "USD_m",
+    "page": 46,
+    "evidence": "Long-term debt 9,134.8 9,786.9"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2022",
+    "value": 3316.1,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "Net cash provided by operating activities 3,316.1 2,983.2 3,676.2"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2021",
+    "value": 2983.2,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "Net cash provided by operating activities 3,316.1 2,983.2 3,676.2"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2020",
+    "value": 3676.2,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "Net cash provided by operating activities 3,316.1 2,983.2 3,676.2"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2022",
+    "value": 568.7,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "Purchases of land, buildings, and equipment (568.7) (530.8) (460.8)"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2021",
+    "value": 530.8,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "Purchases of land, buildings, and equipment (568.7) (530.8) (460.8)"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2020",
+    "value": 460.8,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "Purchases of land, buildings, and equipment (568.7) (530.8) (460.8)"
+   }
+  ],
+  "error": ""
+ },
+ "MGMRESORTS_2018_10K": {
+  "doc": "MGMRESORTS_2018_10K",
+  "company": "MGM Resorts",
+  "doc_period": 2018,
+  "facts": [
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2018",
+    "value": 1526.762,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Cash and cash equivalents $ 1,526,762 $ 1,499,995"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2017",
+    "value": 1499.995,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Cash and cash equivalents $ 1,526,762 $ 1,499,995"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2018",
+    "value": 657.206,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Accounts receivable, net 657,206 542,273"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2017",
+    "value": 542.273,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Accounts receivable, net 657,206 542,273"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2018",
+    "value": 110.831,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Inventories 110,831 102,292"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2017",
+    "value": 102.292,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Inventories 110,831 102,292"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2018",
+    "value": 30210.706,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "$ 30,210,706 $ 29,160,042"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2017",
+    "value": 29160.042,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "$ 30,210,706 $ 29,160,042"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2018",
+    "value": 15088.005,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Long-term debt, net 15,088,005 12,751,052"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2017",
+    "value": 12751.052,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Long-term debt, net 15,088,005 12,751,052"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 11763.096,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "11,763,096 10,797,479 9,478,269"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2017",
+    "value": 10797.479,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "11,763,096 10,797,479 9,478,269"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2016",
+    "value": 9478.269,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "11,763,096 10,797,479 9,478,269"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2018",
+    "value": 1469.486,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Operating income 1,469,486 1,712,527 2,078,199"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2017",
+    "value": 1712.527,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Operating income 1,469,486 1,712,527 2,078,199"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2016",
+    "value": 2078.199,
+    "unit": "USD_m",
+    "page": 57,
+    "evidence": "Operating income 1,469,486 1,712,527 2,078,199"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 583.894,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Net income $ 583,894 $ 2,088,184 $ 1,235,846"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2017",
+    "value": 2088.184,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Net income $ 583,894 $ 2,088,184 $ 1,235,846"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2016",
+    "value": 1235.846,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Net income $ 583,894 $ 2,088,184 $ 1,235,846"
+   }
+  ],
+  "error": ""
+ },
+ "MGMRESORTS_2020_10K": {
+  "doc": "MGMRESORTS_2020_10K",
+  "company": "MGM Resorts",
+  "doc_period": 2020,
+  "facts": [
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2020",
+    "value": 5101.637,
+    "unit": "USD_m",
+    "page": 63,
+    "evidence": "Cash and cash equivalents $ 5,101,637 $ 2,329,604"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2019",
+    "value": 2329.604,
+    "unit": "USD_m",
+    "page": 63,
+    "evidence": "Cash and cash equivalents $ 5,101,637 $ 2,329,604"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2020",
+    "value": 316.502,
+    "unit": "USD_m",
+    "page": 63,
+    "evidence": "Accounts receivable, net 316,502 612,717"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2019",
+    "value": 612.717,
+    "unit": "USD_m",
+    "page": 63,
+    "evidence": "Accounts receivable, net 316,502 612,717"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2020",
+    "value": 88.323,
+    "unit": "USD_m",
+    "page": 63,
+    "evidence": "Inventories 88,323 102,888"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2019",
+    "value": 102.888,
+    "unit": "USD_m",
+    "page": 63,
+    "evidence": "Inventories 88,323 102,888"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2020",
+    "value": 36494.934,
+    "unit": "USD_m",
+    "page": 63,
+    "evidence": "$ 36,494,934 $ 33,876,356"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2019",
+    "value": 33876.356,
+    "unit": "USD_m",
+    "page": 63,
+    "evidence": "$ 36,494,934 $ 33,876,356"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2020",
+    "value": 5162.082,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "5,162,082 12,899,672 11,763,096"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2019",
+    "value": 12899.672,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "5,162,082 12,899,672 11,763,096"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 11763.096,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "5,162,082 12,899,672 11,763,096"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2020",
+    "value": -642.434,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Operating income (loss) (642,434) 3,940,215 1,469,486"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2019",
+    "value": 3940.215,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Operating income (loss) (642,434) 3,940,215 1,469,486"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2018",
+    "value": 1469.486,
+    "unit": "USD_m",
+    "page": 64,
+    "evidence": "Operating income (loss) (642,434) 3,940,215 1,469,486"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2020",
+    "value": -1319.907,
+    "unit": "USD_m",
+    "page": 65,
+    "evidence": "Net income (loss) $ (1,319,907) $ 2,214,380 $ 583,894"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2019",
+    "value": 2214.38,
+    "unit": "USD_m",
+    "page": 65,
+    "evidence": "Net income (loss) $ (1,319,907) $ 2,214,380 $ 583,894"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 583.894,
+    "unit": "USD_m",
+    "page": 65,
+    "evidence": "Net income (loss) $ (1,319,907) $ 2,214,380 $ 583,894"
+   }
+  ],
+  "error": ""
+ },
+ "MGMRESORTS_2022_10K": {
+  "doc": "MGMRESORTS_2022_10K",
+  "company": "MGM Resorts",
+  "doc_period": 2022,
+  "facts": [
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2022",
+    "value": 5911.893,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Cash and cash equivalents $ 5,911,893 $ 4,703,059"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2021",
+    "value": 4703.059,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Cash and cash equivalents $ 5,911,893 $ 4,703,059"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2022",
+    "value": 852.149,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Accounts receivable, net 852,149 583,915"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2021",
+    "value": 583.915,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Accounts receivable, net 852,149 583,915"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2022",
+    "value": 126.065,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Inventories 126,065 96,374"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2021",
+    "value": 96.374,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Inventories 126,065 96,374"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2022",
+    "value": 45692.206,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "$ 45,692,206 $ 40,899,116"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2021",
+    "value": 40899.116,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "$ 45,692,206 $ 40,899,116"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2022",
+    "value": 13127.485,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "13,127,485 9,680,140 5,162,082"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2021",
+    "value": 9680.14,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "13,127,485 9,680,140 5,162,082"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2020",
+    "value": 5162.082,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "13,127,485 9,680,140 5,162,082"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2022",
+    "value": 1439.372,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "Operating income (loss) 1,439,372 2,278,699 (642,434)"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2021",
+    "value": 2278.699,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "Operating income (loss) 1,439,372 2,278,699 (642,434)"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2020",
+    "value": -642.434,
+    "unit": "USD_m",
+    "page": 59,
+    "evidence": "Operating income (loss) 1,439,372 2,278,699 (642,434)"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2022",
+    "value": 206.731,
+    "unit": "USD_m",
+    "page": 60,
+    "evidence": "Net income (loss) $ 206,731 $ 1,208,389 $ (1,319,907)"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2021",
+    "value": 1208.389,
+    "unit": "USD_m",
+    "page": 60,
+    "evidence": "Net income (loss) $ 206,731 $ 1,208,389 $ (1,319,907)"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2020",
+    "value": -1319.907,
+    "unit": "USD_m",
+    "page": 60,
+    "evidence": "Net income (loss) $ 206,731 $ 1,208,389 $ (1,319,907)"
+   }
+  ],
+  "error": ""
+ },
+ "NETFLIX_2015_10K": {
+  "doc": "NETFLIX_2015_10K",
+  "company": "Netflix",
+  "doc_period": 2015,
+  "facts": [
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2015",
+    "value": -749.439,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Net cash (used in) provided by operating activities $ (749,439)"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2014",
+    "value": 16.483,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Net cash (used in) provided by operating activities $ 16,483"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2013",
+    "value": 97.831,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Net cash (used in) provided by operating activities $ 97,831"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2012",
+    "value": 21.586,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Net cash (used in) provided by operating activities $ 21,586"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2011",
+    "value": 317.712,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Net cash (used in) provided by operating activities $ 317,712"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2015",
+    "value": 2310.715,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Cash, cash equivalents and short-term investments $ 2,310,715"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2014",
+    "value": 1608.496,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Cash, cash equivalents and short-term investments $ 1,608,496"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2013",
+    "value": 1200.405,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Cash, cash equivalents and short-term investments $ 1,200,405"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2012",
+    "value": 748.078,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Cash, cash equivalents and short-term investments $ 748,078"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2011",
+    "value": 797.811,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Cash, cash equivalents and short-term investments $ 797,811"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2015",
+    "value": 10202.871,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Total assets (1) 10,202,871"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2014",
+    "value": 7042.5,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Total assets (1) 7,042,500"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2013",
+    "value": 5404.025,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Total assets (1) 5,404,025"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2012",
+    "value": 3961.781,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Total assets (1) 3,961,781"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2011",
+    "value": 3062.111,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Total assets (1) 3,062,111"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2015",
+    "value": 2371.362,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Long-term debt (1) 2,371,362"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2014",
+    "value": 885.849,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Long-term debt (1) 885,849"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2013",
+    "value": 491.462,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Long-term debt (1) 491,462"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2012",
+    "value": 195.782,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Long-term debt (1) 195,782"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2011",
+    "value": 195.123,
+    "unit": "USD_m",
+    "page": 16,
+    "evidence": "Long-term debt (1) 195,123"
+   }
+  ],
+  "error": ""
+ },
+ "NETFLIX_2017_10K": {
+  "doc": "NETFLIX_2017_10K",
+  "company": "Netflix",
+  "doc_period": 2017,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2017",
+    "value": 11692.713,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Revenues $ 11,692,713 $ 8,830,669 $ 6,779,511"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2016",
+    "value": 8830.669,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Revenues $ 11,692,713 $ 8,830,669 $ 6,779,511"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2015",
+    "value": 6779.511,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Revenues $ 11,692,713 $ 8,830,669 $ 6,779,511"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2017",
+    "value": 7659.666,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Cost of revenues 7,659,666 6,029,901 4,591,476"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2016",
+    "value": 6029.901,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Cost of revenues 7,659,666 6,029,901 4,591,476"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2015",
+    "value": 4591.476,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Cost of revenues 7,659,666 6,029,901 4,591,476"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2017",
+    "value": 838.679,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Operating income 838,679 379,793 305,826"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2016",
+    "value": 379.793,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Operating income 838,679 379,793 305,826"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2015",
+    "value": 305.826,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Operating income 838,679 379,793 305,826"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2017",
+    "value": 558.929,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Net income $ 558,929 $ 186,678 $ 122,641"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2016",
+    "value": 186.678,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Net income $ 558,929 $ 186,678 $ 122,641"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2015",
+    "value": 122.641,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Net income $ 558,929 $ 186,678 $ 122,641"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2017",
+    "value": 1.25,
+    "unit": "USD",
+    "page": 41,
+    "evidence": "Diluted $ 1.25 $ 0.43 $ 0.28"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2016",
+    "value": 0.43,
+    "unit": "USD",
+    "page": 41,
+    "evidence": "Diluted $ 1.25 $ 0.43 $ 0.28"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2015",
+    "value": 0.28,
+    "unit": "USD",
+    "page": 41,
+    "evidence": "Diluted $ 1.25 $ 0.43 $ 0.28"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2017",
+    "value": 446.814,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Diluted 446,814 438,652 436,456"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2016",
+    "value": 438.652,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Diluted 446,814 438,652 436,456"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2015",
+    "value": 436.456,
+    "unit": "USD_m",
+    "page": 41,
+    "evidence": "Diluted 446,814 438,652 436,456"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2017",
+    "value": -1785.948,
+    "unit": "USD_m",
+    "page": 18,
+    "evidence": "Net cash (used in) provided by operating activities $ (1,785,948)"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2016",
+    "value": -1473.984,
+    "unit": "USD_m",
+    "page": 18,
+    "evidence": "Net cash (used in) provided by operating activities $ (1,785,948) $ (1,473,984)"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2015",
+    "value": -749.439,
+    "unit": "USD_m",
+    "page": 18,
+    "evidence": "Net cash (used in) provided by operating activities $ (1,785,948) $ (1,473,984) $ (749,439)"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2014",
+    "value": 16.483,
+    "unit": "USD_m",
+    "page": 18,
+    "evidence": "$ (749,439) $ 16,483 $ 97,831"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2013",
+    "value": 97.831,
+    "unit": "USD_m",
+    "page": 18,
+    "evidence": "$ (749,439) $ 16,483 $ 97,831"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2017",
+    "value": 2822.795,
+    "unit": "USD_m",
+    "page": 18,
+    "evidence": "Cash, cash equivalents and short-term investments $ 2,822,795"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2016",
+    "value": 1733.782,
+    "unit": "USD_m",
+    "page": 18,
+    "evidence": "Cash, cash equivalents and short-term investments $ 2,822,795 $ 1,733,782"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2015",
+    "value": 2310.715,
+    "unit": "USD_m",
+    "page": 18,
+    "evidence": "$ 1,733,782 $ 2,310,715 $ 1,608,496"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2014",
+    "value": 1608.496,
+    "unit": "USD_m",
+    "page": 18,
+    "evidence": "$ 2,310,715 $ 1,608,496 $ 1,200,405"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2013",
+    "value": 1200.405,
+    "unit": "USD_m",
+    "page": 18,
+    "evidence": "$ 1,608,496 $ 1,200,405"
+   }
+  ],
+  "error": ""
+ },
+ "NIKE_2018_10K": {
+  "doc": "NIKE_2018_10K",
+  "company": "Nike",
+  "doc_period": 2018,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 36397,
+    "unit": "USD_m",
+    "page": 45,
+    "evidence": "Revenues $ 36,397 $ 34,350 $ 32,376"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2017",
+    "value": 34350,
+    "unit": "USD_m",
+    "page": 45,
+    "evidence": "Revenues $ 36,397 $ 34,350 $ 32,376"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2016",
+    "value": 32376,
+    "unit": "USD_m",
+    "page": 45,
+    "evidence": "Revenues $ 36,397 $ 34,350 $ 32,376"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2018",
+    "value": 20441,
+    "unit": "USD_m",
+    "page": 45,
+    "evidence": "Cost of sales 20,441 19,038 17,405"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2017",
+    "value": 19038,
+    "unit": "USD_m",
+    "page": 45,
+    "evidence": "Cost of sales 20,441 19,038 17,405"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2016",
+    "value": 17405,
+    "unit": "USD_m",
+    "page": 45,
+    "evidence": "Cost of sales 20,441 19,038 17,405"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2018",
+    "value": 15956,
+    "unit": "USD_m",
+    "page": 45,
+    "evidence": "Gross profit 15,956 15,312 14,971"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2017",
+    "value": 15312,
+    "unit": "USD_m",
+    "page": 45,
+    "evidence": "Gross profit 15,956 15,312 14,971"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2016",
+    "value": 14971,
+    "unit": "USD_m",
+    "page": 45,
+    "evidence": "Gross profit 15,956 15,312 14,971"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 1933,
+    "unit": "USD_m",
+    "page": 45,
+    "evidence": "NET INCOME $ 1,933 $ 4,240 $ 3,760"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2017",
+    "value": 4240,
+    "unit": "USD_m",
+    "page": 45,
+    "evidence": "NET INCOME $ 1,933 $ 4,240 $ 3,760"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2016",
+    "value": 3760,
+    "unit": "USD_m",
+    "page": 45,
+    "evidence": "NET INCOME $ 1,933 $ 4,240 $ 3,760"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2018",
+    "value": 1.17,
+    "unit": "USD",
+    "page": 45,
+    "evidence": "Diluted $ 1.17 $ 2.51 $ 2.16"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2017",
+    "value": 2.51,
+    "unit": "USD",
+    "page": 45,
+    "evidence": "Diluted $ 1.17 $ 2.51 $ 2.16"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2016",
+    "value": 2.16,
+    "unit": "USD",
+    "page": 45,
+    "evidence": "Diluted $ 1.17 $ 2.51 $ 2.16"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2018",
+    "value": 4249,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Cash and equivalents $ 4,249 $ 3,808"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2017",
+    "value": 3808,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Cash and equivalents $ 4,249 $ 3,808"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2018",
+    "value": 3498,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Accounts receivable, net 3,498 3,677"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2017",
+    "value": 3677,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Accounts receivable, net 3,498 3,677"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2018",
+    "value": 5261,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Inventories 5,261 5,055"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2017",
+    "value": 5055,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Inventories 5,261 5,055"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2018",
+    "value": 22536,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "TOTAL ASSETS $ 22,536 $ 23,259"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2017",
+    "value": 23259,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "TOTAL ASSETS $ 22,536 $ 23,259"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2018",
+    "value": 3468,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Long-term debt 3,468 3,471"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2017",
+    "value": 3471,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Long-term debt 3,468 3,471"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2018",
+    "value": 4955,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "Cash provided by operations 4,955 3,846 3,399"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2017",
+    "value": 3846,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "Cash provided by operations 4,955 3,846 3,399"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2016",
+    "value": 3399,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "Cash provided by operations 4,955 3,846 3,399"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2018",
+    "value": 1028,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "Additions to property, plant and equipment (1,028) (1,105)"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2017",
+    "value": 1105,
+    "unit": "USD_m",
+    "page": 48,
+    "evidence": "Additions to property, plant and equipment (1,028) (1,105)"
+   }
+  ],
+  "error": ""
+ },
+ "NIKE_2019_10K": {
+  "doc": "NIKE_2019_10K",
+  "company": "Nike",
+  "doc_period": 2019,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2019",
+    "value": 39117.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Revenues $ 39,117 $ 36,397 $ 34,350"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 36397.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Revenues $ 39,117 $ 36,397 $ 34,350"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2017",
+    "value": 34350.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Revenues $ 39,117 $ 36,397 $ 34,350"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2019",
+    "value": 21643.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Cost of sales 21,643 20,441 19,038"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2018",
+    "value": 20441.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Cost of sales 21,643 20,441 19,038"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2017",
+    "value": 19038.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Cost of sales 21,643 20,441 19,038"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2019",
+    "value": 17474.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Gross profit 17,474 15,956 15,312"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2018",
+    "value": 15956.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Gross profit 17,474 15,956 15,312"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2017",
+    "value": 15312.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Gross profit 17,474 15,956 15,312"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2019",
+    "value": 4029.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "NET INCOME $ 4,029 $ 1,933 $ 4,240"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 1933.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "NET INCOME $ 4,029 $ 1,933 $ 4,240"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2017",
+    "value": 4240.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "NET INCOME $ 4,029 $ 1,933 $ 4,240"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2019",
+    "value": 2.49,
+    "unit": "USD",
+    "page": 51,
+    "evidence": "Diluted $ 2.49 $ 1.17 $ 2.51"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2018",
+    "value": 1.17,
+    "unit": "USD",
+    "page": 51,
+    "evidence": "Diluted $ 2.49 $ 1.17 $ 2.51"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2017",
+    "value": 2.51,
+    "unit": "USD",
+    "page": 51,
+    "evidence": "Diluted $ 2.49 $ 1.17 $ 2.51"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2019",
+    "value": 1618.4,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Diluted 1,618.4 1,659.1 1,692.0"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2018",
+    "value": 1659.1,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Diluted 1,618.4 1,659.1 1,692.0"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2017",
+    "value": 1692.0,
+    "unit": "USD_m",
+    "page": 51,
+    "evidence": "Diluted 1,618.4 1,659.1 1,692.0"
+   }
+  ],
+  "error": ""
+ },
+ "NIKE_2021_10K": {
+  "doc": "NIKE_2021_10K",
+  "company": "Nike",
+  "doc_period": 2021,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2021",
+    "value": 44538.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Revenues $ 44,538 $ 37,403 $ 39,117"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2020",
+    "value": 37403.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Revenues $ 44,538 $ 37,403 $ 39,117"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2019",
+    "value": 39117.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Revenues $ 44,538 $ 37,403 $ 39,117"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2021",
+    "value": 24576.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Cost of sales 24,576 21,162 21,643"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2020",
+    "value": 21162.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Cost of sales 24,576 21,162 21,643"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2019",
+    "value": 21643.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Cost of sales 24,576 21,162 21,643"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2021",
+    "value": 19962.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Gross profit 19,962 16,241 17,474"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2020",
+    "value": 16241.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Gross profit 19,962 16,241 17,474"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2019",
+    "value": 17474.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Gross profit 19,962 16,241 17,474"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2021",
+    "value": 6661.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Income before income taxes 6,661 2,887 4,801"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2020",
+    "value": 2887.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Income before income taxes 6,661 2,887 4,801"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2019",
+    "value": 4801.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Income before income taxes 6,661 2,887 4,801"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2021",
+    "value": 5727.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "NET INCOME $ 5,727 $ 2,539 $ 4,029"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2020",
+    "value": 2539.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "NET INCOME $ 5,727 $ 2,539 $ 4,029"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2019",
+    "value": 4029.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "NET INCOME $ 5,727 $ 2,539 $ 4,029"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2021",
+    "value": 3.56,
+    "unit": "USD",
+    "page": 58,
+    "evidence": "Diluted $ 3.56 $ 1.60 $ 2.49"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2020",
+    "value": 1.6,
+    "unit": "USD",
+    "page": 58,
+    "evidence": "Diluted $ 3.56 $ 1.60 $ 2.49"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2019",
+    "value": 2.49,
+    "unit": "USD",
+    "page": 58,
+    "evidence": "Diluted $ 3.56 $ 1.60 $ 2.49"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2021",
+    "value": 1609.4,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Diluted 1,609.4 1,591.6 1,618.4"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2020",
+    "value": 1591.6,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Diluted 1,609.4 1,591.6 1,618.4"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2019",
+    "value": 1618.4,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Diluted 1,609.4 1,591.6 1,618.4"
+   }
+  ],
+  "error": ""
+ },
+ "NIKE_2023_10K": {
+  "doc": "NIKE_2023_10K",
+  "company": "Nike",
+  "doc_period": 2023,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2023",
+    "value": 51217,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Revenues $ 51,217 $ 46,710 $ 44,538"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2022",
+    "value": 46710,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Revenues $ 51,217 $ 46,710 $ 44,538"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2021",
+    "value": 44538,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Revenues $ 51,217 $ 46,710 $ 44,538"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2023",
+    "value": 28925,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Cost of sales 28,925 25,231 24,576"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2022",
+    "value": 25231,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Cost of sales 28,925 25,231 24,576"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2021",
+    "value": 24576,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Cost of sales 28,925 25,231 24,576"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2023",
+    "value": 22292,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Gross profit 22,292 21,479 19,962"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2022",
+    "value": 21479,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Gross profit 22,292 21,479 19,962"
+   },
+   {
+    "metric": "gross_profit",
+    "period": "FY2021",
+    "value": 19962,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Gross profit 22,292 21,479 19,962"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2023",
+    "value": 5070,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "NET INCOME $ 5,070 $ 6,046 $ 5,727"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2022",
+    "value": 6046,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "NET INCOME $ 5,070 $ 6,046 $ 5,727"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2021",
+    "value": 5727,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "NET INCOME $ 5,070 $ 6,046 $ 5,727"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2023",
+    "value": 3.23,
+    "unit": "USD",
+    "page": 58,
+    "evidence": "Diluted $ 3.23 $ 3.75 $ 3.56"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2022",
+    "value": 3.75,
+    "unit": "USD",
+    "page": 58,
+    "evidence": "Diluted $ 3.23 $ 3.75 $ 3.56"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2021",
+    "value": 3.56,
+    "unit": "USD",
+    "page": 58,
+    "evidence": "Diluted $ 3.23 $ 3.75 $ 3.56"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2023",
+    "value": 1569.8,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Diluted 1,569.8 1,610.8 1,609.4"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2022",
+    "value": 1610.8,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Diluted 1,569.8 1,610.8 1,609.4"
+   },
+   {
+    "metric": "diluted_shares",
+    "period": "FY2021",
+    "value": 1609.4,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Diluted 1,569.8 1,610.8 1,609.4"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2023",
+    "value": 7441,
+    "unit": "USD_m",
+    "page": 60,
+    "evidence": "Cash and equivalents $ 7,441 $ 8,574"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2022",
+    "value": 8574,
+    "unit": "USD_m",
+    "page": 60,
+    "evidence": "Cash and equivalents $ 7,441 $ 8,574"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2023",
+    "value": 4131,
+    "unit": "USD_m",
+    "page": 60,
+    "evidence": "Accounts receivable, net 4,131 4,667"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2022",
+    "value": 4667,
+    "unit": "USD_m",
+    "page": 60,
+    "evidence": "Accounts receivable, net 4,131 4,667"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2023",
+    "value": 8454,
+    "unit": "USD_m",
+    "page": 60,
+    "evidence": "Inventories 8,454 8,420"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2022",
+    "value": 8420,
+    "unit": "USD_m",
+    "page": 60,
+    "evidence": "Inventories 8,454 8,420"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2023",
+    "value": 37531,
+    "unit": "USD_m",
+    "page": 60,
+    "evidence": "TOTAL ASSETS $ 37,531 $ 40,321"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2022",
+    "value": 40321,
+    "unit": "USD_m",
+    "page": 60,
+    "evidence": "TOTAL ASSETS $ 37,531 $ 40,321"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2023",
+    "value": 8927,
+    "unit": "USD_m",
+    "page": 60,
+    "evidence": "Long-term debt 8,927 8,920"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2022",
+    "value": 8920,
+    "unit": "USD_m",
+    "page": 60,
+    "evidence": "Long-term debt 8,927 8,920"
+   }
+  ],
+  "error": ""
+ },
+ "VERIZON_2021_10K": {
+  "doc": "VERIZON_2021_10K",
+  "company": "Verizon",
+  "doc_period": 2021,
+  "facts": [],
+  "error": ""
+ },
+ "VERIZON_2022_10K": {
+  "doc": "VERIZON_2022_10K",
+  "company": "Verizon",
+  "doc_period": 2022,
+  "facts": [],
+  "error": ""
+ },
+ "WALMART_2018_10K": {
+  "doc": "WALMART_2018_10K",
+  "company": "Walmart",
+  "doc_period": 2018,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 500343.0,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Total revenues 500,343 485,873 482,130"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2017",
+    "value": 485873.0,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Total revenues 500,343 485,873 482,130"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2016",
+    "value": 482130.0,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Total revenues 500,343 485,873 482,130"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2018",
+    "value": 373396.0,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Cost of sales 373,396 361,256 360,984"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2017",
+    "value": 361256.0,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Cost of sales 373,396 361,256 360,984"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2016",
+    "value": 360984.0,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Cost of sales 373,396 361,256 360,984"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2018",
+    "value": 20437.0,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Operating income 20,437 22,764 24,105"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2017",
+    "value": 22764.0,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Operating income 20,437 22,764 24,105"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2016",
+    "value": 24105.0,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Operating income 20,437 22,764 24,105"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 9862.0,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Consolidated net income attributable to Walmart $ 9,862 $ 13,643 $ 14,694"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2017",
+    "value": 13643.0,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Consolidated net income attributable to Walmart $ 9,862 $ 13,643 $ 14,694"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2016",
+    "value": 14694.0,
+    "unit": "USD_m",
+    "page": 56,
+    "evidence": "Consolidated net income attributable to Walmart $ 9,862 $ 13,643 $ 14,694"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2018",
+    "value": 3.28,
+    "unit": "USD",
+    "page": 56,
+    "evidence": "Diluted net income per common share attributable to Walmart 3.28 4.38 4.57"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2017",
+    "value": 4.38,
+    "unit": "USD",
+    "page": 56,
+    "evidence": "Diluted net income per common share attributable to Walmart 3.28 4.38 4.57"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2016",
+    "value": 4.57,
+    "unit": "USD",
+    "page": 56,
+    "evidence": "Diluted net income per common share attributable to Walmart 3.28 4.38 4.57"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2018",
+    "value": 204522.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Total assets $ 204,522 $ 198,825"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2017",
+    "value": 198825.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Total assets $ 204,522 $ 198,825"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2018",
+    "value": 6756.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Cash and cash equivalents $ 6,756 $ 6,867"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2017",
+    "value": 6867.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Cash and cash equivalents $ 6,756 $ 6,867"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2018",
+    "value": 5614.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Receivables, net 5,614 5,835"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2017",
+    "value": 5835.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Receivables, net 5,614 5,835"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2018",
+    "value": 43783.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Inventories 43,783 43,046"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2017",
+    "value": 43046.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Inventories 43,783 43,046"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2018",
+    "value": 30045.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Long-term debt 30,045 36,015"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2017",
+    "value": 36015.0,
+    "unit": "USD_m",
+    "page": 58,
+    "evidence": "Long-term debt 30,045 36,015"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2018",
+    "value": 28337.0,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Net cash provided by operating activities 28,337 31,673 27,552"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2017",
+    "value": 31673.0,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Net cash provided by operating activities 28,337 31,673 27,552"
+   },
+   {
+    "metric": "cash_from_operations",
+    "period": "FY2016",
+    "value": 27552.0,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Net cash provided by operating activities 28,337 31,673 27,552"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2018",
+    "value": 10051.0,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Payments for property and equipment (10,051) (10,619) (11,477)"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2017",
+    "value": 10619.0,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Payments for property and equipment (10,051) (10,619) (11,477)"
+   },
+   {
+    "metric": "capex",
+    "period": "FY2016",
+    "value": 11477.0,
+    "unit": "USD_m",
+    "page": 61,
+    "evidence": "Payments for property and equipment (10,051) (10,619) (11,477)"
+   }
+  ],
+  "error": ""
+ },
+ "WALMART_2019_10K": {
+  "doc": "WALMART_2019_10K",
+  "company": "Walmart",
+  "doc_period": 2019,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2019",
+    "value": 514405.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Total revenues 514,405 500,343 485,873"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 500343.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Total revenues 514,405 500,343 485,873"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2017",
+    "value": 485873.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Total revenues 514,405 500,343 485,873"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2019",
+    "value": 385301.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Cost of sales 385,301 373,396 361,256"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2018",
+    "value": 373396.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Cost of sales 385,301 373,396 361,256"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2017",
+    "value": 361256.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Cost of sales 385,301 373,396 361,256"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2019",
+    "value": 21957.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Operating income 21,957 20,437 22,764"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2018",
+    "value": 20437.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Operating income 21,957 20,437 22,764"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2017",
+    "value": 22764.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Operating income 21,957 20,437 22,764"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2019",
+    "value": 6670.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Consolidated net income attributable to Walmart $ 6,670 $ 9,862 $ 13,643"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 9862.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Consolidated net income attributable to Walmart $ 6,670 $ 9,862 $ 13,643"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2017",
+    "value": 13643.0,
+    "unit": "USD_m",
+    "page": 47,
+    "evidence": "Consolidated net income attributable to Walmart $ 6,670 $ 9,862 $ 13,643"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2019",
+    "value": 2.26,
+    "unit": "USD",
+    "page": 47,
+    "evidence": "Diluted net income per common share attributable to Walmart 2.26 3.28 4.38"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2018",
+    "value": 3.28,
+    "unit": "USD",
+    "page": 47,
+    "evidence": "Diluted net income per common share attributable to Walmart 2.26 3.28 4.38"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2017",
+    "value": 4.38,
+    "unit": "USD",
+    "page": 47,
+    "evidence": "Diluted net income per common share attributable to Walmart 2.26 3.28 4.38"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2019",
+    "value": 7722.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Cash and cash equivalents $ 7,722 $ 6,756"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2018",
+    "value": 6756.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Cash and cash equivalents $ 7,722 $ 6,756"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2019",
+    "value": 6283.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Receivables, net 6,283 5,614"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2018",
+    "value": 5614.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Receivables, net 6,283 5,614"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2019",
+    "value": 44269.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Inventories 44,269 43,783"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2018",
+    "value": 43783.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Inventories 44,269 43,783"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2019",
+    "value": 219295.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Total assets $ 219,295 $ 204,522"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2018",
+    "value": 204522.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Total assets $ 219,295 $ 204,522"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2019",
+    "value": 43520.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Long-term debt 43,520 30,045"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2018",
+    "value": 30045.0,
+    "unit": "USD_m",
+    "page": 49,
+    "evidence": "Long-term debt 43,520 30,045"
+   }
+  ],
+  "error": ""
+ },
+ "WALMART_2020_10K": {
+  "doc": "WALMART_2020_10K",
+  "company": "Walmart",
+  "doc_period": 2020,
+  "facts": [
+   {
+    "metric": "revenue",
+    "period": "FY2020",
+    "value": 523964,
+    "unit": "USD_m",
+    "page": 50,
+    "evidence": "Total revenues 523,964 514,405 500,343"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2019",
+    "value": 514405,
+    "unit": "USD_m",
+    "page": 50,
+    "evidence": "Total revenues 523,964 514,405 500,343"
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2018",
+    "value": 500343,
+    "unit": "USD_m",
+    "page": 50,
+    "evidence": "Total revenues 523,964 514,405 500,343"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2020",
+    "value": 394605,
+    "unit": "USD_m",
+    "page": 50,
+    "evidence": "Cost of sales 394,605 385,301 373,396"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2019",
+    "value": 385301,
+    "unit": "USD_m",
+    "page": 50,
+    "evidence": "Cost of sales 394,605 385,301 373,396"
+   },
+   {
+    "metric": "cost_of_sales",
+    "period": "FY2018",
+    "value": 373396,
+    "unit": "USD_m",
+    "page": 50,
+    "evidence": "Cost of sales 394,605 385,301 373,396"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2020",
+    "value": 20568,
+    "unit": "USD_m",
+    "page": 50,
+    "evidence": "Operating income 20,568 21,957 20,437"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2019",
+    "value": 21957,
+    "unit": "USD_m",
+    "page": 50,
+    "evidence": "Operating income 20,568 21,957 20,437"
+   },
+   {
+    "metric": "operating_income",
+    "period": "FY2018",
+    "value": 20437,
+    "unit": "USD_m",
+    "page": 50,
+    "evidence": "Operating income 20,568 21,957 20,437"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2020",
+    "value": 14881,
+    "unit": "USD_m",
+    "page": 50,
+    "evidence": "Consolidated net income attributable to Walmart $ 14,881 $ 6,670 $ 9,862"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2019",
+    "value": 6670,
+    "unit": "USD_m",
+    "page": 50,
+    "evidence": "Consolidated net income attributable to Walmart $ 14,881 $ 6,670 $ 9,862"
+   },
+   {
+    "metric": "net_income",
+    "period": "FY2018",
+    "value": 9862,
+    "unit": "USD_m",
+    "page": 50,
+    "evidence": "Consolidated net income attributable to Walmart $ 14,881 $ 6,670 $ 9,862"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2020",
+    "value": 5.19,
+    "unit": "USD",
+    "page": 50,
+    "evidence": "Diluted net income per common share attributable to Walmart 5.19 2.26 3.28"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2019",
+    "value": 2.26,
+    "unit": "USD",
+    "page": 50,
+    "evidence": "Diluted net income per common share attributable to Walmart 5.19 2.26 3.28"
+   },
+   {
+    "metric": "diluted_eps",
+    "period": "FY2018",
+    "value": 3.28,
+    "unit": "USD",
+    "page": 50,
+    "evidence": "Diluted net income per common share attributable to Walmart 5.19 2.26 3.28"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2020",
+    "value": 236495,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Total assets $ 236,495 $ 219,295"
+   },
+   {
+    "metric": "total_assets",
+    "period": "FY2019",
+    "value": 219295,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Total assets $ 236,495 $ 219,295"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2020",
+    "value": 9465,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Cash and cash equivalents $ 9,465 $ 7,722"
+   },
+   {
+    "metric": "cash_and_equivalents",
+    "period": "FY2019",
+    "value": 7722,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Cash and cash equivalents $ 9,465 $ 7,722"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2020",
+    "value": 6284,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Receivables, net 6,284 6,283"
+   },
+   {
+    "metric": "accounts_receivable",
+    "period": "FY2019",
+    "value": 6283,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Receivables, net 6,284 6,283"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2020",
+    "value": 44435,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Inventories 44,435 44,269"
+   },
+   {
+    "metric": "inventory",
+    "period": "FY2019",
+    "value": 44269,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Inventories 44,435 44,269"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2020",
+    "value": 43714,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Long-term debt 43,714 43,520"
+   },
+   {
+    "metric": "long_term_debt",
+    "period": "FY2019",
+    "value": 43520,
+    "unit": "USD_m",
+    "page": 52,
+    "evidence": "Long-term debt 43,714 43,520"
+   }
+  ],
+  "error": ""
+ }
+}

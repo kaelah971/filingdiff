@@ -1,0 +1,14 @@
+[
+ {"id":"R1","family":"restatement","company":"Amazon","question":"What is Amazon's most recently reported cash from operations for FY2017?","answer":"$18,365 million","note":"restated from $18,434M in the FY2017 10-K to $18,365M in the FY2019 10-K"},
+ {"id":"R2","family":"restatement","company":"Amazon","question":"As of today, what does Amazon's latest 10-K report as net cash provided by operating activities for FY2017?","answer":"$18,365 million","note":"current resolved value"},
+ {"id":"R3","family":"restatement","company":"Amazon","question":"Amazon revised its FY2017 cash from operations figure in a later annual report. What is the current reported value (in USD millions)?","answer":"18,365","note":"current resolved value"},
+ {"id":"R4","family":"restatement","company":"Amazon","question":"As originally reported in its FY2017 10-K, what was Amazon's cash from operations for FY2017?","answer":"$18,434 million","note":"as_of 2018-12-31"},
+ {"id":"R5","family":"restatement","company":"Amazon","question":"What did Amazon's FY2017 10-K report for net cash provided by operating activities in FY2017?","answer":"$18,434 million","note":"as originally filed"},
+ {"id":"R6","family":"restatement","company":"Amazon","question":"By how much did Amazon's reported FY2017 cash from operations change between its FY2017 and FY2019 10-K filings?","answer":"It decreased by $69 million, from $18,434 million to $18,365 million","note":"requires both versions"},
+ {"id":"C1","family":"control","company":"Coca-Cola","question":"What was Coca-Cola's revenue for FY2022?","answer":"$43,004 million","note":"unchanged across filings"},
+ {"id":"C2","family":"control","company":"Walmart","question":"What was Walmart's revenue for FY2020?","answer":"$523,964 million","note":"unchanged"},
+ {"id":"C3","family":"control","company":"Nike","question":"What was Nike's revenue for FY2019?","answer":"$39,117 million","note":"unchanged"},
+ {"id":"C4","family":"control","company":"Corning","question":"What was Corning's revenue for FY2021?","answer":"$14,082 million","note":"unchanged"},
+ {"id":"C5","family":"control","company":"General Mills","question":"What was General Mills' revenue for FY2020?","answer":"$17,626.6 million","note":"unchanged"},
+ {"id":"C6","family":"control","company":"Corning","question":"What was Corning's net income for FY2021?","answer":"$1,906 million","note":"unchanged (attributable to Corning)"}
+]

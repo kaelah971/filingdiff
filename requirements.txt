@@ -1,0 +1,16 @@
+# Pinned to the verified selfgraph main commit (0.3.1.dev0) — PyPI 0.3.0 lacks SQLiteStore and the current retrieve() signature.
+selfgraph[llm] @ git+https://github.com/hydra-db/selfgraph.git@c727aca62b23752b21b9812c2f202fb4d4285cda
+datasets>=2.18.0
+pypdf>=4.0.0
+pymupdf>=1.24
+rank_bm25>=0.2.2
+numpy>=1.26.0
+openai>=1.30.0
+tqdm>=4.66.0
+python-dotenv>=1.0.0
+psycopg[binary]>=3.1
+pgvector>=0.3
+fastembed>=0.4
+fastapi>=0.110
+uvicorn>=0.30
+requests>=2.31

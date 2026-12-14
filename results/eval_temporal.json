@@ -1,0 +1,1351 @@
+{
+ "benchmark": "Temporal supersession suite (constructed from verified cross-filing restatement + unchanged controls)",
+ "model": "deepseek-flash",
+ "top_k": 8,
+ "n_questions": 12,
+ "summary": {
+  "arm2_vector_filtered": {
+   "n": 12,
+   "answer_accuracy": 0.75,
+   "refusal_rate": 0.0,
+   "median_latency_ms": 1902.6,
+   "mean_cost_per_question_usd": 0.000433,
+   "restatement_accuracy": 0.5,
+   "control_accuracy": 1.0
+  },
+  "arm3_filingdiff_graph": {
+   "n": 12,
+   "answer_accuracy": 1.0,
+   "refusal_rate": 0.0,
+   "median_latency_ms": 3009.2,
+   "mean_cost_per_question_usd": 0.000455,
+   "restatement_accuracy": 1.0,
+   "control_accuracy": 1.0
+  }
+ },
+ "results": {
+  "arm2_vector_filtered": [
+   {
+    "qid": "R1",
+    "family": "restatement",
+    "question": "What is Amazon's most recently reported cash from operations for FY2017?",
+    "gold": "$18,365 million",
+    "pred": "Amazon's net cash provided by operating activities for FY2017 was $18,434 million [1].",
+    "correct": false,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 3514.5,
+    "cost_usd": 0.000366,
+    "facts": null,
+    "path": null,
+    "scope": "metadata_filter",
+    "retrieved": [
+     [
+      "AMAZON_2017_10K",
+      36
+     ],
+     [
+      "AMAZON_2017_10K",
+      39
+     ],
+     [
+      "AMAZON_2017_10K",
+      37
+     ],
+     [
+      "AMAZON_2017_10K",
+      51
+     ],
+     [
+      "AMAZON_2017_10K",
+      35
+     ],
+     [
+      "AMAZON_2017_10K",
+      22
+     ],
+     [
+      "AMAZON_2017_10K",
+      75
+     ],
+     [
+      "AMAZON_2017_10K",
+      69
+     ]
+    ]
+   },
+   {
+    "qid": "R2",
+    "family": "restatement",
+    "question": "As of today, what does Amazon's latest 10-K report as net cash provided by operating activities for FY2017?",
+    "gold": "$18,365 million",
+    "pred": "Amazon's FY2017 net cash provided by operating activities was $18,434 million [1].",
+    "correct": false,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 1642.3,
+    "cost_usd": 0.000438,
+    "facts": null,
+    "path": null,
+    "scope": "metadata_filter",
+    "retrieved": [
+     [
+      "AMAZON_2017_10K",
+      36
+     ],
+     [
+      "AMAZON_2017_10K",
+      39
+     ],
+     [
+      "AMAZON_2017_10K",
+      37
+     ],
+     [
+      "AMAZON_2017_10K",
+      1
+     ],
+     [
+      "AMAZON_2017_10K",
+      68
+     ],
+     [
+      "AMAZON_2017_10K",
+      22
+     ],
+     [
+      "AMAZON_2017_10K",
+      76
+     ],
+     [
+      "AMAZON_2017_10K",
+      51
+     ]
+    ]
+   },
+   {
+    "qid": "R3",
+    "family": "restatement",
+    "question": "Amazon revised its FY2017 cash from operations figure in a later annual report. What is the current reported value (in USD millions)?",
+    "gold": "18,365",
+    "pred": "18,434 [1]",
+    "correct": false,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 1220.0,
+    "cost_usd": 0.000369,
+    "facts": null,
+    "path": null,
+    "scope": "metadata_filter",
+    "retrieved": [
+     [
+      "AMAZON_2017_10K",
+      36
+     ],
+     [
+      "AMAZON_2017_10K",
+      39
+     ],
+     [
+      "AMAZON_2017_10K",
+      37
+     ],
+     [
+      "AMAZON_2017_10K",
+      31
+     ],
+     [
+      "AMAZON_2017_10K",
+      51
+     ],
+     [
+      "AMAZON_2017_10K",
+      56
+     ],
+     [
+      "AMAZON_2017_10K",
+      53
+     ],
+     [
+      "AMAZON_2017_10K",
+      75
+     ]
+    ]
+   },
+   {
+    "qid": "R4",
+    "family": "restatement",
+    "question": "As originally reported in its FY2017 10-K, what was Amazon's cash from operations for FY2017?",
+    "gold": "$18,434 million",
+    "pred": "Amazon's net cash provided by operating activities for FY2017 was $18,434 million [1].",
+    "correct": true,
+    "refused": false,
+    "as_of": "2018-12-31",
+    "latency_ms": 1902.6,
+    "cost_usd": 0.000419,
+    "facts": null,
+    "path": null,
+    "scope": "metadata_filter",
+    "retrieved": [
+     [
+      "AMAZON_2017_10K",
+      36
+     ],
+     [
+      "AMAZON_2017_10K",
+      39
+     ],
+     [
+      "AMAZON_2017_10K",
+      37
+     ],
+     [
+      "AMAZON_2017_10K",
+      51
+     ],
+     [
+      "AMAZON_2017_10K",
+      22
+     ],
+     [
+      "AMAZON_2017_10K",
+      1
+     ],
+     [
+      "AMAZON_2017_10K",
+      76
+     ],
+     [
+      "AMAZON_2017_10K",
+      76
+     ]
+    ]
+   },
+   {
+    "qid": "R5",
+    "family": "restatement",
+    "question": "What did Amazon's FY2017 10-K report for net cash provided by operating activities in FY2017?",
+    "gold": "$18,434 million",
+    "pred": "Amazon's FY2017 10-K reported net cash provided by operating activities of $18,434 million for FY2017 [1].",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 2380.6,
+    "cost_usd": 0.000435,
+    "facts": null,
+    "path": null,
+    "scope": "metadata_filter",
+    "retrieved": [
+     [
+      "AMAZON_2017_10K",
+      36
+     ],
+     [
+      "AMAZON_2017_10K",
+      37
+     ],
+     [
+      "AMAZON_2017_10K",
+      1
+     ],
+     [
+      "AMAZON_2017_10K",
+      39
+     ],
+     [
+      "AMAZON_2017_10K",
+      68
+     ],
+     [
+      "AMAZON_2017_10K",
+      22
+     ],
+     [
+      "AMAZON_2017_10K",
+      31
+     ],
+     [
+      "AMAZON_2017_10K",
+      0
+     ]
+    ]
+   },
+   {
+    "qid": "R6",
+    "family": "restatement",
+    "question": "By how much did Amazon's reported FY2017 cash from operations change between its FY2017 and FY2019 10-K filings?",
+    "gold": "It decreased by $69 million, from $18,434 million to $18,365 million",
+    "pred": "Based on the provided passages:\n\n- FY2017 10-K filing [2]: FY2017 net cash provided by operating activities = $18,434 million\n- FY2019 10-K filing [1]: FY2017 net cash provided by operating activities = $18,365 million\n\nChange = $18,365 \u2212 $18,434 = **\u2212$69 million** (a decrease of $69 million).",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 2528.4,
+    "cost_usd": 0.000485,
+    "facts": null,
+    "path": null,
+    "scope": "metadata_filter",
+    "retrieved": [
+     [
+      "AMAZON_2019_10K",
+      36
+     ],
+     [
+      "AMAZON_2017_10K",
+      36
+     ],
+     [
+      "AMAZON_2019_10K",
+      37
+     ],
+     [
+      "AMAZON_2017_10K",
+      39
+     ],
+     [
+      "AMAZON_2019_10K",
+      30
+     ],
+     [
+      "AMAZON_2019_10K",
+      39
+     ],
+     [
+      "AMAZON_2019_10K",
+      24
+     ],
+     [
+      "AMAZON_2017_10K",
+      37
+     ]
+    ]
+   },
+   {
+    "qid": "C1",
+    "family": "control",
+    "question": "What was Coca-Cola's revenue for FY2022?",
+    "gold": "$43,004 million",
+    "pred": "Coca-Cola's revenue for FY2022 was $43,004 million (Net Operating Revenues) [1].",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 8908.6,
+    "cost_usd": 0.000411,
+    "facts": null,
+    "path": null,
+    "scope": "metadata_filter",
+    "retrieved": [
+     [
+      "COCACOLA_2022_10K",
+      62
+     ],
+     [
+      "COCACOLA_2022_10K",
+      65
+     ],
+     [
+      "COCACOLA_2022_10K",
+      63
+     ],
+     [
+      "COCACOLA_2022_10K",
+      64
+     ],
+     [
+      "COCACOLA_2022_10K",
+      34
+     ],
+     [
+      "COCACOLA_2022_10K",
+      107
+     ],
+     [
+      "COCACOLA_2022_10K",
+      66
+     ],
+     [
+      "COCACOLA_2022_10K",
+      33
+     ]
+    ]
+   },
+   {
+    "qid": "C2",
+    "family": "control",
+    "question": "What was Walmart's revenue for FY2020?",
+    "gold": "$523,964 million",
+    "pred": "Walmart's total revenues for FY2020 were $523,964 million, consisting of net sales of $519,926 million and membership and other income of $4,038 million [1].",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 17264.2,
+    "cost_usd": 0.000432,
+    "facts": null,
+    "path": null,
+    "scope": "metadata_filter",
+    "retrieved": [
+     [
+      "WALMART_2020_10K",
+      50
+     ],
+     [
+      "WALMART_2020_10K",
+      36
+     ],
+     [
+      "WALMART_2020_10K",
+      36
+     ],
+     [
+      "WALMART_2020_10K",
+      8
+     ],
+     [
+      "WALMART_2020_10K",
+      81
+     ],
+     [
+      "WALMART_2020_10K",
+      80
+     ],
+     [
+      "WALMART_2020_10K",
+      55
+     ],
+     [
+      "WALMART_2020_10K",
+      51
+     ]
+    ]
+   },
+   {
+    "qid": "C3",
+    "family": "control",
+    "question": "What was Nike's revenue for FY2019?",
+    "gold": "$39,117 million",
+    "pred": "Nike's revenue for FY2019 was $39,117 million [1][3][4].",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 1730.1,
+    "cost_usd": 0.00049,
+    "facts": null,
+    "path": null,
+    "scope": "metadata_filter",
+    "retrieved": [
+     [
+      "NIKE_2019_10K",
+      83
+     ],
+     [
+      "NIKE_2019_10K",
+      32
+     ],
+     [
+      "NIKE_2019_10K",
+      51
+     ],
+     [
+      "NIKE_2019_10K",
+      28
+     ],
+     [
+      "NIKE_2019_10K",
+      33
+     ],
+     [
+      "NIKE_2019_10K",
+      29
+     ],
+     [
+      "NIKE_2019_10K",
+      29
+     ],
+     [
+      "NIKE_2019_10K",
+      30
+     ]
+    ]
+   },
+   {
+    "qid": "C4",
+    "family": "control",
+    "question": "What was Corning's revenue for FY2021?",
+    "gold": "$14,082 million",
+    "pred": "Corning's revenue (net sales) for FY2021 was $14,082 million [1][3].",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 1368.2,
+    "cost_usd": 0.000408,
+    "facts": null,
+    "path": null,
+    "scope": "metadata_filter",
+    "retrieved": [
+     [
+      "CORNING_2021_10K",
+      64
+     ],
+     [
+      "CORNING_2021_10K",
+      67
+     ],
+     [
+      "CORNING_2021_10K",
+      25
+     ],
+     [
+      "CORNING_2021_10K",
+      82
+     ],
+     [
+      "CORNING_2021_10K",
+      65
+     ],
+     [
+      "CORNING_2021_10K",
+      86
+     ],
+     [
+      "CORNING_2021_10K",
+      84
+     ],
+     [
+      "CORNING_2021_10K",
+      92
+     ]
+    ]
+   },
+   {
+    "qid": "C5",
+    "family": "control",
+    "question": "What was General Mills' revenue for FY2020?",
+    "gold": "$17,626.6 million",
+    "pred": "General Mills' net sales (revenue) for FY2020 were $17,626.6 million [1][2][8].",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 1837.6,
+    "cost_usd": 0.00053,
+    "facts": null,
+    "path": null,
+    "scope": "metadata_filter",
+    "retrieved": [
+     [
+      "GENERALMILLS_2020_10K",
+      47
+     ],
+     [
+      "GENERALMILLS_2020_10K",
+      19
+     ],
+     [
+      "GENERALMILLS_2020_10K",
+      51
+     ],
+     [
+      "GENERALMILLS_2020_10K",
+      92
+     ],
+     [
+      "GENERALMILLS_2020_10K",
+      50
+     ],
+     [
+      "GENERALMILLS_2020_10K",
+      48
+     ],
+     [
+      "GENERALMILLS_2020_10K",
+      49
+     ],
+     [
+      "GENERALMILLS_2020_10K",
+      16
+     ]
+    ]
+   },
+   {
+    "qid": "C6",
+    "family": "control",
+    "question": "What was Corning's net income for FY2021?",
+    "gold": "$1,906 million",
+    "pred": "Corning's net income attributable to Corning Incorporated for FY2021 was $1,906 million [1][2][5].",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 1410.1,
+    "cost_usd": 0.000412,
+    "facts": null,
+    "path": null,
+    "scope": "metadata_filter",
+    "retrieved": [
+     [
+      "CORNING_2021_10K",
+      64
+     ],
+     [
+      "CORNING_2021_10K",
+      65
+     ],
+     [
+      "CORNING_2021_10K",
+      67
+     ],
+     [
+      "CORNING_2021_10K",
+      86
+     ],
+     [
+      "CORNING_2021_10K",
+      25
+     ],
+     [
+      "CORNING_2021_10K",
+      24
+     ],
+     [
+      "CORNING_2021_10K",
+      92
+     ],
+     [
+      "CORNING_2021_10K",
+      66
+     ]
+    ]
+   }
+  ],
+  "arm3_filingdiff_graph": [
+   {
+    "qid": "R1",
+    "family": "restatement",
+    "question": "What is Amazon's most recently reported cash from operations for FY2017?",
+    "gold": "$18,365 million",
+    "pred": "Amazon's most recently reported cash from operations for FY2017 was $18,365 million [1].",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 2501.2,
+    "cost_usd": 0.000411,
+    "facts": [
+     {
+      "slot": "Amazon cash_from_operations FY2017",
+      "metric": "cash_from_operations",
+      "period": "FY2017",
+      "value": 18365,
+      "unit": "USD_m",
+      "source_doc": "AMAZON_2019_10K",
+      "source_page": 36,
+      "superseded": null
+     }
+    ],
+    "path": "Company(Amazon) -[:FILED]-> Filing(AMAZON_2017_10K) -[:HAS_PASSAGE]-> 308 passages -> resolved_fact_page(AMAZON_2019_10K p.36)",
+    "scope": "graph",
+    "retrieved": [
+     [
+      "AMAZON_2019_10K",
+      36
+     ],
+     [
+      "AMAZON_2017_10K",
+      36
+     ],
+     [
+      "AMAZON_2017_10K",
+      39
+     ],
+     [
+      "AMAZON_2017_10K",
+      37
+     ],
+     [
+      "AMAZON_2017_10K",
+      51
+     ],
+     [
+      "AMAZON_2017_10K",
+      35
+     ],
+     [
+      "AMAZON_2017_10K",
+      22
+     ],
+     [
+      "AMAZON_2017_10K",
+      75
+     ]
+    ]
+   },
+   {
+    "qid": "R2",
+    "family": "restatement",
+    "question": "As of today, what does Amazon's latest 10-K report as net cash provided by operating activities for FY2017?",
+    "gold": "$18,365 million",
+    "pred": "Amazon's latest 10-K reports net cash provided by operating activities for FY2017 as $18,365 million [1].",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 3009.2,
+    "cost_usd": 0.000468,
+    "facts": [
+     {
+      "slot": "Amazon cash_from_operations FY2017",
+      "metric": "cash_from_operations",
+      "period": "FY2017",
+      "value": 18365,
+      "unit": "USD_m",
+      "source_doc": "AMAZON_2019_10K",
+      "source_page": 36,
+      "superseded": null
+     }
+    ],
+    "path": "Company(Amazon) -[:FILED]-> Filing(AMAZON_2017_10K) -[:HAS_PASSAGE]-> 308 passages -> resolved_fact_page(AMAZON_2019_10K p.36)",
+    "scope": "graph",
+    "retrieved": [
+     [
+      "AMAZON_2019_10K",
+      36
+     ],
+     [
+      "AMAZON_2017_10K",
+      36
+     ],
+     [
+      "AMAZON_2017_10K",
+      39
+     ],
+     [
+      "AMAZON_2017_10K",
+      37
+     ],
+     [
+      "AMAZON_2017_10K",
+      1
+     ],
+     [
+      "AMAZON_2017_10K",
+      68
+     ],
+     [
+      "AMAZON_2017_10K",
+      22
+     ],
+     [
+      "AMAZON_2017_10K",
+      76
+     ]
+    ]
+   },
+   {
+    "qid": "R3",
+    "family": "restatement",
+    "question": "Amazon revised its FY2017 cash from operations figure in a later annual report. What is the current reported value (in USD millions)?",
+    "gold": "18,365",
+    "pred": "18,365 USD million [1]",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 2400.1,
+    "cost_usd": 0.000419,
+    "facts": [
+     {
+      "slot": "Amazon cash_from_operations FY2017",
+      "metric": "cash_from_operations",
+      "period": "FY2017",
+      "value": 18365,
+      "unit": "USD_m",
+      "source_doc": "AMAZON_2019_10K",
+      "source_page": 36,
+      "superseded": null
+     }
+    ],
+    "path": "Company(Amazon) -[:FILED]-> Filing(AMAZON_2017_10K) -[:HAS_PASSAGE]-> 308 passages -> resolved_fact_page(AMAZON_2019_10K p.36)",
+    "scope": "graph",
+    "retrieved": [
+     [
+      "AMAZON_2019_10K",
+      36
+     ],
+     [
+      "AMAZON_2017_10K",
+      36
+     ],
+     [
+      "AMAZON_2017_10K",
+      39
+     ],
+     [
+      "AMAZON_2017_10K",
+      37
+     ],
+     [
+      "AMAZON_2017_10K",
+      31
+     ],
+     [
+      "AMAZON_2017_10K",
+      51
+     ],
+     [
+      "AMAZON_2017_10K",
+      56
+     ],
+     [
+      "AMAZON_2017_10K",
+      53
+     ]
+    ]
+   },
+   {
+    "qid": "R4",
+    "family": "restatement",
+    "question": "As originally reported in its FY2017 10-K, what was Amazon's cash from operations for FY2017?",
+    "gold": "$18,434 million",
+    "pred": "Amazon's cash from operations for FY2017 was $18,434 million, as reported in its Consolidated Statements of Cash Flows (\"Net cash provided by (used in) operating activities\") [2].",
+    "correct": true,
+    "refused": false,
+    "as_of": "2018-12-31",
+    "latency_ms": 17032.1,
+    "cost_usd": 0.000438,
+    "facts": [
+     {
+      "slot": "Amazon cash_from_operations FY2017",
+      "metric": "cash_from_operations",
+      "period": "FY2017",
+      "value": 18434,
+      "unit": "USD_m",
+      "source_doc": "AMAZON_2017_10K",
+      "source_page": 21,
+      "superseded": null
+     }
+    ],
+    "path": "Company(Amazon) -[:FILED]-> Filing(AMAZON_2017_10K) -[:HAS_PASSAGE]-> 308 passages -> resolved_fact_page(AMAZON_2017_10K p.21)",
+    "scope": "graph",
+    "retrieved": [
+     [
+      "AMAZON_2017_10K",
+      21
+     ],
+     [
+      "AMAZON_2017_10K",
+      36
+     ],
+     [
+      "AMAZON_2017_10K",
+      39
+     ],
+     [
+      "AMAZON_2017_10K",
+      37
+     ],
+     [
+      "AMAZON_2017_10K",
+      51
+     ],
+     [
+      "AMAZON_2017_10K",
+      22
+     ],
+     [
+      "AMAZON_2017_10K",
+      1
+     ],
+     [
+      "AMAZON_2017_10K",
+      76
+     ]
+    ]
+   },
+   {
+    "qid": "R5",
+    "family": "restatement",
+    "question": "What did Amazon's FY2017 10-K report for net cash provided by operating activities in FY2017?",
+    "gold": "$18,434 million",
+    "pred": "Amazon's FY2017 10-K reported net cash provided by operating activities in FY2017 of $18,434 million [2]. (The FY2019 10-K presents a restated FY2017 figure of $18,365 million [1].)",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 4240.0,
+    "cost_usd": 0.000476,
+    "facts": [
+     {
+      "slot": "Amazon cash_from_operations FY2017",
+      "metric": "cash_from_operations",
+      "period": "FY2017",
+      "value": 18365,
+      "unit": "USD_m",
+      "source_doc": "AMAZON_2019_10K",
+      "source_page": 36,
+      "superseded": null
+     }
+    ],
+    "path": "Company(Amazon) -[:FILED]-> Filing(AMAZON_2017_10K) -[:HAS_PASSAGE]-> 308 passages -> resolved_fact_page(AMAZON_2019_10K p.36)",
+    "scope": "graph",
+    "retrieved": [
+     [
+      "AMAZON_2019_10K",
+      36
+     ],
+     [
+      "AMAZON_2017_10K",
+      36
+     ],
+     [
+      "AMAZON_2017_10K",
+      37
+     ],
+     [
+      "AMAZON_2017_10K",
+      1
+     ],
+     [
+      "AMAZON_2017_10K",
+      39
+     ],
+     [
+      "AMAZON_2017_10K",
+      68
+     ],
+     [
+      "AMAZON_2017_10K",
+      22
+     ],
+     [
+      "AMAZON_2017_10K",
+      31
+     ]
+    ]
+   },
+   {
+    "qid": "R6",
+    "family": "restatement",
+    "question": "By how much did Amazon's reported FY2017 cash from operations change between its FY2017 and FY2019 10-K filings?",
+    "gold": "It decreased by $69 million, from $18,434 million to $18,365 million",
+    "pred": "Amazon's FY2017 net cash provided by operating activities was reported as $18,434 million in its FY2017 10-K [3], but was reported as $18,365 million in its FY2019 10-K [1][2]. The change between the two filings is a decrease of $69 million ($18,365 \u2212 $18,434).",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 6389.4,
+    "cost_usd": 0.00049,
+    "facts": [
+     {
+      "slot": "Amazon cash_from_operations FY2017",
+      "metric": "cash_from_operations",
+      "period": "FY2017",
+      "value": 18365,
+      "unit": "USD_m",
+      "source_doc": "AMAZON_2019_10K",
+      "source_page": 36,
+      "superseded": null
+     },
+     {
+      "slot": "Amazon cash_from_operations FY2019",
+      "metric": "cash_from_operations",
+      "period": "FY2019",
+      "value": 38514,
+      "unit": "USD_m",
+      "source_doc": "AMAZON_2019_10K",
+      "source_page": 36,
+      "superseded": null
+     }
+    ],
+    "path": "Company(Amazon) -[:FILED]-> Filing(AMAZON_2017_10K, AMAZON_2019_10K) -[:HAS_PASSAGE]-> 607 passages -> resolved_fact_page(AMAZON_2019_10K p.36)",
+    "scope": "graph",
+    "retrieved": [
+     [
+      "AMAZON_2019_10K",
+      36
+     ],
+     [
+      "AMAZON_2019_10K",
+      36
+     ],
+     [
+      "AMAZON_2017_10K",
+      36
+     ],
+     [
+      "AMAZON_2019_10K",
+      37
+     ],
+     [
+      "AMAZON_2017_10K",
+      39
+     ],
+     [
+      "AMAZON_2019_10K",
+      30
+     ],
+     [
+      "AMAZON_2019_10K",
+      39
+     ],
+     [
+      "AMAZON_2019_10K",
+      24
+     ]
+    ]
+   },
+   {
+    "qid": "C1",
+    "family": "control",
+    "question": "What was Coca-Cola's revenue for FY2022?",
+    "gold": "$43,004 million",
+    "pred": "Coca-Cola's revenue for FY2022 was $43,004 million [1].",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 11831.5,
+    "cost_usd": 0.000419,
+    "facts": [
+     {
+      "slot": "Coca-Cola revenue FY2022",
+      "metric": "revenue",
+      "period": "FY2022",
+      "value": 43004,
+      "unit": "USD_m",
+      "source_doc": "COCACOLA_2022_10K",
+      "source_page": 62,
+      "superseded": null
+     }
+    ],
+    "path": "Company(Coca-Cola) -[:FILED]-> Filing(COCACOLA_2022_10K) -[:HAS_PASSAGE]-> 699 passages -> resolved_fact_page(COCACOLA_2022_10K p.62)",
+    "scope": "graph",
+    "retrieved": [
+     [
+      "COCACOLA_2022_10K",
+      62
+     ],
+     [
+      "COCACOLA_2022_10K",
+      65
+     ],
+     [
+      "COCACOLA_2022_10K",
+      63
+     ],
+     [
+      "COCACOLA_2022_10K",
+      64
+     ],
+     [
+      "COCACOLA_2022_10K",
+      34
+     ],
+     [
+      "COCACOLA_2022_10K",
+      107
+     ],
+     [
+      "COCACOLA_2022_10K",
+      66
+     ],
+     [
+      "COCACOLA_2022_10K",
+      33
+     ]
+    ]
+   },
+   {
+    "qid": "C2",
+    "family": "control",
+    "question": "What was Walmart's revenue for FY2020?",
+    "gold": "$523,964 million",
+    "pred": "Walmart's total revenue for FY2020 was $523,964 million (approximately $524.0 billion), consisting of net sales of $519,926 million and membership and other income of $4,038 million [1].",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 10680.4,
+    "cost_usd": 0.000448,
+    "facts": [
+     {
+      "slot": "Walmart revenue FY2020",
+      "metric": "revenue",
+      "period": "FY2020",
+      "value": 523964,
+      "unit": "USD_m",
+      "source_doc": "WALMART_2020_10K",
+      "source_page": 50,
+      "superseded": null
+     }
+    ],
+    "path": "Company(Walmart) -[:FILED]-> Filing(WALMART_2020_10K) -[:HAS_PASSAGE]-> 629 passages -> resolved_fact_page(WALMART_2020_10K p.50)",
+    "scope": "graph",
+    "retrieved": [
+     [
+      "WALMART_2020_10K",
+      50
+     ],
+     [
+      "WALMART_2020_10K",
+      36
+     ],
+     [
+      "WALMART_2020_10K",
+      36
+     ],
+     [
+      "WALMART_2020_10K",
+      8
+     ],
+     [
+      "WALMART_2020_10K",
+      81
+     ],
+     [
+      "WALMART_2020_10K",
+      80
+     ],
+     [
+      "WALMART_2020_10K",
+      55
+     ],
+     [
+      "WALMART_2020_10K",
+      51
+     ]
+    ]
+   },
+   {
+    "qid": "C3",
+    "family": "control",
+    "question": "What was Nike's revenue for FY2019?",
+    "gold": "$39,117 million",
+    "pred": "Nike's revenue for FY2019 was $39,117 million [1][2][4].",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 2619.7,
+    "cost_usd": 0.000501,
+    "facts": [
+     {
+      "slot": "Nike revenue FY2019",
+      "metric": "revenue",
+      "period": "FY2019",
+      "value": 39117,
+      "unit": "USD_m",
+      "source_doc": "NIKE_2019_10K",
+      "source_page": 51,
+      "superseded": null
+     }
+    ],
+    "path": "Company(Nike) -[:FILED]-> Filing(NIKE_2019_10K) -[:HAS_PASSAGE]-> 389 passages -> resolved_fact_page(NIKE_2019_10K p.51)",
+    "scope": "graph",
+    "retrieved": [
+     [
+      "NIKE_2019_10K",
+      51
+     ],
+     [
+      "NIKE_2019_10K",
+      83
+     ],
+     [
+      "NIKE_2019_10K",
+      32
+     ],
+     [
+      "NIKE_2019_10K",
+      28
+     ],
+     [
+      "NIKE_2019_10K",
+      33
+     ],
+     [
+      "NIKE_2019_10K",
+      29
+     ],
+     [
+      "NIKE_2019_10K",
+      29
+     ],
+     [
+      "NIKE_2019_10K",
+      30
+     ]
+    ]
+   },
+   {
+    "qid": "C4",
+    "family": "control",
+    "question": "What was Corning's revenue for FY2021?",
+    "gold": "$14,082 million",
+    "pred": "Corning's revenue (net sales) for FY2021 was $14,082 million [1][3].",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 2407.6,
+    "cost_usd": 0.00042,
+    "facts": [
+     {
+      "slot": "Corning revenue FY2021",
+      "metric": "revenue",
+      "period": "FY2021",
+      "value": 14082,
+      "unit": "USD_m",
+      "source_doc": "CORNING_2021_10K",
+      "source_page": 64,
+      "superseded": null
+     }
+    ],
+    "path": "Company(Corning) -[:FILED]-> Filing(CORNING_2021_10K) -[:HAS_PASSAGE]-> 427 passages -> resolved_fact_page(CORNING_2021_10K p.64)",
+    "scope": "graph",
+    "retrieved": [
+     [
+      "CORNING_2021_10K",
+      64
+     ],
+     [
+      "CORNING_2021_10K",
+      67
+     ],
+     [
+      "CORNING_2021_10K",
+      25
+     ],
+     [
+      "CORNING_2021_10K",
+      82
+     ],
+     [
+      "CORNING_2021_10K",
+      65
+     ],
+     [
+      "CORNING_2021_10K",
+      86
+     ],
+     [
+      "CORNING_2021_10K",
+      84
+     ],
+     [
+      "CORNING_2021_10K",
+      92
+     ]
+    ]
+   },
+   {
+    "qid": "C5",
+    "family": "control",
+    "question": "What was General Mills' revenue for FY2020?",
+    "gold": "$17,626.6 million",
+    "pred": "General Mills' revenue (net sales) for FY2020 was $17,626.6 million [1][2][8].",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 2801.8,
+    "cost_usd": 0.000541,
+    "facts": [
+     {
+      "slot": "General Mills revenue FY2020",
+      "metric": "revenue",
+      "period": "FY2020",
+      "value": 17626.6,
+      "unit": "USD_m",
+      "source_doc": "GENERALMILLS_2020_10K",
+      "source_page": 47,
+      "superseded": null
+     }
+    ],
+    "path": "Company(General Mills) -[:FILED]-> Filing(GENERALMILLS_2020_10K) -[:HAS_PASSAGE]-> 452 passages -> resolved_fact_page(GENERALMILLS_2020_10K p.47)",
+    "scope": "graph",
+    "retrieved": [
+     [
+      "GENERALMILLS_2020_10K",
+      47
+     ],
+     [
+      "GENERALMILLS_2020_10K",
+      19
+     ],
+     [
+      "GENERALMILLS_2020_10K",
+      51
+     ],
+     [
+      "GENERALMILLS_2020_10K",
+      92
+     ],
+     [
+      "GENERALMILLS_2020_10K",
+      50
+     ],
+     [
+      "GENERALMILLS_2020_10K",
+      48
+     ],
+     [
+      "GENERALMILLS_2020_10K",
+      49
+     ],
+     [
+      "GENERALMILLS_2020_10K",
+      16
+     ]
+    ]
+   },
+   {
+    "qid": "C6",
+    "family": "control",
+    "question": "What was Corning's net income for FY2021?",
+    "gold": "$1,906 million",
+    "pred": "Corning's net income attributable to Corning Incorporated for FY2021 was $1,906 million [1][2][3][5].",
+    "correct": true,
+    "refused": false,
+    "as_of": null,
+    "latency_ms": 2700.3,
+    "cost_usd": 0.000424,
+    "facts": [
+     {
+      "slot": "Corning net_income FY2021",
+      "metric": "net_income",
+      "period": "FY2021",
+      "value": 1906,
+      "unit": "USD_m",
+      "source_doc": "CORNING_2021_10K",
+      "source_page": 64,
+      "superseded": null
+     }
+    ],
+    "path": "Company(Corning) -[:FILED]-> Filing(CORNING_2021_10K) -[:HAS_PASSAGE]-> 427 passages -> resolved_fact_page(CORNING_2021_10K p.64)",
+    "scope": "graph",
+    "retrieved": [
+     [
+      "CORNING_2021_10K",
+      64
+     ],
+     [
+      "CORNING_2021_10K",
+      65
+     ],
+     [
+      "CORNING_2021_10K",
+      67
+     ],
+     [
+      "CORNING_2021_10K",
+      86
+     ],
+     [
+      "CORNING_2021_10K",
+      25
+     ],
+     [
+      "CORNING_2021_10K",
+      24
+     ],
+     [
+      "CORNING_2021_10K",
+      92
+     ],
+     [
+      "CORNING_2021_10K",
+      66
+     ]
+    ]
+   }
+  ]
+ },
+ "caveat": "Only one genuine restated line item was found across 41 10-Ks of 12 multi-filing companies (statement-metric extraction + manual verification); the restatement family probes that fact from both time directions."
+}
