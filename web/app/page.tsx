@@ -100,9 +100,9 @@ function Proof({ c, flash }: { c: Citation; flash: boolean }) {
   );
 }
 
-function CompanySelect({ companies, value, onChange, allowAll }: { companies: CompanyRow[]; value: string; onChange: (v: string) => void; allowAll?: boolean }) {
+function CompanySelect({ companies, value, onChange, allowAll, id }: { companies: CompanyRow[]; value: string; onChange: (v: string) => void; allowAll?: boolean; id?: string }) {
   return (
-    <select className="select" value={value} onChange={(e) => onChange(e.target.value)}>
+    <select id={id} className="select" value={value} onChange={(e) => onChange(e.target.value)}>
       {allowAll && <option value="">All companies</option>}
       {!allowAll && value === "" && <option value="">Select a company…</option>}
       {companies.map((c) => <option key={c.company} value={c.company}>{c.company} ({c.docs.length})</option>)}
@@ -171,7 +171,7 @@ function AskTab({ companies, initialQuestion, initialCompany }: { companies: Com
       </div>
       <div className="scopebar">
         <div className="field"><label className="label" htmlFor="ask-company">Company</label>
-          <CompanySelect companies={companies} value={company} onChange={setCompany} allowAll /></div>
+          <CompanySelect id="ask-company" companies={companies} value={company} onChange={setCompany} allowAll /></div>
         <div className="field"><label className="label" htmlFor="ask-year">Fiscal year</label>
           <select id="ask-year" className="select" value={year} onChange={(e) => setYear(e.target.value)}>
             <option value="">Any</option>
@@ -245,7 +245,7 @@ function DiffTab({ companies }: { companies: CompanyRow[] }) {
       <p className="lede">See what a company changed between two dates. When a later filing restates a number, the old value is retired — not deleted — so you can compare what was said then with what is said now.</p>
       <p className="hint">Try <b>Amazon</b>, 2019-01-01 → 2021-01-01: its FY2017 cash from operations was restated from $18,434M to $18,365M.</p>
       <div className="scopebar diff">
-        <div className="field"><label className="label">Company</label><CompanySelect companies={companies} value={company} onChange={setCompany} /></div>
+        <div className="field"><label className="label" htmlFor="diff-company">Company</label><CompanySelect id="diff-company" companies={companies} value={company} onChange={setCompany} /></div>
         <div className="field"><label className="label">Before</label><input className="input mono" type="date" value={since} onChange={(e) => setSince(e.target.value)} /></div>
         <div className="field"><label className="label">After</label><input className="input mono" type="date" value={until} onChange={(e) => setUntil(e.target.value)} /></div>
         <button className="btn" onClick={run} disabled={busy || !company}>{busy ? "Reading…" : "See what changed"}</button>
@@ -320,7 +320,7 @@ function IngestTab({ companies, onAsk }: { companies: CompanyRow[]; onAsk: (q: s
     <div className="panel">
       <p className="lede">Paste a new filing, earnings release or guidance update. It is added to the graph with its filing date; a newer value for the same measure replaces the old one, and the old value stays as history.</p>
       <div className="scopebar ingest">
-        <div className="field"><label className="label">Company</label><CompanySelect companies={companies} value={company} onChange={setCompany} /></div>
+        <div className="field"><label className="label" htmlFor="ingest-company">Company</label><CompanySelect id="ingest-company" companies={companies} value={company} onChange={setCompany} /></div>
         <div className="field"><label className="label">Document name</label><input className="input mono" value={docName} onChange={(e) => setDocName(e.target.value)} /></div>
         <div className="field"><label className="label">Filing date</label><input className="input mono" type="date" value={eventTime} onChange={(e) => setEventTime(e.target.value)} /></div>
       </div>
