@@ -742,7 +742,7 @@ function BenchTab() {
           <ArmTable summary={fb.summary} highlight={["arm3_filingdiff_graph"]} onPick={(k) => setDrill({ suite: "fb", arm: k })} />
           <div className="notes">
             <span><b>Why the last row matters:</b> remove FilingDiff’s company → filing links and it drops back to the level of searching everything. That is the graph doing the work.</span>
-            <span><b>Where the difference lives:</b> on the 20 questions where the graph already holds a resolved figure, FilingDiff answered <b>80%</b> correctly vs <b>55%</b> for filtered search. On the other 82 questions both are identical (31/82 each).</span>
+            <span><b>Where the difference lives:</b> on the 20 questions where the graph already holds a resolved figure, FilingDiff answered <b>80%</b> correctly vs <b>55%</b> for filtered search. On the 82 questions where the graph offered neither a resolved fact nor an alias, they are identical (31/82 each).</span>
             <span>Cost uses published {fb.model} off-peak prices (${(fb as BenchReport & { price_assumption_usd_per_m?: { input: number; output: number } }).price_assumption_usd_per_m?.input ?? "—"}/M tokens in, ${(fb as BenchReport & { price_assumption_usd_per_m?: { input: number; output: number } }).price_assumption_usd_per_m?.output ?? "—"}/M out).</span>
           </div>
         </>
