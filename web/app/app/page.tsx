@@ -618,7 +618,10 @@ export default function Page() {
     <div className="layout">
       <aside className="rail">
         <div className="brand">
-          <a className="word" href="/" style={{ textDecoration: "none", color: "inherit" }}>Filing<em>Diff</em></a>
+          <div className="brandrow">
+            <a className="word" href="/" style={{ textDecoration: "none", color: "inherit" }}>Filing<em>Diff</em></a>
+            <a className="homelink" href="/" aria-label="Back to the landing page">← Home</a>
+          </div>
           <div className="sub">SEC filings · on the record</div>
         </div>
         <nav className="nav" aria-label="Sections">

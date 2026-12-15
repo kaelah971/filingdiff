@@ -40,6 +40,10 @@ a { color: var(--stamp); }
 /* ---------- rail ---------- */
 .rail { border-right: 1px solid var(--rule); padding: 26px 18px 20px; display: flex; flex-direction: column; gap: 26px; position: sticky; top: 0; height: 100vh; overflow: auto; }
 .brand { display: flex; flex-direction: column; gap: 6px; }
+.brandrow { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.homelink { display: inline-flex; align-items: center; gap: 3px; font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); text-decoration: none; white-space: nowrap; border-bottom: 1px solid var(--rule-2); padding: 2px 0; }
+.homelink:hover { color: var(--ink); border-color: var(--ink); }
+.homelink:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
 .brand .word { font-family: var(--font-display), Georgia, serif; font-size: 31px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
 .brand .word em { font-style: italic; font-weight: 400; }
 .brand .sub { font-family: var(--font-mono), monospace; font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
@@ -177,7 +181,9 @@ tr.ours .bar > span { background: var(--stamp); }
   .layout { grid-template-columns: 1fr; }
   .rail { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--rule); flex-direction: column; align-items: stretch; gap: 10px; padding: 14px 14px 12px; }
   .brand .sub { display: none; }
+  .brandrow { align-items: center; }
   .brand .word { font-size: 26px; }
+  .homelink { font-size: 10.5px; padding: 5px 2px 5px 10px; border-bottom: 0; }
   .nav { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 0; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
   .navitem { width: auto; flex: 0 0 auto; white-space: nowrap; padding: 7px 10px; font-size: 13px; }
