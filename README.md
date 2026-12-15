@@ -11,6 +11,8 @@ FilingDiff is an SEC-filing verification workbench built for **Prove It: the Hyd
 
 ## The landing page and the four tabs
 
+**Every test-result card is drillable.** `See the N answers →` opens the full list of questions for that version — question, official answer, what the model answered, the pages it looked at, the graph path, latency and cost — with filters for Correct / Wrong / Said can’t verify.
+
 **Question vs. filter conflicts are surfaced, not hidden.** If the question text names a company or year that differs from the Company / Fiscal year / Filing type dropdowns (e.g. question says *3M · FY2018*, filters say *AMD · FY2022*), the app shows an amber notice before and above the answer and offers a one-click **"Search 3M · FY2018 instead"** button. The filter wins the search — the notice explains that and fixes it in one tap.
 
 

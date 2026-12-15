@@ -22,7 +22,12 @@ type DiffResp = {
 };
 type IngestResp = { status: string; company: string; filing: string; eventTime: string; factsExtracted: { metric: string; period: string; value: number; slot: string }[]; relationsWritten: number };
 type ArmSummary = { n: number; evidence_recall_at_8: number; answer_accuracy: number; refusal_rate: number; median_latency_ms: number; mean_cost_per_question_usd: number };
-type BenchReport = { benchmark?: string; model?: string; embedding_model?: string; n_questions?: number; excluded_questions_missing_pdf?: number; summary: Record<string, ArmSummary>; results?: Record<string, unknown[]> };
+type BenchRec = {
+  qid: string; question: string; gold: string; pred: string; correct: boolean; refused: boolean; hit?: boolean;
+  latency_ms: number; cost_usd: number; retrieved?: [string, number][]; family?: string; path?: string | null;
+  meta?: { path?: string; facts?: unknown[] } | null;
+};
+type BenchReport = { benchmark?: string; model?: string; embedding_model?: string; n_questions?: number; excluded_questions_missing_pdf?: number; summary: Record<string, ArmSummary>; results?: Record<string, BenchRec[]> };
 type BenchData = { financebench?: BenchReport; temporal?: BenchReport };
 type TabId = "ask" | "diff" | "ingest" | "bench";
 
@@ -406,7 +411,7 @@ const ARM_LABEL: Record<string, { name: string; sub: string }> = {
   arm2b_filtered_hybrid: { name: "Diagnostic — filtered hybrid", sub: "same filter, same ranking as FilingDiff" },
 };
 
-function ArmTable({ summary, highlight }: { summary: Record<string, ArmSummary>; highlight: string[] }) {
+function ArmTable({ summary, highlight, onPick }: { summary: Record<string, ArmSummary>; highlight: string[]; onPick?: (arm: string) => void }) {
   const order = ["arm2_vector_filtered", "arm3_filingdiff_graph", "arm1_vector_flat", "arm4_ablate_graph", "arm2b_filtered_hybrid"];
   const keys = [...order.filter((k) => summary[k]), ...Object.keys(summary).filter((k) => !order.includes(k))];
   const best = Math.max(...keys.map((k) => summary[k].answer_accuracy), 0.0001);
@@ -417,7 +422,8 @@ function ArmTable({ summary, highlight }: { summary: Record<string, ArmSummary>;
         const s = summary[k]; const l = ARM_LABEL[k] || { name: k, sub: "" };
         return (
           <tr key={k} className={highlight.includes(k) ? "ours" : ""}>
-            <td className="arm">{l.name}<small>{l.sub}</small></td>
+            <td className="arm">{l.name}<small>{l.sub}</small>
+              {onPick && <button className="linkbtn drill-link" onClick={() => onPick(k)}>See the {s.n} answers →</button>}</td>
             <td data-label="Correct answers"><span className="mono" style={{ fontWeight: 500 }}>{pct(s.answer_accuracy)}</span>
               <div className="bar"><span style={{ width: `${Math.max(2, (s.answer_accuracy / best) * 100)}%` }} /></div></td>
             <td className="num" data-label="Right page in top 8">{pct(s.evidence_recall_at_8)}</td>
@@ -431,23 +437,94 @@ function ArmTable({ summary, highlight }: { summary: Record<string, ArmSummary>;
   );
 }
 
+const Q_FILTERS = [
+  { id: "all", label: "All" },
+  { id: "ok", label: "Correct" },
+  { id: "bad", label: "Wrong" },
+  { id: "ref", label: "Said can’t verify" },
+] as const;
+
+function DrillView({ data, suite, arm, onBack }: { data: BenchData; suite: "fb" | "tp"; arm: string; onBack: () => void }) {
+  const report = suite === "fb" ? data.financebench : data.temporal;
+  const recs = report?.results?.[arm] ?? [];
+  const [filter, setFilter] = useState<"all" | "ok" | "bad" | "ref">("all");
+  const lbl = ARM_LABEL[arm] || { name: arm, sub: "" };
+  const nOk = recs.filter((r) => r.correct).length;
+  const nRef = recs.filter((r) => !r.correct && r.refused).length;
+  const nBad = recs.length - nOk - nRef;
+  const shown = recs.filter((r) => filter === "all" ? true : filter === "ok" ? r.correct : filter === "ref" ? (!r.correct && r.refused) : (!r.correct && !r.refused));
+  return (
+    <div className="panel drill">
+      <button className="btn ghost small" onClick={onBack} style={{ alignSelf: "flex-start" }}>← Back to test results</button>
+      <div>
+        <div className="eyebrow">{suite === "fb" ? "Test A · real SEC questions" : "Test B · what changed between filings"}</div>
+        <h2 className="drill-title">{lbl.name}</h2>
+        <p className="hint" style={{ margin: "4px 0 0" }}>{lbl.sub}</p>
+      </div>
+      <div className="plainbox">
+        <b>{nOk} of {recs.length}</b> answers matched the official answer · {nBad} wrong · {nRef} said “not in these filings”.
+        {suite === "tp" ? " “Restatement” questions ask for a figure a later filing changed; “control” questions are unchanged facts." : ""}
+        {" "}Each row below is one question from the benchmark. The official answer is never shown to the model.
+      </div>
+      <div className="qchips" role="tablist" aria-label="Filter answers">
+        {Q_FILTERS.map((f) => {
+          const c = f.id === "all" ? recs.length : f.id === "ok" ? nOk : f.id === "ref" ? nRef : nBad;
+          return (
+            <button key={f.id} role="tab" aria-selected={filter === f.id} className={`qchip ${filter === f.id ? "on" : ""}`} onClick={() => setFilter(f.id)}>
+              {f.label} ({c})
+            </button>
+          );
+        })}
+      </div>
+      <div className="qlist">
+        {shown.map((r, i) => {
+          const path = r.meta?.path || r.path || null;
+          const state = r.correct ? "ok" : r.refused ? "ref" : "bad";
+          return (
+            <article key={r.qid} className={`qcard ${state}`}>
+              <header className="qhead">
+                <span className={`qbadge ${state}`}>{r.correct ? "✓ Correct" : r.refused ? "▲ Said can’t verify" : "✗ Wrong"}</span>
+                <span className="mono qmeta">{r.family ? `${r.family} · ` : ""}{r.qid} · {ms(r.latency_ms)} · {usd(r.cost_usd)}</span>
+              </header>
+              <p className="qtext">{r.question}</p>
+              <dl className="qrows">
+                <div><dt>Official answer</dt><dd>{r.gold}</dd></div>
+                <div><dt>It answered</dt><dd>{r.refused ? "— said it couldn’t verify" : r.pred}</dd></div>
+                {r.retrieved && r.retrieved.length > 0 && (
+                  <div><dt>Pages it looked at</dt><dd className="mono qpages">{r.retrieved.slice(0, 4).map(([d, p]) => `${d} p.${p}`).join(" · ")}{r.retrieved.length > 4 ? ` · +${r.retrieved.length - 4} more` : ""}</dd></div>
+                )}
+                {path && <div><dt>Path</dt><dd className="mono qpages">{path}</dd></div>}
+              </dl>
+            </article>
+          );
+        })}
+        {shown.length === 0 && <div className="card"><p className="muted" style={{ margin: 0 }}>No questions in this bucket.</p></div>}
+      </div>
+      <button className="btn ghost small" onClick={onBack} style={{ alignSelf: "flex-start" }}>← Back to test results</button>
+    </div>
+  );
+}
+
 function BenchTab() {
   const [data, setData] = useState<BenchData | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [drill, setDrill] = useState<{ suite: "fb" | "tp"; arm: string } | null>(null);
   useEffect(() => { call<BenchData>("/api/benchmark").then(setData).catch((e) => setErr(String(e))); }, []);
   if (err) return <div className="error">{err}</div>;
   if (!data) return <div className="card"><div className="skeleton" style={{ width: "50%" }} /></div>;
+  if (drill) return <DrillView data={data} suite={drill.suite} arm={drill.arm} onBack={() => setDrill(null)} />;
   const fb = data.financebench; const tp = data.temporal;
   return (
     <div className="panel">
       <p className="lede">Four versions of the same system, on the same 114 real SEC questions, with the same documents, model and prompt. Each answer was checked against the official answer.</p>
-      <div className="plainbox"><b>How to read the table.</b> “Correct answers” means the answer matched the official answer. “Right page in top 8” means the correct page was in the eight pages the system looked at. The fair comparison is <b>FilingDiff</b> against <b>Standard search — filtered</b>, because that version already knows the company and year. Comparing against “everything” would flatter us.</div>
+      <div className="plainbox"><b>How to read this page.</b> “Correct answers” means the answer matched the official answer. “Right page in top 8” means the correct page was in the eight pages the system looked at. The fair comparison is <b>FilingDiff</b> against <b>Standard search — filtered</b>, because that version already knows the company and year. Comparing against “everything” would flatter us.
+        <br /><br />Tap <b>“See the N answers →”</b> on any version to read every question it was asked, the official answer, what it said, and the pages it looked at.</div>
       {!fb && !tp && <div className="card"><p className="muted" style={{ margin: 0 }}>No evaluation report yet. Run <span className="mono">make eval</span> to populate it.</p></div>}
       {fb && (
         <>
           <div className="subhead"><h2>Test A · real SEC questions (FinanceBench)</h2>
             <span className="count">{fb.n_questions} questions scored · {fb.excluded_questions_missing_pdf ?? 0} left out (filing PDFs unavailable) · {fb.model} · {fb.embedding_model}</span></div>
-          <ArmTable summary={fb.summary} highlight={["arm3_filingdiff_graph"]} />
+          <ArmTable summary={fb.summary} highlight={["arm3_filingdiff_graph"]} onPick={(k) => setDrill({ suite: "fb", arm: k })} />
           <div className="notes">
             <span><b>Why the last row matters:</b> remove FilingDiff’s company → filing links and it drops back to the level of searching everything. That is the graph doing the work.</span>
             <span><b>Where the difference lives:</b> on the 20 questions where the graph already holds a resolved figure, FilingDiff answered <b>80%</b> correctly vs <b>55%</b> for filtered search. On the other 82 questions both are identical (31/82 each).</span>
@@ -459,7 +536,7 @@ function BenchTab() {
         <>
           <div className="subhead"><h2>Test B · what changed between filings</h2>
             <span className="count">{tp.n_questions} questions about restated and unchanged figures</span></div>
-          <ArmTable summary={tp.summary} highlight={["arm3_filingdiff_graph"]} />
+          <ArmTable summary={tp.summary} highlight={["arm3_filingdiff_graph"]} onPick={(k) => setDrill({ suite: "tp", arm: k })} />
           <div className="notes">
             <span><b>Restatement questions</b> ask for a figure that a later filing changed (Amazon FY2017 cash from operations). <b>Unchanged-fact questions</b> are the control: both should answer them, so a win there would be suspicious.</span>
             <span>Ordinary search has no idea which value is current — it returns whatever page matches best. The graph knows which figure is still in force, and what it was before the change.</span>
