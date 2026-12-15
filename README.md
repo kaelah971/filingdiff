@@ -4,7 +4,7 @@
 
 FilingDiff is an SEC-filing verification workbench built for **Prove It: the HydraDB Hackathon**. It turns 61 real 10-K / 10-Q / 8-K / earnings PDFs (32,092 passages) into a temporally versioned knowledge graph on **HydraDB** using **SelfGraph**, answers analyst questions with the exact source pages, resolves restated figures by filing date (`supersede` + `as_of`), and ships the reproducible benchmark that tests whether the graph pulls its weight.
 
-- **Landing page:** https://percentage-qualification-ata-amanda.trycloudflare.com  ·  **App:** https://percentage-qualification-ata-amanda.trycloudflare.com/app
+- **Landing page:** https://filingdiff.loca.lt  ·  **App:** https://filingdiff.loca.lt/app
 - **Rerun every number:** `make eval` (FinanceBench, 4 arms) and `make eval-temporal` (temporal supersession suite)
 
 ---
