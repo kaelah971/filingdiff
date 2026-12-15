@@ -346,7 +346,7 @@ class Harness:
 
     # ---- generation + judge -------------------------------------------------
     async def generate(self, q, rows, facts=None):
-        if not rows:
+        if not rows and not facts:
             return "UNVERIFIED_IN_FILINGS", 0.0, 0.0, 0, 0
         blocks = []
         for i, r in enumerate(rows, 1):
@@ -360,7 +360,8 @@ class Harness:
             fact_block = ("\n\nRESOLVED FACTS FROM THE KNOWLEDGE GRAPH (authoritative for the question date; "
                           "the graph has already retired superseded values, so if a fact is listed here use THIS value "
                           "even when another passage shows an older figure):\n" + "\n".join(fl))
-        user = f"Question: {q}{fact_block}\n\nSEC filing passages:\n" + "\n\n".join(blocks)
+        passage_block = "\n\n".join(blocks) if blocks else "(no passages retrieved — answer from the resolved facts above)"
+        user = f"Question: {q}{fact_block}\n\nSEC filing passages:\n" + passage_block
         t0 = time.perf_counter()
         resp = await self.llm.chat.completions.create(
             model=EVAL_MODEL, temperature=0, max_tokens=400,

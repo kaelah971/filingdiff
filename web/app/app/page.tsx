@@ -9,7 +9,7 @@ type Citation = { index: number; docName: string; pageNum: number; excerpt: stri
 type QueryResp = {
   answer: string; verified: boolean; pathTrace: string; scope?: string; yearNote?: string;
   citations: Citation[]; resolvedFacts: { slot: string; value: unknown; unit?: string; source_doc?: string; source_page?: number }[];
-  latencyMs: number; costUsd: number; tokens: { prompt: number; completion: number };
+  latencyMs: number; costUsd: number; tokens: { prompt: number; completion: number }; asOf?: string | null;
   mismatch?: { questionCompanies: string[]; questionYears: number[]; questionForms?: string[]; filterCompany?: string; filterYear?: number; filterForm?: string } | null;
 };
 type DiffResp = {
@@ -35,8 +35,26 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
   const res = await fetch(API + path, body === undefined ? { cache: "no-store" } : {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
   });
-  if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
+  if (!res.ok) {
+    let msg = `${res.status} ${res.statusText}`;
+    try {
+      const j = await res.json();
+      if (j && j.detail) msg = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail);
+    } catch { /* keep status text */ }
+    throw new Error(msg);
+  }
   return res.json() as Promise<T>;
+}
+
+function friendlyErr(e: unknown): string {
+  const m = e instanceof Error ? e.message : String(e);
+  if (/failed to fetch|networkerror|load failed|fetch failed|network request failed/i.test(m)) {
+    return "We couldn’t reach the service just now. It may be waking up — try again in a few seconds.";
+  }
+  if (/^(500|502|503|504)\b|internal server error|bad gateway|service unavailable|gateway time-?out/i.test(m)) {
+    return "The service is restarting or briefly unavailable. Try again in a few seconds.";
+  }
+  return m;
 }
 
 const pct = (x: number | undefined) => (x === undefined || x === null ? "—" : `${(x * 100).toFixed(1)}%`);
@@ -210,7 +228,7 @@ function AskTab({ companies, initialQuestion, initialCompany, autoRun }: { compa
           <button className="linkbtn" onClick={() => { setCompany(mentionedCompany!); setYear(""); setForm(""); }}>Switch to {mentionedCompany}</button>
         </div>
       )}
-      {err && <div className="error">We couldn’t reach the service just now. It may be waking up — try again in a few seconds.<br /><button className="btn ghost small" style={{ marginTop: 8 }} onClick={() => run()}>Try again</button></div>}
+      {err && <div className="error">{friendlyErr(err)}<br /><button className="btn ghost small" style={{ marginTop: 8 }} onClick={() => run()}>Try again</button></div>}
       {busy && <div className="card"><div className="skeleton" style={{ width: "40%" }} /><div className="skeleton" style={{ width: "85%", height: 26, marginTop: 14 }} /><div className="skeleton" style={{ width: "60%", marginTop: 14 }} /></div>}
       {res && (
         <div className="result">
@@ -244,7 +262,7 @@ function AskTab({ companies, initialQuestion, initialCompany, autoRun }: { compa
 
           {res.resolvedFacts.length > 0 && (
             <div>
-              <div className="subhead"><h2>What the graph already knows</h2><span className="count">current value · older values kept as history</span></div>
+              <div className="subhead"><h2>What the graph already knows</h2><span className="count">{res.asOf ? `value as of ${res.asOf} · history kept` : "current value · older values kept as history"}</span></div>
               <div className="facts">{res.resolvedFacts.map((f, i) => (
                 <div className="fact" key={i}><b>{f.slot}</b><span>= {String(f.value)} {f.unit || ""}</span>
                   <span className="muted mono" style={{ fontSize: 11 }}>source {f.source_doc} p.{f.source_page}</span></div>
@@ -292,7 +310,7 @@ function DiffTab({ companies }: { companies: CompanyRow[] }) {
         <div className="field"><label className="label">After</label><input className="input mono" type="date" value={until} onChange={(e) => setUntil(e.target.value)} /></div>
         <button className="btn" onClick={run} disabled={busy || !company}>{busy ? "Reading…" : "See what changed"}</button>
       </div>
-      {err && <div className="error">We couldn’t reach the service just now. Try again in a few seconds.</div>}
+      {err && <div className="error">{friendlyErr(err)}</div>}
       {busy && <div className="card"><div className="skeleton" style={{ width: "55%" }} /></div>}
       {res && (
         <>
@@ -374,7 +392,7 @@ function IngestTab({ companies, onAsk }: { companies: CompanyRow[]; onAsk: (q: s
         <div className="field"><label className="label">Unit</label><input className="input mono" value={unit} onChange={(e) => setUnit(e.target.value)} /></div>
         <button className="btn" onClick={run} disabled={busy || !company || !text.trim()}>{busy ? "Saving…" : "Add this filing"}</button>
       </div>
-      {err && <div className="error">We couldn’t add this filing just now. Try again in a few seconds.</div>}
+      {err && <div className="error">{friendlyErr(err)}</div>}
       {busy && <div className="card"><div className="skeleton" style={{ width: "45%" }} /></div>}
       {res && (
         <section className="card green">
@@ -510,7 +528,7 @@ function BenchTab() {
   const [err, setErr] = useState<string | null>(null);
   const [drill, setDrill] = useState<{ suite: "fb" | "tp"; arm: string } | null>(null);
   useEffect(() => { call<BenchData>("/api/benchmark").then(setData).catch((e) => setErr(String(e))); }, []);
-  if (err) return <div className="error">{err}</div>;
+  if (err) return <div className="error">{friendlyErr(err)}</div>;
   if (!data) return <div className="card"><div className="skeleton" style={{ width: "50%" }} /></div>;
   if (drill) return <DrillView data={data} suite={drill.suite} arm={drill.arm} onBack={() => setDrill(null)} />;
   const fb = data.financebench; const tp = data.temporal;
@@ -560,6 +578,22 @@ export default function Page() {
     call<{ ok: boolean; passages: number; model: string }>("/api/health").then(setHealth).catch(() => {});
   }, []);
 
+  // if the API was down on load, keep checking quietly and recover without a reload
+  useEffect(() => {
+    if (!apiErr) return;
+    const t = setInterval(async () => {
+      try {
+        const h = await call<{ ok: boolean; passages: number; model: string }>("/api/health");
+        if (h && h.ok) {
+          setHealth(h); setApiErr(null);
+          const r = await call<{ companies: CompanyRow[] }>("/api/companies");
+          setCompanies(r.companies);
+        }
+      } catch { /* still down */ }
+    }, 4000);
+    return () => clearInterval(t);
+  }, [apiErr]);
+
   const nav: { id: TabId; glyph: string; label: string; title: string }[] = [
     { id: "ask", glyph: "Q", label: "Ask & verify", title: "Ask what a filing says." },
     { id: "diff", glyph: "Δ", label: "What changed", title: "See what changed between filings." },
@@ -595,7 +629,7 @@ export default function Page() {
           ))}
         </nav>
         <div className="railfoot">
-          <div className="statusrow"><span className={`dot ${health ? "" : "off"}`} />Graph connected</div>
+          <div className="statusrow"><span className={`dot ${health ? "" : "off"}`} />{health ? "Graph connected" : "Graph offline"}</div>
           <div className="statusrow"><span className={`dot ${health ? "" : "off"}`} />{health ? health.passages.toLocaleString() : "—"} document passages</div>
           <div>{health?.model ? `Answers by ${health.model}` : "Service offline"}</div>
         </div>
@@ -610,7 +644,7 @@ export default function Page() {
           <div className="meta">HYDRADB + SELFGRAPH<br />TEMPORALLY VERSIONED<br />EVIDENCE FIRST</div>
         </header>
         {apiErr && <div className="error" style={{ marginBottom: 16 }}>We can’t reach the service right now. Give it a few seconds and reload the page.</div>}
-        {tab === "ask" && <AskTab companies={companies} initialQuestion={seed?.q} initialCompany={seed?.c} autoRun={auto} key={seed?.q ?? "ask"} />}
+        {tab === "ask" && <AskTab companies={companies} initialQuestion={seed?.q} initialCompany={seed?.q ? (seed?.c ?? "") : undefined} autoRun={auto} key={seed?.q ?? "ask"} />}
         {tab === "diff" && <DiffTab companies={companies} />}
         {tab === "ingest" && <IngestTab companies={companies} onAsk={onAsk} />}
         {tab === "bench" && <BenchTab />}

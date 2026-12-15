@@ -8,7 +8,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from dotenv import load_dotenv
 load_dotenv(ROOT / ".env")
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from datetime import date as _date
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from selfgraph import SelfGraph
@@ -79,6 +80,8 @@ async def query(body: QueryIn):
     h = harness(); g = await graph()
     t0 = time.perf_counter()
     q = body.question.strip()
+    if not q:
+        raise HTTPException(status_code=400, detail="Type a question first.")
     companies = sorted({r[0] for r in h.conn.execute("select distinct company from passages").fetchall()})
     scope = parse_scope(q, companies)
     h.company_names = companies
@@ -94,7 +97,13 @@ async def query(body: QueryIn):
        (body.fiscalYear and qyears and body.fiscalYear not in qyears):
         mismatch = {"questionCompanies": qcomp, "questionYears": qyears, "questionForms": qforms,
                     "filterCompany": body.company, "filterYear": body.fiscalYear, "filterForm": body.formType}
-    rows, meta = await h.arm3(g, q, scope)
+    # "As originally reported in its FY2017 10-K…" reads the graph at that filing's time (valid time).
+    as_of = None
+    if "originally" in q.lower():
+        ym = re.search(r"(20\d{2})", q)
+        if ym:
+            as_of = f"{int(ym.group(1)) + 1}-12-31"
+    rows, meta = await h.arm3(g, q, scope, as_of=as_of)
     ans, llm_ms, cost, ptok, ctok = await h.generate(q, rows, meta.get("facts"))
     verified = "UNVERIFIED_IN_FILINGS" not in ans
     citations = [{"index": i + 1, "docName": r["doc_name"], "pageNum": r["page_num"], "excerpt": r["text"]}
@@ -102,7 +111,7 @@ async def query(body: QueryIn):
     return {"answer": ans, "verified": verified, "pathTrace": meta.get("path", meta.get("scope")),
             "scope": meta.get("scope"), "yearNote": meta.get("year_note"),
             "citations": citations, "resolvedFacts": meta.get("facts") or [],
-            "mismatch": mismatch,
+            "mismatch": mismatch, "asOf": as_of,
             "latencyMs": round((time.perf_counter() - t0) * 1000), "costUsd": round(cost, 6),
             "tokens": {"prompt": ptok, "completion": ctok}}
 
@@ -132,8 +141,21 @@ class DiffIn(BaseModel):
     untilDate: str
 
 
+def _iso_date(s):
+    try:
+        return _date.fromisoformat((s or "").strip())
+    except Exception:
+        return None
+
+
 @app.post("/api/diff")
 async def diff(body: DiffIn):
+    sd, ed = _iso_date(body.sinceDate), _iso_date(body.untilDate)
+    if not sd or not ed:
+        raise HTTPException(status_code=400, detail="Pick both dates — “Before” and “After”.")
+    if sd > ed:
+        raise HTTPException(status_code=400, detail="“Before” must be earlier than “After”.")
+    body.sinceDate, body.untilDate = sd.isoformat(), ed.isoformat()
     h = harness(); g = await graph()
     a = await metric_state(g, body.company, body.sinceDate)
     b = await metric_state(g, body.company, body.untilDate)
@@ -177,7 +199,12 @@ Rules: only extract explicit numeric financial metrics (revenue, net income, ope
 @app.post("/api/ingest")
 async def ingest(body: IngestIn):
     h = harness(); g = await graph()
-    company = body.company
+    company = (body.company or "").strip()
+    text = (body.text or "").strip()
+    if not company:
+        raise HTTPException(status_code=400, detail="Pick a company.")
+    if not text:
+        raise HTTPException(status_code=400, detail="Add some filing text first.")
     doc = body.docName or f"{slug(company).upper()}_LIVE"
     et = body.eventTime or "2024-01-01"
     cid, fid = company_id(company), filing_id(doc)
@@ -187,7 +214,7 @@ async def ingest(body: IngestIn):
     rels = [{"from_entity": cid, "type": "FILED", "to_entity": fid}]
     pid = passage_id(doc, 1, 0)
     ents.append({"id": pid, "type": "Passage", "name": f"{doc} p1",
-                 "properties": {"text": body.text.replace("\x00", " "), "page_num": 1, "chunk_idx": 0, "doc_name": doc}})
+                 "properties": {"text": text.replace("\x00", " "), "page_num": 1, "chunk_idx": 0, "doc_name": doc}})
     rels.append({"from_entity": fid, "type": "HAS_PASSAGE", "to_entity": pid})
 
     facts = []
@@ -197,7 +224,7 @@ async def ingest(body: IngestIn):
         try:
             r = await h.llm.chat.completions.create(model=EVAL_MODEL, temperature=0, max_tokens=400,
                 extra_body={"thinking": {"type": "disabled"}, "response_format": {"type": "json_object"}},
-                messages=[{"role": "user", "content": EXTRACT_PROMPT + "\n\nEXCERPT:\n" + body.text}])
+                messages=[{"role": "user", "content": EXTRACT_PROMPT + "\n\nEXCERPT:\n" + text}])
             facts = json.loads(r.choices[0].message.content).get("facts", [])
         except Exception:
             facts = []
@@ -219,8 +246,26 @@ async def ingest(body: IngestIn):
         written.append({"slot": sid, "value": val, "period": period, "metric": metric})
 
     res = await g.insert.facts({"entities": ents, "relations": rels}, event_time=et, source_id=f"live-{uuid.uuid4().hex[:8]}")
+
+    # Mirror the passage into Neon (text + embedding) so Ask can retrieve it straight away.
+    mirrored = True
+    try:
+        nid = f"{doc}:p1:c0"
+        fy = int(et[:4]) if et[:4].isdigit() else None
+        h.execute("""INSERT INTO passages (id, doc_name, company, fiscal_year, form_type, filing_date, page_num, pdf_page, chunk_idx, text, char_len)
+                     VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                     ON CONFLICT (id) DO UPDATE SET text = EXCLUDED.text, company = EXCLUDED.company,
+                       fiscal_year = EXCLUDED.fiscal_year, filing_date = EXCLUDED.filing_date, form_type = EXCLUDED.form_type""",
+                  (nid, doc, company, fy, "LIVE", et, 1, 1, 0, text.replace("\x00", " "), len(text)))
+        vec = h.embed_query(text)
+        vlit = "[" + ",".join(f"{x:.6f}" for x in vec) + "]"
+        h.execute("INSERT INTO passage_embeddings (id, embedding) VALUES (%s, %s::vector) ON CONFLICT (id) DO UPDATE SET embedding = EXCLUDED.embedding", (nid, vlit))
+    except Exception as e:
+        mirrored = False
+        print("neon mirror failed:", repr(e)[:200], flush=True)
+
     return {"status": "ingested", "company": company, "filing": doc, "eventTime": et,
-            "factsExtracted": written, "relationsWritten": len(rels)}
+            "factsExtracted": written, "relationsWritten": len(rels), "searchable": mirrored}
 
 
 # ------------------------------------------------------------------ benchmark viewer
