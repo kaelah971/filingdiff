@@ -4,7 +4,7 @@
 
 FilingDiff is an SEC-filing verification workbench built for **Prove It: the HydraDB Hackathon**. It turns 61 real 10-K / 10-Q / 8-K / earnings PDFs (32,092 passages) into a temporally versioned knowledge graph on **HydraDB** using **SelfGraph**, answers analyst questions with the exact source pages, resolves restated figures by filing date (`supersede` + `as_of`), and ships the reproducible benchmark that tests whether the graph pulls its weight.
 
-- **Landing page:** https://filingdiff.loca.lt  ·  **App:** https://filingdiff.loca.lt/app
+- **Landing page:** https://filingdiff.38.49.217.165.sslip.io  ·  **App:** https://filingdiff.38.49.217.165.sslip.io/app
 - **Rerun every number:** `make eval` (FinanceBench, 4 arms) and `make eval-temporal` (temporal supersession suite)
 
 ---
@@ -43,8 +43,10 @@ The root `/` is a landing page: plain-English explanation, a real restated-figur
                                   ▲
                        Next.js 16 UI (:3000, /api/* proxied to :8000)  — 4 tabs, no auth
                                   ▲
-                       Cloudflare quick tunnel  →  public URL
+     Caddy (HTTPS, Let's Encrypt)  →  https://filingdiff.38.49.217.165.sslip.io
 ```
+
+The public entrypoint is a Caddy reverse proxy on the VPS with automatic HTTPS (`scripts/setup_caddy.sh`, `scripts/Caddyfile`); the hostname is a `sslip.io` wildcard DNS name that starts with the product name and resolves to the VPS (no tunnel dependency).
 
 The API reconnects to Postgres automatically (Neon closes idle connections) and runs under a small supervisor loop, so a dropped connection cannot take the demo down. The UI is phone-first: no horizontal overflow at 430 px, controls stack, and the results table becomes cards.
 

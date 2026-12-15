@@ -1,6 +1,0 @@
-tunnel: 027f86fe-5658-440c-b970-b08ff6f937f0
-credentials-file: /home/claude-babe/.cloudflared/027f86fe-5658-440c-b970-b08ff6f937f0.json
-ingress:
-  - hostname: filingdiff.endyos.xyz
-    service: http://127.0.0.1:3000
-  - service: http_status:404
