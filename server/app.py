@@ -36,6 +36,29 @@ async def graph():
     return _graph
 
 
+# Official filing URLs (FinanceBench doc_links.json) so every citation can open the real page.
+DOC_LINKS: dict = {}
+try:
+    DOC_LINKS = json.loads((ROOT / "data" / "financebench" / "doc_links.json").read_text(encoding="utf-8"))
+except Exception:
+    DOC_LINKS = {}
+
+
+def doc_url(doc, page):
+    base = DOC_LINKS.get(doc or "")
+    if not base:
+        return None
+    return f"{base}#page={page}" if page else base
+
+
+def clean_text(s):
+    """The model occasionally echoes a U+FFFD dash from PDF extraction; show a real dash instead."""
+    if not isinstance(s, str):
+        return s
+    s = s.replace("\ufffd", "—")
+    return re.sub(r"\s*—\s*—\s*", " — ", s)
+
+
 class QueryIn(BaseModel):
     question: str
     company: Optional[str] = None
@@ -105,12 +128,19 @@ async def query(body: QueryIn):
             as_of = f"{int(ym.group(1)) + 1}-12-31"
     rows, meta = await h.arm3(g, q, scope, as_of=as_of)
     ans, llm_ms, cost, ptok, ctok = await h.generate(q, rows, meta.get("facts"))
+    ans = clean_text(ans)
     verified = "UNVERIFIED_IN_FILINGS" not in ans
-    citations = [{"index": i + 1, "docName": r["doc_name"], "pageNum": r["page_num"], "excerpt": r["text"]}
+    citations = [{"index": i + 1, "docName": r["doc_name"], "pageNum": r["page_num"],
+                  "excerpt": clean_text(r["text"]), "url": doc_url(r["doc_name"], r["page_num"])}
                  for i, r in enumerate(rows)]
+    facts_out = []
+    for f in meta.get("facts") or []:
+        f2 = dict(f)
+        f2["url"] = doc_url(f2.get("source_doc"), f2.get("source_page"))
+        facts_out.append(f2)
     return {"answer": ans, "verified": verified, "pathTrace": meta.get("path", meta.get("scope")),
             "scope": meta.get("scope"), "yearNote": meta.get("year_note"),
-            "citations": citations, "resolvedFacts": meta.get("facts") or [],
+            "citations": citations, "resolvedFacts": facts_out,
             "mismatch": mismatch, "asOf": as_of,
             "latencyMs": round((time.perf_counter() - t0) * 1000), "costUsd": round(cost, 6),
             "tokens": {"prompt": ptok, "completion": ctok}}
@@ -131,7 +161,8 @@ async def metric_state(g, company: str, as_of: Optional[str]):
                 out.append({"slot": s.id, "name": s.name, "metric": s.properties.get("metric"),
                             "period": s.properties.get("period"), "value": e.properties.get("value"),
                             "unit": e.properties.get("unit"), "source_doc": e.properties.get("source_doc"),
-                            "source_page": e.properties.get("source_page"), "filing_date": e.properties.get("filing_date")})
+                            "source_page": e.properties.get("source_page"), "filing_date": e.properties.get("filing_date"),
+                            "url": doc_url(e.properties.get("source_doc"), e.properties.get("source_page"))})
     return out
 
 
@@ -243,7 +274,7 @@ async def ingest(body: IngestIn):
         rels.append({"from_entity": cid, "type": "HAS_SLOT", "to_entity": sid})
         rels.append({"from_entity": sid, "type": "HAS_VALUE", "to_entity": vid})
         rels.append({"from_entity": vid, "type": "FROM_PASSAGE", "to_entity": pid})
-        written.append({"slot": sid, "value": val, "period": period, "metric": metric})
+        written.append({"slot": sid, "value": val, "period": period, "metric": metric, "unit": f.get("unit", "")})
 
     res = await g.insert.facts({"entities": ents, "relations": rels}, event_time=et, source_id=f"live-{uuid.uuid4().hex[:8]}")
 

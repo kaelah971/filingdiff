@@ -1,26 +1,31 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 const API = process.env.NEXT_PUBLIC_API_BASE ?? "";
 
 type CompanyRow = { company: string; passages: number; docs: string[]; years: number[]; forms: string[] };
-type Citation = { index: number; docName: string; pageNum: number; excerpt: string };
+type Citation = { index: number; docName: string; pageNum: number; excerpt: string; url?: string | null };
+type ResolvedFact = {
+  slot: string; value: unknown; unit?: string; source_doc?: string; source_page?: number;
+  metric?: string; period?: string; url?: string | null; filing_date?: string; superseded?: unknown;
+};
 type QueryResp = {
   answer: string; verified: boolean; pathTrace: string; scope?: string; yearNote?: string;
-  citations: Citation[]; resolvedFacts: { slot: string; value: unknown; unit?: string; source_doc?: string; source_page?: number }[];
+  citations: Citation[]; resolvedFacts: ResolvedFact[];
   latencyMs: number; costUsd: number; tokens: { prompt: number; completion: number }; asOf?: string | null;
   mismatch?: { questionCompanies: string[]; questionYears: number[]; questionForms?: string[]; filterCompany?: string; filterYear?: number; filterForm?: string } | null;
 };
+type DiffFact = { value: unknown; unit?: string; metric?: string; source_doc?: string; source_page?: number; filing_date?: string; url?: string | null };
 type DiffResp = {
   company: string; since: string; until: string;
-  changed: { slot: string; metric: string; period: string; unit: string; old: { value: unknown; source_doc?: string; source_page?: number; filing_date?: string }; new: { value: unknown; source_doc?: string; source_page?: number; filing_date?: string } }[];
-  added: { name: string; metric: string; period: string; value: unknown; unit?: string; source_doc?: string; source_page?: number }[];
+  changed: { slot: string; metric: string; period: string; unit: string; old: DiffFact; new: DiffFact }[];
+  added: { name: string; metric: string; period: string; value: unknown; unit?: string; source_doc?: string; source_page?: number; url?: string | null }[];
   removed: { name: string; metric: string; period: string; value: unknown }[];
   newFilings: { doc_name: string; fiscal_year: number; form_type: string; filing_date: string }[];
   stateSince: unknown[]; stateUntil: unknown[];
 };
-type IngestResp = { status: string; company: string; filing: string; eventTime: string; factsExtracted: { metric: string; period: string; value: number; slot: string }[]; relationsWritten: number };
+type IngestResp = { status: string; company: string; filing: string; eventTime: string; factsExtracted: { metric: string; period: string; value: number; unit?: string; slot: string }[]; relationsWritten: number };
 type ArmSummary = { n: number; evidence_recall_at_8: number; answer_accuracy: number; refusal_rate: number; median_latency_ms: number; mean_cost_per_question_usd: number };
 type BenchRec = {
   qid: string; question: string; gold: string; pred: string; correct: boolean; refused: boolean; hit?: boolean;
@@ -63,9 +68,126 @@ const ms = (x: number | undefined) => (x === undefined ? "—" : x >= 1000 ? `${
 
 /* ------------------------------------------------------------------ pieces */
 
-function Highlighted({ text }: { text: string }) {
-  const parts = text.split(/(\$?\d[\d,]*\.?\d*%?)/g);
-  return <>{parts.map((p, i) => (/^[$]?\d/.test(p) ? <mark key={i}>{p}</mark> : <span key={i}>{p}</span>))}</>;
+const METRIC_LABEL: Record<string, string> = {
+  revenue: "Revenue", net_income: "Net income", cost_of_sales: "Cost of sales", operating_income: "Operating income",
+  diluted_eps: "Diluted EPS", cash_and_equivalents: "Cash and cash equivalents", gross_profit: "Gross profit",
+  total_assets: "Total assets", accounts_receivable: "Accounts receivable", cash_from_operations: "Cash from operations",
+  long_term_debt: "Long-term debt", inventory: "Inventory", rnd_expense: "R&D expense", diluted_shares: "Diluted shares",
+  capex: "Capital expenditure", total_liabilities: "Total liabilities",
+};
+
+function metricLabel(metric?: string): string {
+  if (!metric) return "Figure";
+  return METRIC_LABEL[metric] ?? metric.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+}
+
+function fmtNum(n: number): string {
+  const abs = Math.abs(n);
+  const max = abs < 10 && !Number.isInteger(n) ? 2 : 1;
+  return n.toLocaleString("en-US", { maximumFractionDigits: max });
+}
+
+/** Money and units from the graph, written the way an analyst reads them: $18,365 million, $8.89, 15.2%. */
+function factValue(value: unknown, unit?: string, metric?: string): string {
+  const n = typeof value === "number" ? value : Number(String(value).replace(/,/g, ""));
+  if (!Number.isFinite(n)) return `${String(value)}${unit ? ` ${unit}` : ""}`;
+  if (unit === "USD_m") {
+    if (metric === "diluted_shares") return `${fmtNum(n)} million shares`;
+    return `$${fmtNum(n)} million`;
+  }
+  if (unit === "USD") {
+    if (metric === "diluted_eps" || !Number.isInteger(n)) return `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    return `$${fmtNum(n)}`;
+  }
+  if (unit === "%" || unit === "percent") return `${fmtNum(n)}%`;
+  return `${fmtNum(n)}${unit ? ` ${unit}` : ""}`;
+}
+
+function factTitle(f: ResolvedFact): string {
+  if (!f.metric) return f.slot;
+  return `${metricLabel(f.metric)}${f.period ? ` · ${f.period}` : ""}`;
+}
+
+/* ---- pinpoint the relevant figures inside a filing excerpt ---- */
+const NUM_TOKEN_RE = /\$?\d[\d,]*(?:\.\d+)?%?/g;
+
+function normNum(raw: string): string {
+  const s = raw.replace(/[$,%()]/g, "");
+  return s.endsWith(".") ? s.slice(0, -1) : s;
+}
+
+function valueNorms(v: unknown): string[] {
+  const n = typeof v === "number" ? v : Number(String(v).replace(/,/g, ""));
+  if (!Number.isFinite(n)) return [];
+  const out = new Set<string>();
+  out.add(normNum(String(n)));
+  out.add(normNum(n.toLocaleString("en-US", { maximumFractionDigits: 2 })));
+  return [...out];
+}
+
+function answerNorms(answer: string): string[] {
+  const clean = answer.replace(/\[\d+(?:,\s*\d+)*\]/g, " ");
+  const out: string[] = [];
+  for (const m of clean.matchAll(NUM_TOKEN_RE)) {
+    const raw = m[0];
+    const norm = normNum(raw);
+    if (!norm) continue;
+    if (/^(19|20)\d{2}$/.test(norm)) continue; // years (FY2017) are not the answer figure
+    if (norm.replace(".", "").length < 3 && !raw.includes(".") && !raw.includes("%")) continue;
+    out.push(norm);
+  }
+  return out;
+}
+
+type FocusResult = { text: string; norms: Set<string>; matched: boolean };
+
+function focusExcerpt(excerpt: string, keyNorms: string[], extraNorms: string[]): FocusResult {
+  const keys = new Set(keyNorms.filter(Boolean));
+  const all = new Set([...keyNorms, ...extraNorms].filter(Boolean));
+  const tokens = [...excerpt.matchAll(NUM_TOKEN_RE)].map((m) => ({
+    norm: normNum(m[0]), start: m.index ?? 0, end: (m.index ?? 0) + m[0].length,
+  }));
+  // Prefer the resolved figure; fall back to any figure named in the answer.
+  let anchor = tokens.find((t) => keys.has(t.norm));
+  if (!anchor) anchor = tokens.find((t) => all.has(t.norm));
+  if (!anchor) {
+    const end = Math.min(excerpt.length, 420);
+    return { text: excerpt.slice(0, end).trim() + (end < excerpt.length ? " …" : ""), norms: new Set(), matched: false };
+  }
+  let start = Math.max(0, anchor.start - 170);
+  let end = Math.min(excerpt.length, anchor.end + 220);
+  for (const t of tokens) {
+    if (!all.has(t.norm)) continue;
+    if (t.end <= anchor.start && t.start >= start - 40) start = Math.max(0, Math.min(start, t.start - 30));
+    if (t.start >= anchor.end && t.end <= end + 40) end = Math.min(excerpt.length, Math.max(end, t.end + 30));
+  }
+  if (start > 0) {
+    const sp = excerpt.indexOf(" ", start);
+    if (sp !== -1 && sp < anchor.start) start = sp + 1;
+  }
+  if (end < excerpt.length) {
+    const sp = excerpt.lastIndexOf(" ", end);
+    if (sp !== -1 && sp > anchor.end) end = sp;
+  }
+  const norms = new Set(tokens.filter((t) => all.has(t.norm) && t.start >= start && t.end <= end).map((t) => t.norm));
+  const text = (start > 0 ? "… " : "") + excerpt.slice(start, end).trim() + (end < excerpt.length ? " …" : "");
+  return { text, norms, matched: true };
+}
+
+function FocusedText({ text, norms }: { text: string; norms: Set<string> }) {
+  if (norms.size === 0) return <>{text}</>;
+  const out: ReactNode[] = [];
+  let last = 0;
+  let k = 0;
+  for (const m of text.matchAll(NUM_TOKEN_RE)) {
+    const idx = m.index ?? 0;
+    if (idx > last) out.push(text.slice(last, idx));
+    const raw = m[0];
+    out.push(norms.has(normNum(raw)) ? <mark key={k++}>{raw}</mark> : raw);
+    last = idx + raw.length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return <>{out}</>;
 }
 
 function AnswerText({ text, onCite }: { text: string; onCite: (n: number) => void }) {
@@ -74,7 +196,7 @@ function AnswerText({ text, onCite }: { text: string; onCite: (n: number) => voi
     const m = p.match(/^\[(\d+(?:,\s*\d+)*)\]$/);
     if (!m) return <span key={i}>{p}</span>;
     return m[1].split(",").map((n) => (
-      <button key={`${i}-${n}`} className="cite" onClick={() => onCite(Number(n.trim()))}>{n.trim()}</button>
+      <button key={`${i}-${n}`} className="cite" onClick={() => onCite(Number(n.trim()))} aria-label={`See source ${n.trim()}`}>{n.trim()}</button>
     ));
   })}</>;
 }
@@ -111,15 +233,16 @@ function Ribbon({ path, yearNote }: { path: string; yearNote?: string }) {
   );
 }
 
-function Proof({ c, flash }: { c: Citation; flash: boolean }) {
+function Proof({ c, flash, keyNorms, extraNorms }: { c: Citation; flash: boolean; keyNorms: string[]; extraNorms: string[] }) {
+  const focus = useMemo(() => focusExcerpt(c.excerpt, keyNorms, extraNorms), [c.excerpt, keyNorms, extraNorms]);
   return (
     <article className={`proof ${flash ? "flash" : ""}`} id={`cite-${c.index}`}>
       <header className="proof-head">
-        <span className="idx">[{c.index}]</span>
-        <span>{c.docName} · p.{c.pageNum}</span>
+        <span><span className="idx">[{c.index}]</span> {c.docName} · p.{c.pageNum}</span>
+        {c.url && <a className="doclink" href={c.url} target="_blank" rel="noreferrer">Open filing page ↗</a>}
       </header>
-      <div className="proof-body"><Highlighted text={c.excerpt} /></div>
-      <footer className="proof-foot">EXACT TEXT FROM THE FILING</footer>
+      <div className="proof-body"><FocusedText text={focus.text} norms={focus.norms} /></div>
+      <footer className="proof-foot">{focus.matched ? "EXACT TEXT AROUND THE ANSWER" : "EXACT TEXT FROM THE FILING"} · {c.docName} p.{c.pageNum}</footer>
     </article>
   );
 }
@@ -151,6 +274,7 @@ function AskTab({ companies, initialQuestion, initialCompany, autoRun }: { compa
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [flash, setFlash] = useState<number | null>(null);
+  const seq = useRef(0);
 
   const years = useMemo(() => companies.find((c) => c.company === company)?.years ?? [], [companies, company]);
   const mentionedCompany = useMemo(() => {
@@ -162,6 +286,26 @@ function AskTab({ companies, initialQuestion, initialCompany, autoRun }: { compa
   }, [question, companies]);
   const filterClash = !!(company && mentionedCompany && company !== mentionedCompany);
 
+  const cited = useMemo(() => {
+    const set = new Set<number>();
+    for (const m of (res?.answer ?? "").matchAll(/\[(\d+(?:,\s*\d+)*)\]/g)) {
+      m[1].split(",").forEach((n) => set.add(Number(n.trim())));
+    }
+    return set;
+  }, [res?.answer]);
+  const primary = useMemo(() => {
+    if (!res) return [];
+    const picked = res.citations.filter((c) => cited.has(c.index));
+    return picked.length ? picked : res.citations.slice(0, 1);
+  }, [res, cited]);
+  const others = useMemo(() => {
+    if (!res) return [];
+    const ids = new Set(primary.map((c) => c.index));
+    return res.citations.filter((c) => !ids.has(c.index));
+  }, [res, primary]);
+  const keyNorms = useMemo(() => (res?.resolvedFacts ?? []).flatMap((f) => valueNorms(f.value)), [res]);
+  const extraNorms = useMemo(() => answerNorms(res?.verified ? (res?.answer ?? "") : ""), [res]);
+
   useEffect(() => {
     if (autoRun && initialQuestion) run(initialQuestion, initialCompany ?? "", "", "");
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -169,10 +313,11 @@ function AskTab({ companies, initialQuestion, initialCompany, autoRun }: { compa
 
   async function run(q?: string, companyOverride?: string, yearOverride?: string, formOverride?: string) {
     const text = (q ?? question).trim();
-    if (!text) return;
+    if (!text) { seq.current++; setBusy(false); setErr("Type a question first."); setRes(null); return; }
     const useCompany = companyOverride ?? company;
     const useYear = yearOverride ?? year;
     const useForm = formOverride ?? form;
+    const my = ++seq.current; // only the newest request may update the screen
     setBusy(true); setErr(null); setRes(null);
     try {
       const r = await call<QueryResp>("/api/query", {
@@ -181,10 +326,11 @@ function AskTab({ companies, initialQuestion, initialCompany, autoRun }: { compa
         fiscalYear: useYear ? Number(useYear) : undefined,
         formType: useForm || undefined,
       });
+      if (my !== seq.current) return;
       setRes(r);
       setTimeout(() => document.querySelector(".result")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-    } catch (e) { setErr(e instanceof Error ? e.message : String(e)); }
-    finally { setBusy(false); }
+    } catch (e) { if (my === seq.current) setErr(e instanceof Error ? e.message : String(e)); }
+    finally { if (my === seq.current) setBusy(false); }
   }
 
   function onCite(n: number) {
@@ -200,7 +346,7 @@ function AskTab({ companies, initialQuestion, initialCompany, autoRun }: { compa
         <div className="subhead"><h2>Try one of these</h2><span className="count">one click</span></div>
         <div className="examples">
           {EXAMPLES.map((ex) => (
-            <button key={ex.label} className="example" onClick={() => { setCompany(ex.company); setYear(""); setForm(""); setQuestion(ex.q); run(ex.q, ex.company, "", ""); }}>
+            <button key={ex.label} className="example" disabled={busy} onClick={() => { setCompany(ex.company); setYear(""); setForm(""); setQuestion(ex.q); run(ex.q, ex.company, "", ""); }}>
               <span className="e-company">{ex.company}</span>{ex.label}
             </button>
           ))}
@@ -208,7 +354,7 @@ function AskTab({ companies, initialQuestion, initialCompany, autoRun }: { compa
       </div>
       <div className="scopebar">
         <div className="field"><label className="label" htmlFor="ask-company">Company</label>
-          <CompanySelect id="ask-company" companies={companies} value={company} onChange={setCompany} allowAll /></div>
+          <CompanySelect id="ask-company" companies={companies} value={company} onChange={(v) => { setCompany(v); setYear(""); }} allowAll /></div>
         <div className="field"><label className="label" htmlFor="ask-year">Fiscal year</label>
           <select id="ask-year" className="select" value={year} onChange={(e) => setYear(e.target.value)}>
             <option value="">Any</option>
@@ -252,29 +398,63 @@ function AskTab({ companies, initialQuestion, initialCompany, autoRun }: { compa
           <section className={`card ${res.verified ? "green" : "amber"}`}>
             <div className="answerhead">
               <span className={`badge ${res.verified ? "verified" : "unverified"}`}>{res.verified ? "● Checked in the filings" : "▲ Not in these filings"}</span>
-              <span className="eyebrow">{ms(res.latencyMs)} · {usd(res.costUsd)} · {res.citations.length} pages</span>
+              <span className="eyebrow">{ms(res.latencyMs)} · {usd(res.costUsd)} · {res.citations.length} pages checked</span>
             </div>
             <p className={`answer ${res.verified ? "" : "unverified"}`}>
               {res.verified ? <AnswerText text={res.answer} onCite={onCite} /> : "The filings we searched don’t contain enough evidence to answer this. Try another question, or widen the company / year."}
             </p>
-            <Ribbon path={res.pathTrace} yearNote={res.yearNote} />
+            {res.verified && primary[0] && (
+              <div className="answersrc">
+                <span>Source: <b>{primary[0].docName}</b>, p.{primary[0].pageNum}</span>
+                <button className="linkbtn" onClick={() => onCite(primary[0].index)}>See excerpt below ↓</button>
+                {primary[0].url && <a className="doclink" href={primary[0].url} target="_blank" rel="noreferrer">Open filing page ↗</a>}
+              </div>
+            )}
+            {res.pathTrace && (
+              <details className="pathbox">
+                <summary>How FilingDiff found this (graph path)</summary>
+                <Ribbon path={res.pathTrace} yearNote={res.yearNote} />
+              </details>
+            )}
           </section>
 
-          {res.resolvedFacts.length > 0 && (
+          {res.verified && res.resolvedFacts.length > 0 && (
             <div>
-              <div className="subhead"><h2>What the graph already knows</h2><span className="count">{res.asOf ? `value as of ${res.asOf} · history kept` : "current value · older values kept as history"}</span></div>
+              <div className="subhead"><h2>Figure used in this answer</h2><span className="count">{res.asOf ? `as originally reported · as of ${res.asOf}` : "current value · older filings kept as history"}</span></div>
               <div className="facts">{res.resolvedFacts.map((f, i) => (
-                <div className="fact" key={i}><b>{f.slot}</b><span>= {String(f.value)} {f.unit || ""}</span>
-                  <span className="muted mono" style={{ fontSize: 11 }}>source {f.source_doc} p.{f.source_page}</span></div>
+                <div className="factcard" key={i}>
+                  <div className="factcard-top">
+                    <span className="factname">{factTitle(f)}</span>
+                    <span className="facttag">{res.asOf ? "As originally reported" : "Current value"}</span>
+                  </div>
+                  <div className="factvalue">{factValue(f.value, f.unit, f.metric)}</div>
+                  <div className="factmeta">
+                    <span>Source: {f.source_doc || "—"}, p.{f.source_page ?? "—"}</span>
+                    {f.url && <a className="doclink" href={f.url} target="_blank" rel="noreferrer">Open filing page ↗</a>}
+                  </div>
+                </div>
               ))}</div>
             </div>
           )}
 
-          {res.citations.length > 0 && (
+          {res.verified && primary.length > 0 && (
             <div>
-              <div className="subhead"><h2>The pages behind this answer</h2><span className="count">{res.citations.length} excerpts · exact text from the filing</span></div>
-              <div className="cites">{res.citations.map((c) => <Proof key={c.index} c={c} flash={flash === c.index} />)}</div>
+              <div className="subhead"><h2>Sources for this answer</h2><span className="count">{primary.length} cited · {res.citations.length} pages retrieved</span></div>
+              <div className="cites primary">{primary.map((c) => <Proof key={c.index} c={c} flash={flash === c.index} keyNorms={keyNorms} extraNorms={extraNorms} />)}</div>
+              {others.length > 0 && (
+                <details className="othsrc">
+                  <summary>Other pages FilingDiff looked at ({others.length})</summary>
+                  <div className="cites" style={{ marginTop: 10 }}>{others.map((c) => <Proof key={c.index} c={c} flash={flash === c.index} keyNorms={keyNorms} extraNorms={extraNorms} />)}</div>
+                </details>
+              )}
             </div>
+          )}
+
+          {!res.verified && res.citations.length > 0 && (
+            <details className="othsrc">
+              <summary>Pages FilingDiff checked ({res.citations.length})</summary>
+              <div className="cites" style={{ marginTop: 10 }}>{res.citations.map((c) => <Proof key={c.index} c={c} flash={flash === c.index} keyNorms={keyNorms} extraNorms={extraNorms} />)}</div>
+            </details>
           )}
         </div>
       )}
@@ -306,8 +486,8 @@ function DiffTab({ companies }: { companies: CompanyRow[] }) {
       <p className="hint">Try <b>Amazon</b>, 2019-01-01 → 2021-01-01: its FY2017 cash from operations was restated from $18,434M to $18,365M.</p>
       <div className="scopebar diff">
         <div className="field"><label className="label" htmlFor="diff-company">Company</label><CompanySelect id="diff-company" companies={companies} value={company} onChange={setCompany} /></div>
-        <div className="field"><label className="label">Before</label><input className="input mono" type="date" value={since} onChange={(e) => setSince(e.target.value)} /></div>
-        <div className="field"><label className="label">After</label><input className="input mono" type="date" value={until} onChange={(e) => setUntil(e.target.value)} /></div>
+        <div className="field"><label className="label" htmlFor="diff-since">Before</label><input id="diff-since" className="input mono" type="date" value={since} onChange={(e) => setSince(e.target.value)} /></div>
+        <div className="field"><label className="label" htmlFor="diff-until">After</label><input id="diff-until" className="input mono" type="date" value={until} onChange={(e) => setUntil(e.target.value)} /></div>
         <button className="btn" onClick={run} disabled={busy || !company}>{busy ? "Reading…" : "See what changed"}</button>
       </div>
       {err && <div className="error">{friendlyErr(err)}</div>}
@@ -321,18 +501,18 @@ function DiffTab({ companies }: { companies: CompanyRow[] }) {
               {res.changed.length === 0 && <div className="diffitem muted">Nothing was restated in this window.</div>}
               {res.changed.map((c, i) => (
                 <div className="diffitem" key={i}>
-                  <span className="what">{c.metric} · {c.period}</span>
-                  <span className="vals"><span className="old">{String(c.old.value)} {c.unit}</span><span className="arrow">→</span><span className="new">{String(c.new.value)} {c.unit}</span></span>
-                  <span className="src">was {c.old.source_doc} p.{c.old.source_page} · now {c.new.source_doc} p.{c.new.source_page}</span>
+                  <span className="what">{metricLabel(c.metric)} · {c.period}</span>
+                  <span className="vals"><span className="old">{factValue(c.old.value, c.unit, c.metric)}</span><span className="arrow">→</span><span className="new">{factValue(c.new.value, c.unit, c.metric)}</span></span>
+                  <span className="src">was {c.old.source_doc} p.{c.old.source_page}{c.old.url && <> · <a className="doclink" href={c.old.url} target="_blank" rel="noreferrer">open page ↗</a></>} · now {c.new.source_doc} p.{c.new.source_page}{c.new.url && <> · <a className="doclink" href={c.new.url} target="_blank" rel="noreferrer">open page ↗</a></>}</span>
                 </div>))}
             </div>
             <div className="diffcol added"><h3>New facts</h3>
               {res.added.length === 0 && <div className="diffitem muted">No new facts in this window.</div>}
               {res.added.map((a, i) => (
                 <div className="diffitem" key={i}>
-                  <span className="what">{a.metric} · {a.period}</span>
-                  <span className="vals"><span className="new">{String(a.value)} {a.unit || ""}</span></span>
-                  <span className="src">{a.source_doc || "—"} p.{a.source_page ?? "—"}</span>
+                  <span className="what">{metricLabel(a.metric)} · {a.period}</span>
+                  <span className="vals"><span className="new">{factValue(a.value, a.unit, a.metric)}</span></span>
+                  <span className="src">{a.source_doc || "—"} p.{a.source_page ?? "—"}{a.url && <> · <a className="doclink" href={a.url} target="_blank" rel="noreferrer">open page ↗</a></>}</span>
                 </div>))}
             </div>
             <div className="diffcol"><h3>New filings</h3>
@@ -354,8 +534,10 @@ function DiffTab({ companies }: { companies: CompanyRow[] }) {
 /* ------------------------------------------------------------------ tab 3 */
 
 function IngestTab({ companies, onAsk }: { companies: CompanyRow[]; onAsk: (q: string, company: string) => void }) {
+  const defaultDoc = (name: string) => `${name.replace(/[^a-z0-9]+/gi, "_").replace(/^_+|_+$/g, "").toUpperCase()}_2024_8K_GUIDANCE`;
   const [company, setCompany] = useState("3M");
   const [docName, setDocName] = useState("3M_2024_8K_GUIDANCE");
+  const [docTouched, setDocTouched] = useState(false);
   const [eventTime, setEventTime] = useState("2023-10-24");
   const [text, setText] = useState("3M updates fiscal 2023 outlook: the company now expects full-year adjusted revenue of $12.4 billion, revised down from its prior guidance of $12.9 billion, reflecting softer industrial demand and ongoing litigation reserves.");
   const [metric, setMetric] = useState("revenue");
@@ -367,10 +549,14 @@ function IngestTab({ companies, onAsk }: { companies: CompanyRow[]; onAsk: (q: s
   const [busy, setBusy] = useState(false);
 
   async function run() {
+    if (!text.trim()) { setErr("Add some filing text first."); return; }
+    if (metric.trim() && !value.trim()) { setErr("Add a value for the measure, or clear the Measure field to let FilingDiff extract figures from the text."); return; }
+    if (!metric.trim() && value.trim()) { setErr("Add a measure name, or clear Value to auto-extract figures from the text."); return; }
+    if (value.trim() && !Number.isFinite(Number(value))) { setErr("Value must be a number."); return; }
     setBusy(true); setErr(null); setRes(null);
     try {
       const r = await call<IngestResp>("/api/ingest", { company, docName, eventTime, text,
-        ...(metric && value ? { metric, period, value: Number(value), unit } : {}) });
+        ...(metric.trim() && value.trim() ? { metric: metric.trim(), period: period.trim(), value: Number(value), unit } : {}) });
       setRes(r);
     } catch (e) { setErr(e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); }
@@ -380,16 +566,16 @@ function IngestTab({ companies, onAsk }: { companies: CompanyRow[]; onAsk: (q: s
     <div className="panel">
       <p className="lede">Paste a new filing, earnings release or guidance update. It is added to the graph with its filing date; a newer value for the same measure replaces the old one, and the old value stays as history.</p>
       <div className="scopebar ingest">
-        <div className="field"><label className="label" htmlFor="ingest-company">Company</label><CompanySelect id="ingest-company" companies={companies} value={company} onChange={setCompany} /></div>
-        <div className="field"><label className="label">Document name</label><input className="input mono" value={docName} onChange={(e) => setDocName(e.target.value)} /></div>
-        <div className="field"><label className="label">Filing date</label><input className="input mono" type="date" value={eventTime} onChange={(e) => setEventTime(e.target.value)} /></div>
+        <div className="field"><label className="label" htmlFor="ingest-company">Company</label><CompanySelect id="ingest-company" companies={companies} value={company} onChange={(v) => { setCompany(v); if (!docTouched) setDocName(defaultDoc(v)); }} /></div>
+        <div className="field"><label className="label" htmlFor="ingest-doc">Document name</label><input id="ingest-doc" className="input mono" value={docName} onChange={(e) => { setDocName(e.target.value); setDocTouched(true); }} /></div>
+        <div className="field"><label className="label" htmlFor="ingest-date">Filing date</label><input id="ingest-date" className="input mono" type="date" value={eventTime} onChange={(e) => setEventTime(e.target.value)} /></div>
       </div>
-      <div className="field"><label className="label">Filing text</label><textarea className="textarea" value={text} onChange={(e) => setText(e.target.value)} /></div>
+      <div className="field"><label className="label" htmlFor="ingest-text">Filing text</label><textarea id="ingest-text" className="textarea" value={text} onChange={(e) => setText(e.target.value)} /></div>
       <div className="scopebar metric">
-        <div className="field"><label className="label">Measure (optional)</label><input className="input mono" value={metric} onChange={(e) => setMetric(e.target.value)} /></div>
-        <div className="field"><label className="label">For period</label><input className="input mono" value={period} onChange={(e) => setPeriod(e.target.value)} /></div>
-        <div className="field"><label className="label">Value</label><input className="input mono" value={value} onChange={(e) => setValue(e.target.value)} /></div>
-        <div className="field"><label className="label">Unit</label><input className="input mono" value={unit} onChange={(e) => setUnit(e.target.value)} /></div>
+        <div className="field"><label className="label" htmlFor="ingest-metric">Measure (optional)</label><input id="ingest-metric" className="input mono" value={metric} onChange={(e) => setMetric(e.target.value)} /></div>
+        <div className="field"><label className="label" htmlFor="ingest-period">For period</label><input id="ingest-period" className="input mono" value={period} onChange={(e) => setPeriod(e.target.value)} /></div>
+        <div className="field"><label className="label" htmlFor="ingest-value">Value</label><input id="ingest-value" className="input mono" value={value} onChange={(e) => setValue(e.target.value)} /></div>
+        <div className="field"><label className="label" htmlFor="ingest-unit">Unit</label><input id="ingest-unit" className="input mono" value={unit} onChange={(e) => setUnit(e.target.value)} /></div>
         <button className="btn" onClick={run} disabled={busy || !company || !text.trim()}>{busy ? "Saving…" : "Add this filing"}</button>
       </div>
       {err && <div className="error">{friendlyErr(err)}</div>}
@@ -403,13 +589,20 @@ function IngestTab({ companies, onAsk }: { companies: CompanyRow[]; onAsk: (q: s
           <p className="answer" style={{ fontSize: 22 }}>{res.company} · {res.filing} · filed {res.eventTime}</p>
           {res.factsExtracted.length === 0 && <p className="muted">No number was found in this text, so only the filing and its text were saved.</p>}
           <div className="facts">{res.factsExtracted.map((f, i) => (
-            <div className="fact" key={i}><b>{f.metric} · {f.period}</b><span>= {f.value}</span><span className="muted mono" style={{ fontSize: 11 }}>now the current value; prior value kept as history</span></div>
+            <div className="factcard" key={i}>
+              <div className="factcard-top">
+                <span className="factname">{metricLabel(f.metric)} · {f.period}</span>
+                <span className="facttag">New current value</span>
+              </div>
+              <div className="factvalue">{factValue(f.value, f.unit, f.metric)}</div>
+              <div className="factmeta">Saved to the graph · the prior value is kept as history</div>
+            </div>
           ))}</div>
           {res.factsExtracted[0] && (
             <div style={{ marginTop: 14 }}>
               <button className="btn ghost small" onClick={() => {
                 const f = res.factsExtracted[0];
-                onAsk(`What is ${res.company}'s ${f.metric} for ${f.period}?`, res.company);
+                onAsk(`What is ${res.company}'s ${metricLabel(f.metric).toLowerCase()} for ${f.period}?`, res.company);
               }}>Ask about this new figure →</button>
             </div>
           )}
@@ -527,8 +720,12 @@ function BenchTab() {
   const [data, setData] = useState<BenchData | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [drill, setDrill] = useState<{ suite: "fb" | "tp"; arm: string } | null>(null);
-  useEffect(() => { call<BenchData>("/api/benchmark").then(setData).catch((e) => setErr(String(e))); }, []);
-  if (err) return <div className="error">{friendlyErr(err)}</div>;
+  const load = useCallback(() => {
+    setErr(null); setData(null);
+    call<BenchData>("/api/benchmark").then(setData).catch((e) => setErr(String(e)));
+  }, []);
+  useEffect(() => { load(); }, [load]);
+  if (err) return <div className="error">{friendlyErr(err)}<br /><button className="btn ghost small" style={{ marginTop: 8 }} onClick={load}>Try again</button></div>;
   if (!data) return <div className="card"><div className="skeleton" style={{ width: "50%" }} /></div>;
   if (drill) return <DrillView data={data} suite={drill.suite} arm={drill.arm} onBack={() => setDrill(null)} />;
   const fb = data.financebench; const tp = data.temporal;
@@ -570,12 +767,13 @@ function BenchTab() {
 export default function Page() {
   const [tab, setTab] = useState<TabId>("ask");
   const [companies, setCompanies] = useState<CompanyRow[]>([]);
-  const [health, setHealth] = useState<{ ok: boolean; passages: number; model: string } | null>(null);
+  const [health, setHealth] = useState<{ ok: boolean; passages?: number; model?: string; error?: string } | null>(null);
   const [apiErr, setApiErr] = useState<string | null>(null);
+  const healthy = !!health?.ok;
 
   useEffect(() => {
     call<{ companies: CompanyRow[] }>("/api/companies").then((r) => setCompanies(r.companies)).catch((e) => setApiErr(String(e)));
-    call<{ ok: boolean; passages: number; model: string }>("/api/health").then(setHealth).catch(() => {});
+    call<{ ok: boolean; passages?: number; model?: string; error?: string }>("/api/health").then(setHealth).catch(() => {});
   }, []);
 
   // if the API was down on load, keep checking quietly and recover without a reload
@@ -583,7 +781,7 @@ export default function Page() {
     if (!apiErr) return;
     const t = setInterval(async () => {
       try {
-        const h = await call<{ ok: boolean; passages: number; model: string }>("/api/health");
+        const h = await call<{ ok: boolean; passages?: number; model?: string }>("/api/health");
         if (h && h.ok) {
           setHealth(h); setApiErr(null);
           const r = await call<{ companies: CompanyRow[] }>("/api/companies");
@@ -632,9 +830,9 @@ export default function Page() {
           ))}
         </nav>
         <div className="railfoot">
-          <div className="statusrow"><span className={`dot ${health ? "" : "off"}`} />{health ? "Graph connected" : "Graph offline"}</div>
-          <div className="statusrow"><span className={`dot ${health ? "" : "off"}`} />{health ? health.passages.toLocaleString() : "—"} document passages</div>
-          <div>{health?.model ? `Answers by ${health.model}` : "Service offline"}</div>
+          <div className="statusrow"><span className={`dot ${healthy ? "" : "off"}`} />{healthy ? "Graph connected" : "Graph offline"}</div>
+          <div className="statusrow"><span className={`dot ${healthy ? "" : "off"}`} />{healthy && typeof health?.passages === "number" ? health.passages.toLocaleString() : "—"} document passages</div>
+          <div>{healthy && health?.model ? `Answers by ${health.model}` : "Service offline"}</div>
         </div>
       </aside>
 

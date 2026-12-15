@@ -13,6 +13,8 @@ FilingDiff is an SEC-filing verification workbench built for **Prove It: the Hyd
 
 **Every test-result card is drillable.** `See the N answers →` opens the full list of questions for that version — question, official answer, what the model answered, the pages it looked at, the graph path, latency and cost — with filters for Correct / Wrong / Said can’t verify.
 
+**Answers read like answers, and citations open the filing.** Each verified answer shows the sentence, the figure written the way an analyst reads it (`Cash from operations · FY2017` → `$18,365 million`), and a direct link to the source PDF at that page. The cited excerpt is focused on the answer figure (only that figure is highlighted); the other retrieved pages and the raw graph path sit in expandable sections instead of being dumped on screen.
+
 **Question vs. filter conflicts are surfaced, not hidden.** If the question text names a company or year that differs from the Company / Fiscal year / Filing type dropdowns (e.g. question says *3M · FY2018*, filters say *AMD · FY2022*), the app shows an amber notice before and above the answer and offers a one-click **"Search 3M · FY2018 instead"** button. The filter wins the search — the notice explains that and fixes it in one tap.
 
 
@@ -21,7 +23,7 @@ The root `/` is a landing page: plain-English explanation, a real restated-figur
 
 | Tab | What it does |
 |---|---|
-| **Ask & verify** | Company / fiscal-year / form scope → HydraDB traversal `Company → Filing → Passage` → grounded answer with `[n]` citations, the traversal **path ribbon**, verbatim page proofs, and resolved graph facts. Refuses with `UNVERIFIED_IN_FILINGS` when the evidence is absent. |
+| **Ask & verify** | Company / fiscal-year / form scope → HydraDB traversal `Company → Filing → Passage` → plain-language answer with clickable `[n]` citations, a formatted figure card, and a focused excerpt from the cited page with a link that opens the real filing PDF at that page. Other retrieved pages and the graph-path ribbon are collapsed. Refuses with `UNVERIFIED_IN_FILINGS` when the evidence is absent. |
 | **What changed** | Reads the graph at two points in **valid time** (`as_of`), deterministic diff of restated facts (old → new, with both source pages), newly added facts, and filings filed in the window. |
 | **Add a filing** | Paste a new filing / earnings release with a filing date → SelfGraph writes it into HydraDB → a newer value for the same metric+period **supersedes** the old one. Query the new truth immediately. |
 | **Test results** | Live view of `results/eval_report.json` and `results/eval_temporal.json` — all four arms, accuracies, recall, refusals, latency, cost. |
